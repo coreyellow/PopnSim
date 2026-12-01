@@ -128,7 +128,8 @@
         },
         {
           "Name": "ButtonCategoryState",
-          "Type": "ButtonCategory"
+          "Type": "ButtonCategory",
+          "ValueAsString": "Enabled"
         },
         {
           "Name": "FocusedIndicator.Blue",
