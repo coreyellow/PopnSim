@@ -32,7 +32,7 @@
           "Name": "ExitButton.Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 200
+          "ValueAsFloat": 500
         },
         {
           "Name": "ExitButton.WidthUnits",
@@ -206,7 +206,7 @@
           "Name": "OptionsButton.Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 200
+          "ValueAsFloat": 500
         },
         {
           "Name": "OptionsButton.WidthUnits",
@@ -263,6 +263,11 @@
           "ValueAsInt": 0
         },
         {
+          "Name": "PlayButton.MinWidth",
+          "Type": "float?",
+          "SetsValue": true
+        },
+        {
           "Name": "PlayButton.Parent",
           "Type": "string",
           "SetsValue": true,
@@ -278,7 +283,7 @@
           "Name": "PlayButton.Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 200
+          "ValueAsFloat": 500
         },
         {
           "Name": "PlayButton.WidthUnits",
@@ -332,7 +337,7 @@
           "Name": "TitleText.FontSize",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 54
+          "ValueAsInt": 72
         },
         {
           "Name": "TitleText.HasEvents",
