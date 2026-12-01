@@ -40,6 +40,9 @@ public abstract class Scene : IDisposable
     /// </remarks>
     public virtual void Initialize()
     {
+        // Clear all children from Gum's root container that may have been added
+        // during the previous scene
+        Game1.GumUI.Root.Children.Clear();
         LoadContent();
     }
 
