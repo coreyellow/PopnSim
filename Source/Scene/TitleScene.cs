@@ -69,6 +69,8 @@ public class TitleScene : Scene
     private void HandleOptionsClicked(object sender, EventArgs e)
     {
         _logger.LogInformation("Options button clicked.");
+        _titleScreen.OptionsWindow.X = 0;
+        _titleScreen.OptionsWindow.Y = 0;
         _titleScreen.OptionsWindow.IsVisible = true;
     }
 
