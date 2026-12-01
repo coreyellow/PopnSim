@@ -2,37 +2,37 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 
-namespace PopnSim.Screens;
+namespace PopnSim.Scenes;
 
 /// <summary>
-/// Screen abstract class from MonoGame Docs
+/// Scene abstract class from MonoGame Docs
 /// </summary>
-public abstract class Screen : IDisposable
+public abstract class Scene : IDisposable
 {
     /// <summary>
-    /// Gets the ContentManager used for loading screen-specific assets.
+    /// Gets the ContentManager used for loading scene-specific assets.
     /// </summary>
     /// <remarks>
-    /// Assets loaded through this ContentManager will be automatically unloaded when this screen ends.
+    /// Assets loaded through this ContentManager will be automatically unloaded when this scene ends.
     /// </remarks>
     protected ContentManager Content { get; }
 
     /// <summary>
-    /// Gets a value that indicates if the screen has been disposed of.
+    /// Gets a value that indicates if the scene has been disposed of.
     /// </summary>
     public bool IsDisposed { get; private set; }
 
-    public Screen()
+    public Scene()
     {
         Content = new ContentManager(Game1.Content.ServiceProvider);
         Content.RootDirectory = Game1.Content.RootDirectory;
     }
 
     // Finalizer, called when object is cleaned up by garbage collector.
-    ~Screen() => Dispose(false);
+    ~Scene() => Dispose(false);
 
     /// <summary>
-    /// Initializes the screen.
+    /// Initializes the scene.
     /// </summary>
     /// <remarks>
     /// When overriding this in a derived class, ensure that base.Initialize()
@@ -44,12 +44,12 @@ public abstract class Screen : IDisposable
     }
 
     /// <summary>
-    /// Override to provide logic to load content for the screen.
+    /// Override to provide logic to load content for the scene.
     /// </summary>
     public virtual void LoadContent() { }
 
     /// <summary>
-    /// Unloads screen-specific content.
+    /// Unloads scene-specific content.
     /// </summary>
     public virtual void UnloadContent()
     {
@@ -57,19 +57,19 @@ public abstract class Screen : IDisposable
     }
 
     /// <summary>
-    /// Updates this screen.
+    /// Updates this scene.
     /// </summary>
     /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
     public virtual void Update(GameTime gameTime) { }
 
     /// <summary>
-    /// Draws this screen.
+    /// Draws this scene.
     /// </summary>
     /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
     public virtual void Draw(GameTime gameTime) { }
 
     /// <summary>
-    /// Disposes of this screen.
+    /// Disposes of this scene.
     /// </summary>
     public void Dispose()
     {
@@ -78,7 +78,7 @@ public abstract class Screen : IDisposable
     }
 
     /// <summary>
-    /// Disposes of this screen.
+    /// Disposes of this scene.
     /// </summary>
     /// <param name="disposing">'
     /// Indicates whether managed resources should be disposed.  This value is only true when called from the main

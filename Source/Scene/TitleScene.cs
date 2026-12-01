@@ -12,9 +12,9 @@ using PopnSim.Utilities;
 using Gum.Wireframe;
 
 
-namespace PopnSim.Screens;
+namespace PopnSim.Scenes;
 
-public class TitleScreen : Screen
+public class TitleScene : Scene
 {
     private const string TITLE_TEXT = "Pop'n Sim";
 
@@ -24,14 +24,14 @@ public class TitleScreen : Screen
     private Panel _titlePanel;
 
     private FramesPerSecondCounter _fpsCounter;
-    private ILogger<TitleScreen> _logger;
+    private ILogger<TitleScene> _logger;
 
     public override void Initialize()
     {
         base.Initialize();
 
         var loggerFactory = Game1.Instance.Services.GetService(typeof(ILoggerFactory)) as ILoggerFactory;
-        _logger = loggerFactory?.CreateLogger<TitleScreen>() ?? NullLogger<TitleScreen>.Instance;
+        _logger = loggerFactory?.CreateLogger<TitleScene>() ?? NullLogger<TitleScene>.Instance;
 
         Game1.ExitOnEscape = true;
 
@@ -43,7 +43,7 @@ public class TitleScreen : Screen
     private void InitializeUI()
     {
         // Clear out any previous UI in case we came here from
-        // a different screen:
+        // a different scene:
         Gum.GumService.Default.Root.Children.Clear();
 
         CreateTitlePanel();

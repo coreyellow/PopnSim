@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Microsoft.Extensions.Logging;
 using PopnSim.Input;
-using PopnSim.Screens;
+using PopnSim.Scenes;
 using Gum.Forms;
 using Gum.Forms.Controls;
 using System;
@@ -22,14 +22,14 @@ public class Game1 : Microsoft.Xna.Framework.Game
     public static Game1 Instance => s_instance;
 
     /// <summary>
-    /// The screen that is currently active and being updated/drawn.
+    /// The scene that is currently active and being updated/drawn.
     /// </summary>
-    private static Screen s_activeScreen;
+    private static Scene s_activeScene;
 
     /// <summary>
-    /// The next screen to switch to on a screen transition.
+    /// The next scene to switch to on a scene transition.
     /// </summary>
-    private static Screen s_nextScreen;
+    private static Scene s_nextScene;
 
     /// <summary>
     /// Gets the graphics device manager to control the presentation of graphics.
@@ -132,8 +132,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         InitializeGum();
 
-        // Start with the title screen
-        ChangeScreen(new TitleScreen());
+        // Start with the title scene
+        ChangeScene(new TitleScene());
     }
 
     protected override void Update(GameTime gameTime)
@@ -146,35 +146,35 @@ public class Game1 : Microsoft.Xna.Framework.Game
             Exit();
         }
 
-        if (s_nextScreen != null) { TransitionScreen(); }
+        if (s_nextScene != null) { TransitionScene(); }
 
-        s_activeScreen?.Update(gameTime);
+        s_activeScene?.Update(gameTime);
 
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
-        s_activeScreen?.Draw(gameTime);
+        s_activeScene?.Draw(gameTime);
 
         base.Draw(gameTime);
     }
 
-    public static void ChangeScreen(Screen next)
+    public static void ChangeScene(Scene next)
     {
-        if (s_activeScreen != next) { s_nextScreen = next; }
+        if (s_activeScene != next) { s_nextScene = next; }
     }
 
-    private static void TransitionScreen()
+    private static void TransitionScene()
     {
-        if (s_activeScreen != null) { s_activeScreen.Dispose(); }
+        if (s_activeScene != null) { s_activeScene.Dispose(); }
 
         GC.Collect();
 
-        s_activeScreen = s_nextScreen;
-        s_nextScreen = null;
+        s_activeScene = s_nextScene;
+        s_nextScene = null;
 
-        if (s_activeScreen != null) { s_activeScreen.Initialize(); }
+        if (s_activeScene != null) { s_activeScene.Initialize(); }
     }
 
     private void InitializeGum()
