@@ -364,3 +364,7 @@ FodyWeavers.xsd
 
 # Visual Studio Code
 .vscode/
+
+# Gum generated project metadata and event history
+Content/GumProject/.gumfcs
+Content/GumProject/EventExport/
