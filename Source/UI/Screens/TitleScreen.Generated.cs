@@ -1,4 +1,5 @@
 //Code for TitleScreen
+using Content.Components;
 using Content.Components.Controls;
 using Gum;
 using Gum.Converters;
@@ -45,6 +46,7 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
     public ButtonStandard PlayButton { get; protected set; }
     public ButtonStandard OptionsButton { get; protected set; }
     public ButtonStandard ExitButton { get; protected set; }
+    public OptionsWindow OptionsWindow { get; protected set; }
 
     public TitleScreen(InteractiveGue visual) : base(visual)
     {
@@ -64,6 +66,7 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
         PlayButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"PlayButton");
         OptionsButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"OptionsButton");
         ExitButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"ExitButton");
+        OptionsWindow = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<OptionsWindow>(this.Visual,"OptionsWindow");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

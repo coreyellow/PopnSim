@@ -6,19 +6,45 @@
       "Name": "Default",
       "Variables": [
         {
-          "Name": "Background.Blue",
+          "Name": "Background.CornerRadius",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 5
+        },
+        {
+          "Name": "Background.CustomRadiusBottomLeft",
+          "Type": "float?",
+          "SetsValue": true
+        },
+        {
+          "Name": "Background.CustomRadiusBottomRight",
+          "Type": "float?",
+          "SetsValue": true
+        },
+        {
+          "Name": "Background.CustomRadiusTopLeft",
+          "Type": "float?",
+          "SetsValue": true
+        },
+        {
+          "Name": "Background.CustomRadiusTopRight",
+          "Type": "float?",
+          "SetsValue": true
+        },
+        {
+          "Name": "Background.FillBlue",
           "Type": "int",
           "SetsValue": true,
           "ValueAsInt": 0
         },
         {
-          "Name": "Background.ExposeChildrenEvents",
-          "Type": "bool",
+          "Name": "Background.FillGreen",
+          "Type": "int",
           "SetsValue": true,
-          "ValueAsBool": false
+          "ValueAsInt": 0
         },
         {
-          "Name": "Background.Green",
+          "Name": "Background.FillRed",
           "Type": "int",
           "SetsValue": true,
           "ValueAsInt": 0
@@ -36,52 +62,10 @@
           "ValueAsInt": 2
         },
         {
-          "Name": "Background.Parent",
-          "Type": "string",
-          "SetsValue": true
-        },
-        {
-          "Name": "Background.Red",
-          "Type": "int",
+          "Name": "Background.IsFilled",
+          "Type": "bool",
           "SetsValue": true,
-          "ValueAsInt": 0
-        },
-        {
-          "Name": "Background.SourceFile",
-          "Type": "string",
-          "SetsValue": true,
-          "IsFile": true,
-          "ValueAsString": "UISpriteSheet.png"
-        },
-        {
-          "Name": "Background.TextureAddress",
-          "Type": "TextureAddress",
-          "SetsValue": true,
-          "ValueAsInt": 1
-        },
-        {
-          "Name": "Background.TextureHeight",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 24
-        },
-        {
-          "Name": "Background.TextureLeft",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 96
-        },
-        {
-          "Name": "Background.TextureTop",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 48
-        },
-        {
-          "Name": "Background.TextureWidth",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 24
+          "ValueAsBool": true
         },
         {
           "Name": "Background.Width",
@@ -96,28 +80,10 @@
           "ValueAsInt": 2
         },
         {
-          "Name": "Background.XOrigin",
-          "Type": "HorizontalAlignment",
-          "SetsValue": true,
-          "ValueAsInt": 1
-        },
-        {
           "Name": "Background.XUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 6
-        },
-        {
-          "Name": "Background.YOrigin",
-          "Type": "VerticalAlignment",
-          "SetsValue": true,
-          "ValueAsInt": 1
-        },
-        {
-          "Name": "Background.YUnits",
-          "Type": "PositionUnitType",
-          "SetsValue": true,
-          "ValueAsInt": 7
+          "ValueAsInt": 0
         },
         {
           "Name": "BorderBottomInstance.Height",
@@ -670,6 +636,12 @@
           "ValueAsInt": 7
         },
         {
+          "Name": "IsRenderTarget",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
           "Name": "MinHeight",
           "Type": "float?",
           "SetsValue": true,
@@ -748,24 +720,11 @@
           "ValueAsFloat": 256
         }
       ],
-      "VariableLists": [
-        {
-          "Name": "Background.VariableReferences",
-          "Type": "string",
-          "Category": "References",
-          "StringValues": [
-            "Color = Components/Styles.Primary.FillColor"
-          ]
-        }
-      ]
+      "VariableLists": []
     }
   ],
   "Categories": [],
   "Instances": [
-    {
-      "Name": "Background",
-      "BaseType": "NineSlice"
-    },
     {
       "Name": "InnerPanelInstance",
       "BaseType": "Controls/Panel"
@@ -805,6 +764,10 @@
     {
       "Name": "BorderRightInstance",
       "BaseType": "Controls/Panel"
+    },
+    {
+      "Name": "Background",
+      "BaseType": "Rectangle"
     }
   ],
   "Events": [],

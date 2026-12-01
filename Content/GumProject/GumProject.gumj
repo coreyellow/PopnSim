@@ -305,6 +305,11 @@
       "LinkType": 0
     },
     {
+      "Name": "OptionsWindow",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "Styles",
       "ElementType": 1,
       "LinkType": 0

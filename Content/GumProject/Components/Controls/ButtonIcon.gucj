@@ -133,7 +133,8 @@
         },
         {
           "Name": "ButtonCategoryState",
-          "Type": "ButtonCategory"
+          "Type": "ButtonCategory",
+          "ValueAsString": "Enabled"
         },
         {
           "Name": "ExposeChildrenEvents",

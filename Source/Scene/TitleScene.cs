@@ -41,6 +41,8 @@ public class TitleScene : Scene
         _titleScreen.PlayButton.Click += HandlePlayClicked;
         _titleScreen.OptionsButton.Click += HandleOptionsClicked;
         _titleScreen.ExitButton.Click += HandleExitClicked;
+
+        _titleScreen.OptionsWindow.CloseButton.Click += HandleOptionsClosedClicked;
     }
 
     public override void Update(GameTime gameTime)
@@ -67,11 +69,18 @@ public class TitleScene : Scene
     private void HandleOptionsClicked(object sender, EventArgs e)
     {
         _logger.LogInformation("Options button clicked.");
+        _titleScreen.OptionsWindow.IsVisible = true;
     }
 
     private void HandleExitClicked(object sender, EventArgs e)
     {
         _logger.LogInformation("Exit button clicked.");
         Game1.Instance.Exit();
+    }
+
+    private void HandleOptionsClosedClicked(object sender, EventArgs e)
+    {
+        _logger.LogInformation("Options window closed.");
+        _titleScreen.OptionsWindow.IsVisible = false;
     }
 }

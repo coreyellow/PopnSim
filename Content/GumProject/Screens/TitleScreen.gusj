@@ -251,6 +251,12 @@
           "ValueAsInt": 1
         },
         {
+          "Name": "OptionsWindow.Visible",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
           "Name": "PlayButton.Height",
           "Type": "float",
           "SetsValue": true,
@@ -458,6 +464,10 @@
     {
       "Name": "ExitButton",
       "BaseType": "Controls/ButtonStandard"
+    },
+    {
+      "Name": "OptionsWindow",
+      "BaseType": "OptionsWindow"
     }
   ],
   "Events": [],
