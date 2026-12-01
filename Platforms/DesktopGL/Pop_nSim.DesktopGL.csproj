@@ -27,6 +27,14 @@
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
+    <UpToDateCheckInput Include="..\..\Content\GumProject\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\Content\GumProject\**\*">
+      <Link>Content\GumProject\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Gum.MonoGame" Version="2026.11.2.1" />
