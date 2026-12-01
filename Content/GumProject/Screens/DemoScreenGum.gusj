@@ -8,7 +8,7 @@
           "Name": "Background.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "Background.ExposeChildrenEvents",
@@ -20,7 +20,7 @@
           "Name": "Background.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "Background.Height",
@@ -44,7 +44,7 @@
           "Name": "Background.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "Background.SourceFile",
@@ -123,7 +123,7 @@
           "Name": "Background1.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "Background1.ExposeChildrenEvents",
@@ -135,7 +135,7 @@
           "Name": "Background1.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "Background1.Height",
@@ -159,7 +159,7 @@
           "Name": "Background1.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "Background1.SourceFile",
@@ -484,7 +484,7 @@
           "Name": "DemoHud.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "DemoHud.ExposeChildrenEvents",
@@ -496,7 +496,7 @@
           "Name": "DemoHud.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "DemoHud.Height",
@@ -514,7 +514,7 @@
           "Name": "DemoHud.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "DemoHud.SourceFile",
@@ -2047,7 +2047,7 @@
           "Name": "TitleText.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText.CustomFontFile",
@@ -2079,7 +2079,7 @@
           "Name": "TitleText.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText.Height",
@@ -2121,7 +2121,7 @@
           "Name": "TitleText.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText.Text",
@@ -2151,7 +2151,7 @@
           "Name": "TitleText1.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText1.CustomFontFile",
@@ -2183,7 +2183,7 @@
           "Name": "TitleText1.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText1.Height",
@@ -2225,7 +2225,7 @@
           "Name": "TitleText1.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText1.Text",
@@ -2255,7 +2255,7 @@
           "Name": "TitleText2.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText2.CustomFontFile",
@@ -2287,7 +2287,7 @@
           "Name": "TitleText2.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText2.Height",
@@ -2329,7 +2329,7 @@
           "Name": "TitleText2.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "TitleText2.Text",

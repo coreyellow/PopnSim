@@ -318,19 +318,19 @@
               "Name": "LinesSprite.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "LinesSprite.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "LinesSprite.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             }
           ],
           "VariableLists": [

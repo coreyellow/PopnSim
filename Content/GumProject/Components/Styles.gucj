@@ -645,19 +645,19 @@
           "Name": "Primary.FillBlue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "Primary.FillGreen",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "Primary.FillRed",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "Primary.IsFilled",

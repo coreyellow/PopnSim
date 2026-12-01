@@ -63,7 +63,7 @@
           "Name": "NineSliceInstance.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "NineSliceInstance.ExposeChildrenEvents",
@@ -75,7 +75,7 @@
           "Name": "NineSliceInstance.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "NineSliceInstance.Height",
@@ -93,7 +93,7 @@
           "Name": "NineSliceInstance.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "NineSliceInstance.SourceFile",
@@ -239,19 +239,19 @@
               "Name": "NineSliceInstance.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "NineSliceInstance.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "NineSliceInstance.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             }
           ],
           "VariableLists": [
@@ -300,19 +300,19 @@
               "Name": "NineSliceInstance.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "NineSliceInstance.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "NineSliceInstance.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             }
           ],
           "VariableLists": [

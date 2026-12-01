@@ -812,19 +812,19 @@
               "Name": "Bar.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "Bar.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "Bar.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             }
           ],
           "VariableLists": [

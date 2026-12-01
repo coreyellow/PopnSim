@@ -9,7 +9,7 @@
           "Name": "CheckBoxBackground.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "CheckBoxBackground.ExposeChildrenEvents",
@@ -21,7 +21,7 @@
           "Name": "CheckBoxBackground.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "CheckBoxBackground.Height",
@@ -39,7 +39,7 @@
           "Name": "CheckBoxBackground.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "CheckBoxBackground.SourceFile",
@@ -505,19 +505,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",
@@ -588,19 +588,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",
@@ -671,19 +671,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",
@@ -1501,19 +1501,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",
@@ -1584,19 +1584,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",
@@ -1667,19 +1667,19 @@
               "Name": "CheckBoxBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "CheckBoxBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "FocusedIndicator.Visible",

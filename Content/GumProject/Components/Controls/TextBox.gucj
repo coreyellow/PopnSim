@@ -118,13 +118,13 @@
           "Name": "CaretInstance.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "CaretInstance.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "CaretInstance.Height",
@@ -148,7 +148,7 @@
           "Name": "CaretInstance.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "CaretInstance.SourceFile",
@@ -600,7 +600,7 @@
           "Name": "SelectionInstance.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "SelectionInstance.ExposeChildrenEvents",
@@ -612,7 +612,7 @@
           "Name": "SelectionInstance.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "SelectionInstance.Height",
@@ -636,7 +636,7 @@
           "Name": "SelectionInstance.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "SelectionInstance.SourceFile",

@@ -195,7 +195,7 @@
           "Name": "RadioBackground.Blue",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 177
+          "ValueAsInt": 0
         },
         {
           "Name": "RadioBackground.ExposeChildrenEvents",
@@ -207,7 +207,7 @@
           "Name": "RadioBackground.Green",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 159
+          "ValueAsInt": 0
         },
         {
           "Name": "RadioBackground.Height",
@@ -225,7 +225,7 @@
           "Name": "RadioBackground.Red",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 6
+          "ValueAsInt": 0
         },
         {
           "Name": "RadioBackground.SourceFile",
@@ -511,19 +511,19 @@
               "Name": "RadioBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "TextInstance.Blue",
@@ -588,19 +588,19 @@
               "Name": "RadioBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "TextInstance.Blue",
@@ -1127,19 +1127,19 @@
               "Name": "RadioBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "TextInstance.Blue",
@@ -1204,19 +1204,19 @@
               "Name": "RadioBackground.Blue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 177
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Green",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 159
+              "ValueAsInt": 0
             },
             {
               "Name": "RadioBackground.Red",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 6
+              "ValueAsInt": 0
             },
             {
               "Name": "TextInstance.Blue",
