@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+	<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+	<EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+	<IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="Gum.MonoGame" Version="2026.11.2.1" />
+	<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
+	<PackageReference Include="MonoGame.Extended" Version="6.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+	<UpToDateCheckInput Include="Content\GumProject\**\*" />
+	<Content Include="Content\GumProject\**\*">
+	  <Link>Content\GumProject\%(RecursiveDir)%(Filename)%(Extension)</Link>
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	</Content>
+  </ItemGroup>
+</Project>
