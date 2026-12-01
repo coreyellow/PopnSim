@@ -126,6 +126,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
         IsFixedTimeStep = false;
         TargetElapsedTime = TimeSpan.FromSeconds(1.0 / FPSCap);
 
+        Window.AllowUserResizing = true;
+
         Content = base.Content;
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
@@ -143,6 +145,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
         Input = new InputManager();
 
         GumProject = GumUI.Initialize(this, "GumProject/GumProject.gumj");
+        GumUI.EnableExpandToWindow();
 
         // Start with the title scene
         ChangeScene(new TitleScene());
