@@ -41,11 +41,11 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
         });
     }
     public TextRuntime FpsCounterText { get; protected set; }
-    public TextRuntime TitleText { get; protected set; }
     public Panel MenuButtons { get; protected set; }
     public ButtonStandard PlayButton { get; protected set; }
     public ButtonStandard OptionsButton { get; protected set; }
     public ButtonStandard ExitButton { get; protected set; }
+    public TitleText TitleText { get; protected set; }
     public OptionsWindow OptionsWindow { get; protected set; }
 
     public TitleScreen(InteractiveGue visual) : base(visual)
@@ -61,11 +61,11 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
     {
         base.ReactToVisualChanged();
         FpsCounterText = this.Visual?.GetGraphicalUiElementByName("FpsCounterText") as global::Gum.GueDeriving.TextRuntime;
-        TitleText = this.Visual?.GetGraphicalUiElementByName("TitleText") as global::Gum.GueDeriving.TextRuntime;
         MenuButtons = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<Panel>(this.Visual,"MenuButtons");
         PlayButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"PlayButton");
         OptionsButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"OptionsButton");
         ExitButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"ExitButton");
+        TitleText = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<TitleText>(this.Visual,"TitleText");
         OptionsWindow = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<OptionsWindow>(this.Visual,"OptionsWindow");
         CustomInitialize();
     }

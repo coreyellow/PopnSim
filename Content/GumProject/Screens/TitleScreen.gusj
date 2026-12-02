@@ -251,6 +251,11 @@
           "ValueAsInt": 1
         },
         {
+          "Name": "OptionsWindow.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "OptionsWindow.Visible",
           "Type": "bool",
           "SetsValue": true,
@@ -334,70 +339,9 @@
           "ValueAsInt": 1
         },
         {
-          "Name": "TitleText.FontScale",
-          "Type": "float",
-          "SetsValue": true,
-          "ValueAsFloat": 1
-        },
-        {
-          "Name": "TitleText.FontSize",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 72
-        },
-        {
-          "Name": "TitleText.HasEvents",
-          "Type": "bool",
-          "SetsValue": true,
-          "ValueAsBool": false
-        },
-        {
-          "Name": "TitleText.HorizontalAlignment",
-          "Type": "HorizontalAlignment",
-          "SetsValue": true,
-          "ValueAsInt": 1
-        },
-        {
-          "Name": "TitleText.IsBold",
-          "Type": "bool",
-          "SetsValue": true,
-          "ValueAsBool": true
-        },
-        {
-          "Name": "TitleText.OutlineThickness",
-          "Type": "int",
-          "SetsValue": true,
-          "ValueAsInt": 0
-        },
-        {
-          "Name": "TitleText.Text",
+          "Name": "TitleText.Parent",
           "Type": "string",
-          "SetsValue": true,
-          "ValueAsString": "Pop\u0027n Sim"
-        },
-        {
-          "Name": "TitleText.UseCustomFont",
-          "Type": "bool",
-          "SetsValue": true,
-          "ValueAsBool": false
-        },
-        {
-          "Name": "TitleText.VerticalAlignment",
-          "Type": "VerticalAlignment",
-          "SetsValue": true,
-          "ValueAsInt": 0
-        },
-        {
-          "Name": "TitleText.Width",
-          "Type": "float",
-          "SetsValue": true,
-          "ValueAsFloat": 0
-        },
-        {
-          "Name": "TitleText.WidthUnits",
-          "Type": "DimensionUnitType",
-          "SetsValue": true,
-          "ValueAsInt": 2
+          "SetsValue": true
         },
         {
           "Name": "TitleText.X",
@@ -446,10 +390,6 @@
       "BaseType": "Text"
     },
     {
-      "Name": "TitleText",
-      "BaseType": "Text"
-    },
-    {
       "Name": "MenuButtons",
       "BaseType": "Controls/Panel"
     },
@@ -464,6 +404,10 @@
     {
       "Name": "ExitButton",
       "BaseType": "Controls/ButtonStandard"
+    },
+    {
+      "Name": "TitleText",
+      "BaseType": "TitleText"
     },
     {
       "Name": "OptionsWindow",

@@ -313,6 +313,11 @@
       "Name": "Styles",
       "ElementType": 1,
       "LinkType": 0
+    },
+    {
+      "Name": "TitleText",
+      "ElementType": 1,
+      "LinkType": 0
     }
   ],
   "StandardElementReferences": [
