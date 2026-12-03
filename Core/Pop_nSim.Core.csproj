@@ -12,8 +12,8 @@
 	<PackageReference Include="MonoGame.Extended" Version="6.1.1" />
   </ItemGroup>
   <ItemGroup>
-	<UpToDateCheckInput Include="Content\GumProject\**\*" />
-	<Content Include="Content\GumProject\**\*">
+	<UpToDateCheckInput Include="..\Content\GumProject\**\*" />
+	<Content Include="..\Content\GumProject\**\*">
 	  <Link>Content\GumProject\%(RecursiveDir)%(Filename)%(Extension)</Link>
 	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
