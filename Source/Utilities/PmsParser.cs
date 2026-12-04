@@ -7,8 +7,46 @@ public static class PmsParser
 {
     public static ChartMetadata ParseChartMetadata(string filePath)
     {
-        byte[] chartBytes = File.ReadAllBytes(filePath);
-        // Implementation for parsing PMS chart metadata
-        throw new NotImplementedException();
+        string title = "";
+        string artist = "";
+        string genre = "";
+        double initialBpm = 0;
+        int level = 0;
+        Difficulty difficulty = Difficulty.Custom;
+        float totalRecovery = 0;
+
+        foreach (string line in File.ReadLines(filePath))
+        {
+            if (line.StartsWith("#TITLE"))
+            {
+                title = line[6..].Trim();
+            }
+            else if (line.StartsWith("#ARTIST"))
+            {
+                artist = line[7..].Trim();
+            }
+            else if (line.StartsWith("#GENRE"))
+            {
+                genre = line[6..].Trim();
+            }
+            else if (line.StartsWith("#BPM"))
+            {
+                initialBpm = double.Parse(line[4..].Trim());
+            }
+            else if (line.StartsWith("#PLAYLEVEL"))
+            {
+                level = int.Parse(line[10..].Trim());
+            }
+            else if (line.StartsWith("#DIFFICULTY"))
+            {
+                difficulty = Enum.Parse<Difficulty>(line[11..].Trim(), true);
+            }
+            else if (line.StartsWith("#TOTAL"))
+            {
+                totalRecovery = float.Parse(line[9..].Trim());
+            }
+        }
+
+        return new ChartMetadata(title, artist, genre, initialBpm, level, difficulty, totalRecovery);
     }
 }
