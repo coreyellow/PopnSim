@@ -1,7 +1,8 @@
 ﻿using CsvHelper;
 using System;
+using PopnSim.Utilities;
 
-namespace PopnSim.Utilities;
+namespace PopnSim.Chart;
 
 public class Chart
 {
