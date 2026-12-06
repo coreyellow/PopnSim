@@ -48,6 +48,6 @@ public static class PmsParser
             }
         }
 
-        return new ChartMetadata(title, artist, genre, initialBpm, level, difficulty, totalRecovery);
+        return new ChartMetadata(level, difficulty, totalRecovery);
     }
 }

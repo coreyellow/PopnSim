@@ -15,6 +15,6 @@ public class Chart
 
     public override string ToString()
     {
-        return $"{Metadata.Title} by {Metadata.Artist} ({Metadata.Genre}) - Level {Metadata.Level}, Difficulty: {Metadata.Difficulty}, BPM: {Metadata.InitialBpm}, Total Recovery: {Metadata.TotalRecovery}";
+        return $"Level {Metadata.Level}, Difficulty: {Metadata.Difficulty}, Total Recovery: {Metadata.TotalRecovery}";
     }
 }
