@@ -8,10 +8,6 @@ public static class PmsParser
 {
     public static ChartMetadata ParseChartMetadata(string filePath)
     {
-        string title = "";
-        string artist = "";
-        string genre = "";
-        double initialBpm = 0;
         int level = 0;
         Difficulty difficulty = Difficulty.Custom;
         float totalRecovery = 0;
@@ -20,19 +16,19 @@ public static class PmsParser
         {
             if (line.StartsWith("#TITLE"))
             {
-                title = line[6..].Trim();
+                string title = line[6..].Trim();
             }
             else if (line.StartsWith("#ARTIST"))
             {
-                artist = line[7..].Trim();
+                string artist = line[7..].Trim();
             }
             else if (line.StartsWith("#GENRE"))
             {
-                genre = line[6..].Trim();
+                string genre = line[6..].Trim();
             }
             else if (line.StartsWith("#BPM"))
             {
-                initialBpm = double.Parse(line[4..].Trim());
+                double initialBpm = double.Parse(line[4..].Trim());
             }
             else if (line.StartsWith("#PLAYLEVEL"))
             {

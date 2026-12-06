@@ -12,4 +12,11 @@ public class Chartset
         Metadata = metadata;
         Charts = charts;
     }
+
+    public override string ToString()
+    {
+        return $"Chartset: {Metadata.Artist} - {Metadata.Title}, " +
+            $"Genre: {Metadata.Genre}, " +
+            $"InitialBpm: {Metadata.InitialBpm}, Charts: {Charts.Length}";
+    }
 }
