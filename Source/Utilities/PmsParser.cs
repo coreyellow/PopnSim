@@ -13,49 +13,78 @@ public static class PmsParser
             throw new FileNotFoundException($"The file '{filePath}' does not exist.");
         }
 
-        string title = "";
-        string artist = "";
-        string genre = "";
-        double initialBpm = 0;
-        int level = 0;
-        Difficulty difficulty = Difficulty.Custom;
-        float totalRecovery = 0;
+        string? title = null;
+        string? artist = null;
+        string? genre = null;
+        double? initialBpm = null;
+        int? level = null;
+        Difficulty? difficulty = null;
+        float? totalRecovery = null;
 
         foreach (string line in File.ReadLines(filePath))
         {
-            if (line.StartsWith("#TITLE"))
+            int separator = line.IndexOf(' ');
+            if (separator < 0)
             {
-                title = line[6..].Trim();
+                separator = line.IndexOf('\t');
             }
-            else if (line.StartsWith("#ARTIST"))
+
+            if (separator < 0)
             {
-                artist = line[7..].Trim();
+                continue;
             }
-            else if (line.StartsWith("#GENRE"))
+
+            string key = line[..separator];
+            string value = line[(separator + 1)..].Trim();
+
+            switch (key)
             {
-                genre = line[6..].Trim();
-            }
-            else if (line.StartsWith("#BPM"))
-            {
-                initialBpm = double.Parse(line[4..].Trim());
-            }
-            else if (line.StartsWith("#PLAYLEVEL"))
-            {
-                level = int.Parse(line[10..].Trim());
-            }
-            else if (line.StartsWith("#DIFFICULTY"))
-            {
-                difficulty = Enum.Parse<Difficulty>(line[11..].Trim(), true);
-            }
-            else if (line.StartsWith("#TOTAL"))
-            {
-                totalRecovery = float.Parse(line[9..].Trim());
+                case "#TITLE":
+                    title = value;
+                    break;
+                case "#ARTIST":
+                    artist = value;
+                    break;
+                case "#GENRE":
+                    genre = value;
+                    break;
+                case "#BPM":
+                    initialBpm = double.Parse(value);
+                    break;
+                case "#PLAYLEVEL":
+                    level = int.Parse(value);
+                    break;
+                case "#DIFFICULTY":
+                    difficulty = Enum.Parse<Difficulty>(value, true);
+                    break;
+                case "#TOTAL":
+                    totalRecovery = float.Parse(value);
+                    break;
             }
         }
 
         return (
-            new ChartsetMetadata(title, artist, genre, initialBpm),
-            new ChartMetadata(level, difficulty, totalRecovery)
+            new ChartsetMetadata(
+                Required(title, filePath),
+                Required(artist, filePath),
+                Required(genre, filePath),
+                Required(initialBpm, filePath)),
+            new ChartMetadata(
+                Required(level, filePath),
+                Required(difficulty, filePath),
+                Required(totalRecovery, filePath))
         );
+    }
+
+    private static T Required<T>(T? value, string filePath) where T : struct
+    {
+        return value ?? throw new InvalidDataException(
+            $"Missing required field '{nameof(value)}' in PMS file '{filePath}'.");
+    }
+
+    private static string Required(string? value, string filePath)
+    {
+        return value ?? throw new InvalidDataException(
+            $"Missing required field '{nameof(value)}' in PMS file '{filePath}'.");
     }
 }
