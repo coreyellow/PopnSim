@@ -6,8 +6,17 @@ namespace PopnSim.Utilities;
 
 public static class PmsParser
 {
-    public static ChartMetadata ParseChartMetadata(string filePath)
+    public static (ChartsetMetadata, ChartMetadata) ParseChartFile(string filePath)
     {
+        if (!File.Exists(filePath))
+        {
+            throw new FileNotFoundException($"The file '{filePath}' does not exist.");
+        }
+
+        string title = "";
+        string artist = "";
+        string genre = "";
+        double initialBpm = 0;
         int level = 0;
         Difficulty difficulty = Difficulty.Custom;
         float totalRecovery = 0;
@@ -16,19 +25,19 @@ public static class PmsParser
         {
             if (line.StartsWith("#TITLE"))
             {
-                string title = line[6..].Trim();
+                title = line[6..].Trim();
             }
             else if (line.StartsWith("#ARTIST"))
             {
-                string artist = line[7..].Trim();
+                artist = line[7..].Trim();
             }
             else if (line.StartsWith("#GENRE"))
             {
-                string genre = line[6..].Trim();
+                genre = line[6..].Trim();
             }
             else if (line.StartsWith("#BPM"))
             {
-                double initialBpm = double.Parse(line[4..].Trim());
+                initialBpm = double.Parse(line[4..].Trim());
             }
             else if (line.StartsWith("#PLAYLEVEL"))
             {
@@ -44,6 +53,9 @@ public static class PmsParser
             }
         }
 
-        return new ChartMetadata(level, difficulty, totalRecovery);
+        return (
+            new ChartsetMetadata(title, artist, genre, initialBpm),
+            new ChartMetadata(level, difficulty, totalRecovery)
+        );
     }
 }
