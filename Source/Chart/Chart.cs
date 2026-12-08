@@ -2,7 +2,7 @@
 using System;
 using PopnSim.Utilities;
 
-namespace PopnSim.Chart;
+namespace PopnSim.Charting;
 
 public class Chart
 {

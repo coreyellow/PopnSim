@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace PopnSim.Chart;
+namespace PopnSim.Charting;
 
 public class Chartset
 {
@@ -17,6 +17,6 @@ public class Chartset
     {
         return $"Chartset: {Metadata.Artist} - {Metadata.Title}, " +
             $"Genre: {Metadata.Genre}, " +
-            $"InitialBpm: {Metadata.InitialBpm}, Charts: {Charts.Length}";
+            $"InitialBpm: {Metadata.InitialBpm}, Charting: {Charts.Length}";
     }
 }

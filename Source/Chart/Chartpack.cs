@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace PopnSim.Chart;
+namespace PopnSim.Charting;
 
 public class Chartpack
 {

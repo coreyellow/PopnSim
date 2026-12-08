@@ -1,4 +1,4 @@
-﻿namespace PopnSim.Chart;
+﻿namespace PopnSim.Charting;
 
 public readonly struct ChartMetadata(int? level, Difficulty? difficulty, float? totalRecovery)
 {

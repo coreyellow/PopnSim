@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace PopnSim.Chart;
+namespace PopnSim.Charting;
 
 public enum Difficulty
 {
