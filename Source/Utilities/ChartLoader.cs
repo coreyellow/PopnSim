@@ -21,16 +21,12 @@ public static class ChartLoader
         foreach (var packDirectory in Directory.GetDirectories(songsDirectory))
         {
             string packTitle = Path.GetFileName(packDirectory);
-            Console.WriteLine($"Loading chartpack: {packTitle}");
-
             List<Chartset> chartsets = [];
 
             // Iterate through sets
             foreach (var setDirectory in Directory.GetDirectories(packDirectory))
             {
                 string setTitle = Path.GetFileName(setDirectory);
-                Console.WriteLine($"    Loading chartset: {setTitle}");
-
                 List<Chart> charts = [];
                 ChartsetMetadata? csMeta = null;
 
@@ -52,7 +48,6 @@ public static class ChartLoader
                     {
                         throw new Exception($"Inconsistent chartset metadata found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                     }
-                    Console.WriteLine($"        Loaded chart: {chart}");
                 }
 
                 if (csMeta is null)
@@ -62,8 +57,6 @@ public static class ChartLoader
 
                 Chartset chartset = new Chartset((ChartsetMetadata) csMeta, charts.ToArray());
                 chartsets.Add(chartset);
-
-                Console.WriteLine($"    {chartset}");
             }
 
             Chartpack chartpack = new Chartpack(packTitle, chartsets);
