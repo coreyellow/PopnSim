@@ -8,9 +8,9 @@ public class Chart
 {
     public ChartMetadata Metadata { get; init; }
 
-    public Chart(string filePath)
+    public Chart(ChartMetadata metadata)
     {
-        Metadata = PmsParser.ParseChartMetadata(filePath);
+        Metadata = metadata;
     }
 
     public override string ToString()

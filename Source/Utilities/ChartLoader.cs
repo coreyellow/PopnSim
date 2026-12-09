@@ -32,12 +32,38 @@ public static class ChartLoader
                 Console.WriteLine($"    Loading chartset: {setTitle}");
 
                 List<Chart> charts = [];
+                ChartsetMetadata? csMeta = null;
 
                 // Iterate through charts
                 foreach (var chartFile in Directory.GetFiles(setDirectory, "*.pms"))
                 {
-                    Console.WriteLine($"        Loading chart: {Path.GetFileName(chartFile)}");
+                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = PmsParser.ParseChartFile(chartFile);
+                    Chart chart = new Chart(cMeta);
+                    charts.Add(chart);
+
+                    // Set the chartset metadata from the first chart in the set
+                    if (csMeta is null)
+                    {
+                        csMeta = tempCsMeta;
+                    }
+
+                    // Ensure that the chartset metadata is consistent across all charts in the set
+                    if (csMeta is not null && !csMeta.Equals(tempCsMeta))
+                    {
+                        throw new Exception($"Inconsistent chartset metadata found in chartset '{setTitle}' of chartpack '{packTitle}'.");
+                    }
+                    Console.WriteLine($"        Loaded chart: {chart}");
                 }
+
+                if (csMeta is null)
+                {
+                    throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
+                }
+
+                Chartset chartset = new Chartset((ChartsetMetadata) csMeta, charts.ToArray());
+                chartsets.Add(chartset);
+
+                Console.WriteLine($"    Loaded chartset: {chartset}");
             }
 
             Chartpack chartpack = new Chartpack(packTitle, chartsets);
