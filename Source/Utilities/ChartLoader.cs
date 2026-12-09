@@ -63,11 +63,13 @@ public static class ChartLoader
                 Chartset chartset = new Chartset((ChartsetMetadata) csMeta, charts.ToArray());
                 chartsets.Add(chartset);
 
-                Console.WriteLine($"    Loaded chartset: {chartset}");
+                Console.WriteLine($"    {chartset}");
             }
 
             Chartpack chartpack = new Chartpack(packTitle, chartsets);
             songs.Add(chartpack);
+
+            Console.WriteLine(chartpack);
         }
     }
 }
