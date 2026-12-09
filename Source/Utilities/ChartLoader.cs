@@ -55,7 +55,7 @@ public static class ChartLoader
                     throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                 }
 
-                Chartset chartset = new Chartset((ChartsetMetadata) csMeta, charts.ToArray());
+                Chartset chartset = new Chartset(setTitle, (ChartsetMetadata) csMeta, charts.ToArray());
                 chartsets.Add(chartset);
             }
 

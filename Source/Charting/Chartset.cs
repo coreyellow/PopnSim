@@ -4,11 +4,13 @@ namespace PopnSim.Charting;
 
 public class Chartset
 {
+    public string DirName { get; init; }
     public ChartsetMetadata Metadata { get; init; }
     public Chart[] Charts { get; init; }
 
-    public Chartset(ChartsetMetadata metadata, Chart[] charts)
+    public Chartset(string dirName, ChartsetMetadata metadata, Chart[] charts)
     {
+        DirName = dirName;
         Metadata = metadata;
         Charts = charts;
     }
