@@ -1,11 +1,11 @@
 ﻿namespace PopnSim.Charting;
 
-public readonly struct ChartMetadata(int? level, Difficulty? difficulty, float? totalRecovery)
+public readonly struct ChartMetadata(uint? level, Difficulty? difficulty, float? totalRecovery)
 {
     /// <summary>
     /// The level of difficulty of the chart (1-50).
     /// </summary>
-    public readonly int? Level = level;
+    public readonly uint? Level = level;
 
     /// <summary>
     /// The difficulty of the chart relative to other charts.

@@ -24,7 +24,7 @@ public static class PmsParser
         string? artist = null;
         string? genre = null;
         double? initialBpm = null;
-        int? level = null;
+        uint? level = null;
         Difficulty? difficulty = null;
         float? totalRecovery = null;
 
@@ -59,7 +59,7 @@ public static class PmsParser
                     initialBpm = double.Parse(value);
                     break;
                 case "#PLAYLEVEL":
-                    level = int.Parse(value);
+                    level = uint.Parse(value);
                     break;
                 case "#DIFFICULTY":
                     difficulty = Enum.Parse<Difficulty>(value, true);
