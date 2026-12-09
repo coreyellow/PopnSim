@@ -8,7 +8,7 @@ namespace PopnSim.Utilities;
 
 public static class ChartLoader
 {
-    public static void LoadCharts(string songsDirectory)
+    public static List<Chartpack> LoadCharts(string songsDirectory)
     {
         if (!Directory.Exists(songsDirectory))
         {
@@ -71,5 +71,7 @@ public static class ChartLoader
 
             Console.WriteLine(chartpack);
         }
+
+        return songs;
     }
 }

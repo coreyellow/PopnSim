@@ -1,11 +1,18 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using PopnSim.Charting;
 
 namespace PopnSim.Utilities;
 
 public static class PmsParser
 {
+    static PmsParser()
+    {
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    }
+
     public static (ChartsetMetadata, ChartMetadata) ParseChartFile(string filePath)
     {
         if (!File.Exists(filePath))
@@ -21,7 +28,7 @@ public static class PmsParser
         Difficulty? difficulty = null;
         float? totalRecovery = null;
 
-        foreach (string line in File.ReadLines(filePath))
+        foreach (string line in File.ReadLines(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
         {
             int separator = line.IndexOf(' ');
             if (separator < 0)
