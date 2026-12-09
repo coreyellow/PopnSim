@@ -13,8 +13,23 @@ internal class Program
         Console.OutputEncoding = System.Text.Encoding.GetEncoding(932);
 
         Console.WriteLine(Directory.GetCurrentDirectory());
-        var songs = ChartLoader.LoadCharts("../../../../Songs");
-        
+        List<Chartpack> songs = ChartLoader.LoadCharts("../../../../Songs");
+
+        // Test loading a specific chart
+        Chartset testSet = songs[0].Chartsets[0];
+        Chart testChart = testSet.Charts[0];
+        ChartLoader.LoadChartNotes(testSet, ref testChart);
+
+        List<Note> testNotes = testChart.Notes.OrderBy(n => n.Time).ToList();
+        for (int i = testNotes.Count - 1; i >= 0; i--)
+        {
+            Note note = testNotes[i];
+            string noteVisual = "---------";
+            char[] noteVisualChars = noteVisual.ToCharArray();
+            noteVisualChars[(int)(note.Lane - 1)] = '0';
+            Console.WriteLine($"{i} - Time: {note.Time}, Lane: {new string(noteVisualChars)}, Keysound: {note.KeysoundFile}");
+        }
+
         Console.WriteLine("Press any key to exit...");
         Console.ReadKey(true);
     }

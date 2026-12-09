@@ -7,18 +7,20 @@ namespace PopnSim.Charting;
 
 public class Chart
 {
+    public string Filepath { get; init; }
     public ChartMetadata Metadata { get; init; }
     public List<Note> Notes { get; set; }
 
     /// <summary>
     /// Checks if notes are loaded in the chart.
     /// </summary>
-    public bool IsLoaded { get; private set; }
-    public Chart(ChartMetadata metadata)
+    public bool NotesLoaded { get; set; }
+    public Chart(string filepath, ChartMetadata metadata)
     {
+        Filepath = filepath;
         Metadata = metadata;
         Notes = new List<Note>();
-        IsLoaded = false;
+        NotesLoaded = false;
     }
 
     public override string ToString()

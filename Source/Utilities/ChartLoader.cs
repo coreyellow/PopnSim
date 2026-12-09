@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Resources;
 using Microsoft.Xna.Framework.Graphics;
 using PopnSim.Charting;
 
@@ -33,8 +34,8 @@ public static class ChartLoader
                 // Iterate through charts
                 foreach (var chartFile in Directory.GetFiles(setDirectory, "*.pms"))
                 {
-                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = PmsParser.ParseChartFile(chartFile);
-                    Chart chart = new Chart(cMeta);
+                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = PmsParser.ParseChartMetadata(chartFile);
+                    Chart chart = new Chart(chartFile, cMeta);
                     charts.Add(chart);
 
                     // Set the chartset metadata from the first chart in the set
@@ -66,5 +67,16 @@ public static class ChartLoader
         }
 
         return songs;
+    }
+
+    public static void LoadChartNotes(Chartset chartset, ref Chart chart)
+    {
+        if (chart.NotesLoaded)
+        {
+            return;
+        }
+        List<Note> notes = PmsParser.ParseChartNotes(chart.Filepath, chartset.Metadata.InitialBpm);
+        chart.Notes = notes;
+        chart.NotesLoaded = true;
     }
 }
