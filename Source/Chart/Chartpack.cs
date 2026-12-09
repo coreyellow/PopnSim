@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PopnSim.Charting;
 
@@ -14,8 +15,13 @@ public class Chartpack
 		Chartsets = chartsets;
 	}
 
+    public int CountCharts()
+    {
+        return Chartsets.Sum(chartset => chartset.Charts.Length);
+    }
+
     public override string ToString()
     {
-        return $"Chartpack: {Title}, Chartsets: {Chartsets.Count}";
+        return $"Chartpack: {Title}, Chartsets: {Chartsets.Count}, Total Charts: {CountCharts()}";
     }
 }
