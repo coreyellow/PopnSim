@@ -17,6 +17,6 @@ public class Chartset
     {
         return $"Chartset: {Metadata.Artist} - {Metadata.Title}, " +
             $"Genre: {Metadata.Genre}, " +
-            $"InitialBpm: {Metadata.InitialBpm}, Charting: {Charts.Length}";
+            $"InitialBpm: {Metadata.InitialBpm}, Charts: {Charts.Length}";
     }
 }
