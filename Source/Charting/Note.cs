@@ -1,8 +1,21 @@
 ﻿using System;
 
-public class Class1
+namespace PopnSim.Charting;
+
+public struct Note
 {
-	public Class1()
-	{
-	}
+    /// <summary>
+    /// The time in miliseconds at which the note occurs after the start of the chart.
+    /// </summary>
+    public readonly uint Time;
+
+    /// <summary>
+    /// The lane in which the note occurs.
+    /// </summary>
+    public readonly uint Lane;
+
+    /// <summary>
+    /// The keysound file associated with the note.
+    /// </summary>
+    public readonly string? KeysoundFile;
 }
