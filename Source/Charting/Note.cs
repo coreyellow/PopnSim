@@ -2,7 +2,7 @@
 
 namespace PopnSim.Charting;
 
-public struct Note
+public readonly struct Note
 {
     /// <summary>
     /// The time in miliseconds at which the note occurs after the start of the chart.
