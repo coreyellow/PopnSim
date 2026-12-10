@@ -153,7 +153,13 @@ public static class PmsParser
                     currBpm = double.Parse(rest);
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
-                case "11" or "12" or "13" or "14" or "15" or "22" or "23" or "24" or "25": // Note channels
+                case "08": // Extended BPM change
+                    // TODO
+                    break;
+                case "09": // Stop event
+                    // TODO
+                    break;
+                case "11" or "12" or "13" or "14" or "15" or "22" or "23" or "24" or "25": // Regular note
                     List<string> noteObjects = new List<string>();
                     for (int i = 0; i < rest.Length; i += 2)
                     {
@@ -179,6 +185,12 @@ public static class PmsParser
                         });
                     }
 
+                    break;
+                case "31" or "32" or "33" or "34" or "35" or "42" or "43" or "44" or "45": // Invisible note
+                    // TODO
+                    break;
+                case "51" or "52" or "53" or "54" or "55" or "62" or "63" or "64" or "65": // Long note start/end
+                    // TODO
                     break;
             }
         }
