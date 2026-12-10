@@ -214,7 +214,7 @@ public static class PmsParser
         // Followed by two alphanumeric characters (the key)
         // Followed by the rest of the line after whitespace (the value)
         var regex = new Regex(@"^#WAV(\w{2})\s+(.+)$");
-        foreach (string line in File.ReadLines(filePath))
+        foreach (string line in File.ReadLines(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
         {
             var match = regex.Match(line);
             if (match.Success)
