@@ -168,14 +168,14 @@ public static class PmsParser
                         noteObjects.Add(rest.Substring(i, 2));
                     }
 
-                    foreach (string noteObj in noteObjects)
+                    for (int noteIndex = 0; noteIndex < noteObjects.Count; noteIndex++)
                     {
+                        string noteObj = noteObjects[noteIndex];
                         if (noteObj == "00")
                         {
                             continue; // No note in this position
                         }
-
-                        int noteIndex = noteObjects.IndexOf(noteObj);
+                        
                         int quantization = noteObjects.Count;
                         double relativeTime = noteIndex * (currMeasureTime / quantization);
 
