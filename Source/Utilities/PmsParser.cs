@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Text;
 using PopnSim.Charting;
@@ -152,7 +151,7 @@ public static class PmsParser
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "03": // BPM change
-                    currBpm = double.Parse(rest);
+                    currBpm = (double) Convert.ToInt32(rest, 16); // Convert from hex to decimal
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "08": // Extended BPM change
