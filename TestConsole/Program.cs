@@ -13,10 +13,10 @@ internal class Program
         Console.OutputEncoding = System.Text.Encoding.GetEncoding(932);
 
         Console.WriteLine(Directory.GetCurrentDirectory());
-        List<Chartpack> songs = ChartLibrary.LoadCharts("../../../../Songs");
+        ChartLibrary.LoadCharts("../../../../Songs");
 
         // Test loading a specific chart
-        Chartset testSet = songs[0].Chartsets[0];
+        Chartset testSet = ChartLibrary.Songs[0].Chartsets[0];
         Chart testChart = testSet.Charts[0];
         ChartLibrary.LoadChartNotes(testSet, ref testChart);
 

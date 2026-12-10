@@ -9,14 +9,16 @@ namespace PopnSim.Utilities;
 
 public static class ChartLibrary
 {
-    public static List<Chartpack> LoadCharts(string songsDirectory)
+    public static List<Chartpack> Songs { get; private set; } = new List<Chartpack>();
+
+    public static void LoadCharts(string songsDirectory)
     {
         if (!Directory.Exists(songsDirectory))
         {
             throw new DirectoryNotFoundException($"The directory '{songsDirectory}' does not exist.");
         }
 
-        List<Chartpack> songs = [];
+        Songs.Clear();
 
         // Iterate through packs
         foreach (var packDirectory in Directory.GetDirectories(songsDirectory))
@@ -61,12 +63,10 @@ public static class ChartLibrary
             }
 
             Chartpack chartpack = new Chartpack(packTitle, chartsets);
-            songs.Add(chartpack);
+            Songs.Add(chartpack);
 
             Console.WriteLine(chartpack);
         }
-
-        return songs;
     }
 
     public static void LoadChartNotes(Chartset chartset, ref Chart chart)
