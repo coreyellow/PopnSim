@@ -74,14 +74,14 @@ public static class PmsParser
 
         return (
             new ChartsetMetadata(
-                Required(title, filePath),
-                Required(artist, filePath),
-                Required(genre, filePath),
-                Required(initialBpm, filePath)),
+                Required(title, "#TITLE", filePath),
+                Required(artist, "#ARTIST", filePath),
+                Required(genre, "#GENRE", filePath),
+                Required(initialBpm, "#BPM", filePath)),
             new ChartMetadata(
-                Required(level, filePath),
-                Required(difficulty, filePath),
-                Required(totalRecovery, filePath))
+                Required(level, "#PLAYLEVEL", filePath),
+                Required(difficulty, "#DIFFICULTY", filePath),
+                Required(totalRecovery, "#TOTAL", filePath))
         );
     }
 
@@ -240,15 +240,15 @@ public static class PmsParser
         return beatTime * measureLength;
     }
 
-    private static T Required<T>(T? value, string filePath) where T : struct
+    private static T Required<T>(T? value, string field, string filePath) where T : struct
     {
         return value ?? throw new InvalidDataException(
-            $"Missing required field '{nameof(value)}' in PMS file '{filePath}'.");
+            $"Missing required field '{field}' in PMS file '{filePath}'.");
     }
 
-    private static string Required(string? value, string filePath)
+    private static string Required(string? value, string field, string filePath)
     {
         return value ?? throw new InvalidDataException(
-            $"Missing required field '{nameof(value)}' in PMS file '{filePath}'.");
+            $"Missing required field '{field}' in PMS file '{filePath}'.");
     }
 }
