@@ -7,7 +7,7 @@ using PopnSim.Charting;
 
 namespace PopnSim.Utilities;
 
-public static class ChartLoader
+public static class ChartLibrary
 {
     public static List<Chartpack> LoadCharts(string songsDirectory)
     {
