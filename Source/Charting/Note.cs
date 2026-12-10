@@ -5,7 +5,7 @@ namespace PopnSim.Charting;
 public readonly struct Note
 {
     /// <summary>
-    /// The time in miliseconds at which the note occurs after the start of the chart.
+    /// The time in milliseconds at which the note occurs after the start of the chart.
     /// </summary>
     public readonly uint Time { get; init; }
 
