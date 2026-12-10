@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Text;
 using PopnSim.Charting;
+using System.Globalization;
 
 namespace PopnSim.Utilities;
 
@@ -57,16 +58,16 @@ public static class PmsParser
                     genre = value;
                     break;
                 case "#BPM":
-                    initialBpm = double.Parse(value);
+                    initialBpm = double.Parse(value, CultureInfo.InvariantCulture);
                     break;
                 case "#PLAYLEVEL":
-                    level = uint.Parse(value);
+                    level = uint.Parse(value, CultureInfo.InvariantCulture);
                     break;
                 case "#DIFFICULTY":
                     difficulty = Enum.Parse<Difficulty>(value, true);
                     break;
                 case "#TOTAL":
-                    totalRecovery = float.Parse(value);
+                    totalRecovery = float.Parse(value, CultureInfo.InvariantCulture);
                     break;
             }
         }
