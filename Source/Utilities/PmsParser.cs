@@ -107,7 +107,7 @@ public static class PmsParser
         uint currMeasureLength = 4; // Default measure length in beats
         double currBpm = initialBpm;
         double currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
-        double prevMeasureTimestamp = 0;
+        double currStartingTimestamp = 0;
 
         foreach (string line in File.ReadLines(filePath))
         {
@@ -123,7 +123,9 @@ public static class PmsParser
 
             if (measure != currMeasure)
             {
-                prevMeasureTimestamp += currMeasureTime;
+                // Shift starting timestamp by the time of the measures that have passed
+                // currMeasureTime is being multiplied by the number of measures that have passed to account for gaps
+                currStartingTimestamp += currMeasureTime * (measure - currMeasure);
                 currMeasure = measure;
                 currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
             }
@@ -179,7 +181,7 @@ public static class PmsParser
 
                         notes.Add(new Note
                         {
-                            Time = (uint)(relativeTime + prevMeasureTimestamp),
+                            Time = (uint)(relativeTime + currStartingTimestamp),
                             Lane = lane ?? throw new InvalidDataException($"Invalid lane '{channel}' in PMS file '{filePath}'."),
                             KeysoundFile = wavDict.ContainsKey(noteObj) ? wavDict[noteObj] : null
                         });
