@@ -1,7 +1,4 @@
-﻿using CsvHelper;
-using System;
-using PopnSim.Utilities;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace PopnSim.Charting;
 
