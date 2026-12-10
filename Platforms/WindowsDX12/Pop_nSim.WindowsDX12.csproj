@@ -13,6 +13,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <MonoGamePlatform>WindowsDX12</MonoGamePlatform>
+	<Nullable>Enable</Nullable>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -20,7 +21,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
-    <ProjectReference Include="..\..\Pop_nSim.Core.csproj" />
+    <ProjectReference Include="..\..\Core\Pop_nSim.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />

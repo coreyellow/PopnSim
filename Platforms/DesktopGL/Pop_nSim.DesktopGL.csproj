@@ -9,6 +9,7 @@
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
     <MonoGamePlatform>DesktopGL</MonoGamePlatform>
+	<Nullable>Enable</Nullable>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -24,7 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
-    <ProjectReference Include="..\..\Pop_nSim.Core.csproj" />
+    <ProjectReference Include="..\..\Core\Pop_nSim.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />

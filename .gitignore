@@ -371,4 +371,5 @@ Content/GumProject/EventExport/
 Content/GumProject/GumProject.user.setj
 
 # Songs directory
-Songs/
+Songs/*
+!Songs/.gitkeep
