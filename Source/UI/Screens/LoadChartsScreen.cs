@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace Content.Screens
 {
-    partial class LoadingChartsScreen
+    partial class LoadChartsScreen
     {
         partial void CustomInitialize()
         {

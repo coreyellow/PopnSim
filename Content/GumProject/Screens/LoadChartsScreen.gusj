@@ -1,5 +1,5 @@
 {
-  "Name": "LoadingChartsScreen",
+  "Name": "LoadChartsScreen",
   "States": [
     {
       "Name": "Default",

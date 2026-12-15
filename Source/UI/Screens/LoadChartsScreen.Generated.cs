@@ -1,4 +1,4 @@
-//Code for LoadingChartsScreen
+//Code for LoadChartsScreen
 using Content.Components.LoadingCharts;
 using Gum;
 using Gum.Converters;
@@ -10,8 +10,8 @@ using GumRuntime;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Screens;
-[global::Gum.DataTypes.GumElement("LoadingChartsScreen")]
-partial class LoadingChartsScreen : global::Gum.Forms.Controls.FrameworkElement
+[global::Gum.DataTypes.GumElement("LoadChartsScreen")]
+partial class LoadChartsScreen : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -23,17 +23,17 @@ partial class LoadingChartsScreen : global::Gum.Forms.Controls.FrameworkElement
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
             var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("LoadingChartsScreen");
+            var element = ObjectFinder.Self.GetRequiredElementSave("LoadChartsScreen");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
-            if(createForms) visual.FormsControlAsObject = new LoadingChartsScreen(visual);
+            if(createForms) visual.FormsControlAsObject = new LoadChartsScreen(visual);
             visual.Width = 0;
             visual.WidthUnits = global::Gum.DataTypes.DimensionUnitType.RelativeToParent;
             visual.Height = 0;
             visual.HeightUnits = global::Gum.DataTypes.DimensionUnitType.RelativeToParent;
             return visual;
         });
-        global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(LoadingChartsScreen)] = template;
-        ElementSaveExtensions.RegisterGueInstantiation("LoadingChartsScreen", () => 
+        global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(LoadChartsScreen)] = template;
+        ElementSaveExtensions.RegisterGueInstantiation("LoadChartsScreen", () => 
         {
             var gue = template.CreateContent(null, true) as InteractiveGue;
             return gue;
@@ -41,10 +41,10 @@ partial class LoadingChartsScreen : global::Gum.Forms.Controls.FrameworkElement
     }
     public LoadingFrame LoadingFrame { get; protected set; }
 
-    public LoadingChartsScreen(InteractiveGue visual) : base(visual)
+    public LoadChartsScreen(InteractiveGue visual) : base(visual)
     {
     }
-    public LoadingChartsScreen()
+    public LoadChartsScreen()
     {
 
 

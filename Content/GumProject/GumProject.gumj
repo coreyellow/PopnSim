@@ -63,7 +63,7 @@
       "LinkType": 0
     },
     {
-      "Name": "LoadingChartsScreen",
+      "Name": "LoadChartsScreen",
       "ElementType": 0,
       "LinkType": 0
     },

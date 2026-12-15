@@ -150,8 +150,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         GumUI.EnableExpandToWindow();
 
-        // Start with the title scene
-        ChangeScene(new TitleScene());
+        // Start with the loading charts scene
+        ChangeScene(new LoadingChartsScene());
     }
 
     protected override void Update(GameTime gameTime)
@@ -191,6 +191,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         s_activeScene = s_nextScene;
         s_nextScene = null;
+
+        GumService.Default.Root.Children.Clear();
 
         if (s_activeScene != null) { s_activeScene.Initialize(); }
     }
