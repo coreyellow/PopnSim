@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.Xna.Framework.Input;
+﻿using Microsoft.Xna.Framework.Input;
 
 namespace PopnSim.Input;
 
@@ -19,7 +18,7 @@ public class KeyboardInfo
     /// Creates a new KeyboardInfo. 
     /// </summary>
     public KeyboardInfo()
-	{
+    {
         PreviousState = new KeyboardState();
         CurrentState = Keyboard.GetState();
     }

@@ -1,9 +1,7 @@
-﻿using System;
+﻿using PopnSim.Charting;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Resources;
-using Microsoft.Xna.Framework.Graphics;
-using PopnSim.Charting;
 
 namespace PopnSim.Utilities;
 
@@ -58,7 +56,7 @@ public static class ChartLibrary
                     throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                 }
 
-                Chartset chartset = new Chartset(setTitle, (ChartsetMetadata) csMeta, charts.ToArray());
+                Chartset chartset = new Chartset(setTitle, (ChartsetMetadata)csMeta, charts.ToArray());
                 chartsets.Add(chartset);
             }
 

@@ -1,14 +1,11 @@
-﻿using System;
-using Microsoft.Xna.Framework;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
-using MonoGame.Extended;
+﻿using Content.Screens;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
-using Content.Screens;
-
-using PopnSim.Utilities;
-using Gum.Wireframe;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Xna.Framework;
+using MonoGame.Extended;
+using System;
 
 
 namespace PopnSim.Scenes;

@@ -1,6 +1,5 @@
 ﻿using PopnSim.Charting;
 using PopnSim.Utilities;
-using System;
 using System.Text;
 
 namespace TestConsole;

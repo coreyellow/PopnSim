@@ -1,10 +1,10 @@
-﻿using System;
+﻿using PopnSim.Charting;
+using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text.RegularExpressions;
-using System.Text;
-using PopnSim.Charting;
 using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace PopnSim.Utilities;
 
@@ -152,7 +152,7 @@ public static class PmsParser
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "03": // BPM change
-                    currBpm = (double) Convert.ToInt32(rest, 16); // Convert from hex to decimal
+                    currBpm = (double)Convert.ToInt32(rest, 16); // Convert from hex to decimal
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "08": // Extended BPM change
@@ -175,7 +175,7 @@ public static class PmsParser
                         {
                             continue; // No note in this position
                         }
-                        
+
                         int quantization = noteObjects.Count;
                         double relativeTime = noteIndex * (currMeasureTime / quantization);
 

@@ -1,16 +1,13 @@
+using Gum;
+using Gum.DataTypes;
+using Microsoft.Extensions.Logging;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
-using Microsoft.Extensions.Logging;
 using PopnSim.Input;
 using PopnSim.Scenes;
-using Gum;
-using Gum.Forms;
-using Gum.Forms.Controls;
 using System;
-using Gum.DataTypes;
 
 namespace PopnSim;
 
@@ -145,7 +142,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
         Input = new InputManager();
 
         string gumProjectPath = "GumProject/GumProject.gumj";
-        GumProject = GumUI.Initialize(this, gumProjectPath) ?? 
+        GumProject = GumUI.Initialize(this, gumProjectPath) ??
             throw new InvalidOperationException($"Failed to initialize GumProject from path: {gumProjectPath}");
 
         GumUI.EnableExpandToWindow();
