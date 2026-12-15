@@ -1,4 +1,4 @@
-//Code for TitleText (Container)
+//Code for TitleScreen/TitleText (Container)
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
@@ -8,8 +8,8 @@ using Gum.Wireframe;
 using GumRuntime;
 using RenderingLibrary.Graphics;
 using System.Linq;
-namespace Content.Components;
-[global::Gum.DataTypes.GumElement("TitleText")]
+namespace Content.Components.TitleScreen;
+[global::Gum.DataTypes.GumElement("TitleScreen/TitleText")]
 partial class TitleText : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -22,13 +22,13 @@ partial class TitleText : global::Gum.Forms.Controls.FrameworkElement
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
             var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("TitleText");
+            var element = ObjectFinder.Self.GetRequiredElementSave("TitleScreen/TitleText");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new TitleText(visual);
             return visual;
         });
         global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(TitleText)] = template;
-        ElementSaveExtensions.RegisterGueInstantiation("TitleText", () => 
+        ElementSaveExtensions.RegisterGueInstantiation("TitleScreen/TitleText", () => 
         {
             var gue = template.CreateContent(null, true) as InteractiveGue;
             return gue;

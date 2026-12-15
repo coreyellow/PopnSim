@@ -1,6 +1,6 @@
 //Code for TitleScreen
-using Content.Components;
 using Content.Components.Controls;
+using Content.Components.TitleScreen;
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;

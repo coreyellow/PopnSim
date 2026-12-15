@@ -1,4 +1,4 @@
-namespace Content.Components
+namespace Content.Components.TitleScreen
 {
     partial class OptionsWindow
     {

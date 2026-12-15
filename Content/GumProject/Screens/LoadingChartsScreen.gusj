@@ -1,0 +1,20 @@
+{
+  "Name": "LoadingChartsScreen",
+  "States": [
+    {
+      "Name": "Default",
+      "Variables": [],
+      "VariableLists": []
+    }
+  ],
+  "Categories": [],
+  "Instances": [
+    {
+      "Name": "LoadingFrame",
+      "BaseType": "LoadingCharts/LoadingFrame"
+    }
+  ],
+  "Events": [],
+  "Behaviors": [],
+  "VariablesHiddenFromInstances": []
+}
