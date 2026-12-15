@@ -213,6 +213,11 @@
           "ValueAsFloat": 10
         },
         {
+          "Name": "ProgressBar.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "ProgressBar.Percentage",
           "Type": "float",
           "SetsValue": true,

@@ -34,8 +34,8 @@ partial class ProgressBar : global::Gum.Forms.Controls.FrameworkElement
             return gue;
         });
     }
-    public RectangleRuntime Border { get; protected set; }
     public ContainerRuntime Bar { get; protected set; }
+    public RectangleRuntime Border { get; protected set; }
     public RectangleRuntime RectangleInstance { get; protected set; }
 
     public float Percentage
@@ -56,8 +56,8 @@ partial class ProgressBar : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        Border = this.Visual?.GetGraphicalUiElementByName("Border") as global::Gum.GueDeriving.RectangleRuntime;
         Bar = this.Visual?.GetGraphicalUiElementByName("Bar") as global::Gum.GueDeriving.ContainerRuntime;
+        Border = this.Visual?.GetGraphicalUiElementByName("Border") as global::Gum.GueDeriving.RectangleRuntime;
         RectangleInstance = this.Visual?.GetGraphicalUiElementByName("RectangleInstance") as global::Gum.GueDeriving.RectangleRuntime;
         CustomInitialize();
     }

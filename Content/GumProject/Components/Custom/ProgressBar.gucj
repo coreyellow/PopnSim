@@ -18,6 +18,11 @@
           "ValueAsInt": 2
         },
         {
+          "Name": "Bar.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "Bar.Width",
           "Type": "float",
           "SetsValue": true,
@@ -204,6 +209,12 @@
           "ValueAsInt": 74
         },
         {
+          "Name": "RectangleInstance.StrokeWidth",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
           "Name": "RectangleInstance.Width",
           "Type": "float",
           "ExposedAsName": "Percentage",
@@ -280,12 +291,12 @@
   "Categories": [],
   "Instances": [
     {
-      "Name": "Border",
-      "BaseType": "Rectangle"
-    },
-    {
       "Name": "Bar",
       "BaseType": "Container"
+    },
+    {
+      "Name": "Border",
+      "BaseType": "Rectangle"
     },
     {
       "Name": "RectangleInstance",
