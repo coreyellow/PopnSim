@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PopnSim.Input;
 using PopnSim.Scenes;
+using PopnSim.Utilities;
 using System;
 
 namespace PopnSim;
@@ -89,7 +90,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
                     options.SingleLine = true;
                     options.TimestampFormat = "[HH:mm:ss.fff] ";
                 }));
-        Services.AddService(typeof(ILoggerFactory), loggerFactory);
+
+        Services.AddService(loggerFactory);
+        Services.AddService<IChartService>(new ChartService());
 
         Graphics = new GraphicsDeviceManager(this);
 

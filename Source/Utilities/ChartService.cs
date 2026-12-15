@@ -5,11 +5,11 @@ using System.IO;
 
 namespace PopnSim.Utilities;
 
-public static class ChartLibrary
+public class ChartService : IChartService
 {
-    public static List<Chartpack> Songs { get; private set; } = new List<Chartpack>();
+    public List<Chartpack> Songs { get; private set; } = new List<Chartpack>();
 
-    public static void LoadCharts(string songsDirectory)
+    public void LoadCharts(string songsDirectory)
     {
         if (!Directory.Exists(songsDirectory))
         {
@@ -67,7 +67,7 @@ public static class ChartLibrary
         }
     }
 
-    public static void LoadChartNotes(Chartset chartset, ref Chart chart)
+    public void LoadChartNotes(Chartset chartset, ref Chart chart)
     {
         if (chart.NotesLoaded)
         {
