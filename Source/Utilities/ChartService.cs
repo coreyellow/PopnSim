@@ -9,30 +9,48 @@ public class ChartService : IChartService
 {
     public List<Chartpack> Songs { get; private set; } = new List<Chartpack>();
 
-    public void LoadCharts(string songsDirectory)
+    public int PrefetchChartCount(string songsDir)
     {
-        if (!Directory.Exists(songsDirectory))
+        if (!Directory.Exists(songsDir))
         {
-            throw new DirectoryNotFoundException($"The directory '{songsDirectory}' does not exist.");
+            throw new DirectoryNotFoundException($"The directory '{songsDir}' does not exist.");
+        }
+        int chartCount = 0;
+
+        foreach (var packDir in Directory.GetDirectories(songsDir))
+        {
+            foreach (var setDir in Directory.GetDirectories(packDir))
+            {
+                chartCount += Directory.GetFiles(setDir, "*.pms").Length;
+            }
+        }
+        return chartCount;
+    }
+
+    public void LoadCharts(string songsDir)
+    {
+        if (!Directory.Exists(songsDir))
+        {
+            throw new DirectoryNotFoundException($"The directory '{songsDir}' does not exist.");
         }
 
         Songs.Clear();
 
         // Iterate through packs
-        foreach (var packDirectory in Directory.GetDirectories(songsDirectory))
+        foreach (var packDir in Directory.GetDirectories(songsDir))
         {
-            string packTitle = Path.GetFileName(packDirectory);
+            string packTitle = Path.GetFileName(packDir);
             List<Chartset> chartsets = [];
 
             // Iterate through sets
-            foreach (var setDirectory in Directory.GetDirectories(packDirectory))
+            foreach (var setDir in Directory.GetDirectories(packDir))
             {
-                string setTitle = Path.GetFileName(setDirectory);
+                string setTitle = Path.GetFileName(setDir);
                 List<Chart> charts = [];
                 ChartsetMetadata? csMeta = null;
 
                 // Iterate through charts
-                foreach (var chartFile in Directory.GetFiles(setDirectory, "*.pms"))
+                foreach (var chartFile in Directory.GetFiles(setDir, "*.pms"))
                 {
                     (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = PmsParser.ParseChartMetadata(chartFile);
                     Chart chart = new Chart(chartFile, cMeta);

@@ -5,6 +5,8 @@ using Gum.GueDeriving;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Xna.Framework;
+using PopnSim.Utilities;
+using System;
 using System.IO;
 
 namespace PopnSim.Scenes;
@@ -12,6 +14,8 @@ namespace PopnSim.Scenes;
 public class LoadingChartsScene : Scene
 {
     private ILogger<LoadingChartsScene> _logger = null!;
+    private IChartService _chartService = null!;
+    private string _songsDir = Path.Combine(AppContext.BaseDirectory, "Songs");
     private LoadChartsScreen _screen = null!;
     private TextRuntime _progressText = null!;
     private TextRuntime _fileText = null!;
@@ -21,6 +25,8 @@ public class LoadingChartsScene : Scene
     {
         var loggerFactory = Game1.Instance.Services.GetService<ILoggerFactory>();
         _logger = loggerFactory?.CreateLogger<LoadingChartsScene>() ?? NullLogger<LoadingChartsScene>.Instance;
+
+        _chartService = Game1.Instance.Services.GetService<IChartService>() ?? throw new InvalidOperationException("ChartService not found in services.");
 
         Game1.ExitOnEscape = true;
 
@@ -37,7 +43,8 @@ public class LoadingChartsScene : Scene
         _fileText = frame.FileText;
         _progressBar = frame.ProgressBar;
 
-        _logger.LogInformation(Directory.GetCurrentDirectory());
+        CheckSongsDir();
+        SetMaxChartProgress();
     }
 
     public override void Update(GameTime gameTime)
@@ -50,5 +57,21 @@ public class LoadingChartsScene : Scene
         Game1.GraphicsDevice.Clear(Color.Black);
 
         Game1.GumUI.Draw();
+    }
+
+    private void CheckSongsDir()
+    {
+        if (!Directory.Exists(_songsDir))
+        {
+            Directory.CreateDirectory(_songsDir);
+        }
+
+        _logger.LogInformation(_songsDir);
+    }
+
+    private void SetMaxChartProgress()
+    {
+        var totalCharts = _chartService.PrefetchChartCount(_songsDir);
+        _progressText.Text = $"0 / {totalCharts} (0%)";
     }
 }
