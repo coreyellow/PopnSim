@@ -42,7 +42,7 @@ invB=0
 outlineThickness=0
 
 # selected chars
-chars=32-126,160-255
+chars=32-126,160-255,12352-12447,19968-40959
 
 # output path
 outputPath=Font30NotoSansJP-Regular_ttf_6cb3a67c

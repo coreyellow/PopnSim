@@ -29,7 +29,7 @@ public class ChartService : IChartService
         return chartCount;
     }
 
-    public async Task LoadChartsAsync(string songsDir, IProgress<int>? progress = null)
+    public async Task LoadChartsAsync(string songsDir, IProgress<LoadChartProgress>? progress = null)
     {
         if (!Directory.Exists(songsDir))
         {
@@ -78,7 +78,11 @@ public class ChartService : IChartService
                     if (stopwatch.Elapsed >= reportInterval)
                     {
                         stopwatch.Restart();
-                        progress?.Report(loadedCharts);
+                        progress?.Report(new LoadChartProgress
+                        {
+                            ChartsLoaded = loadedCharts,
+                            ChartName = Path.GetFileNameWithoutExtension(chartFile)
+                        });
                     }
                 }
 
@@ -97,7 +101,11 @@ public class ChartService : IChartService
             Console.WriteLine(chartpack);
         }
 
-        progress?.Report(loadedCharts);
+        progress?.Report(new LoadChartProgress
+        {
+            ChartsLoaded = loadedCharts,
+            ChartName = String.Empty
+        });
     }
 
     public void LoadChartNotes(Chartset chartset, ref Chart chart)

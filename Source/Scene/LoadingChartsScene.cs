@@ -22,7 +22,7 @@ public class LoadingChartsScene : Scene
     private TextRuntime _progressText = null!;
     private TextRuntime _fileText = null!;
     private ProgressBar _progressBar = null!;
-    private readonly ConcurrentQueue<int> _pendingProgress = new();
+    private readonly ConcurrentQueue<LoadChartProgress> _pendingProgress = new();
     private Task _loadTask = null!;
     private bool _loadCompletionHandled;
     private int _totalCharts = 0;
@@ -86,17 +86,18 @@ public class LoadingChartsScene : Scene
 
     private async Task LoadChartsAsync()
     {
-        var progress = new Progress<int>(value => _pendingProgress.Enqueue(value));
+        var progress = new Progress<LoadChartProgress>(value => _pendingProgress.Enqueue(value));
         await _chartService.LoadChartsAsync(_songsDir, progress);
     }
 
     private void LoadUpdate()
     {
-        while (_pendingProgress.TryDequeue(out int value))
+        while (_pendingProgress.TryDequeue(out var value))
         {
-            float percentage = _totalCharts == 0 ? 0 : (float)value / _totalCharts * 100;
+            float percentage = _totalCharts == 0 ? 0 : (float)value.ChartsLoaded / _totalCharts * 100;
             _progressBar.Percentage = percentage;
-            _progressText.Text = $"{value} / {_totalCharts} ({percentage}%)";
+            _progressText.Text = $"{value.ChartsLoaded} / {_totalCharts} ({percentage}%)";
+            _fileText.Text = value.ChartName;
         }
 
         if (!_loadCompletionHandled && _loadTask.IsCompleted)

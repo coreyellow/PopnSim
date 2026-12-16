@@ -1,5 +1,15 @@
 {
   "FontRanges": "32-126,160-255",
+  "FontRangeEntries": [
+    {
+      "FontFamily": null,
+      "Ranges": "32-126,160-255"
+    },
+    {
+      "FontFamily": "Fonts/NotoSansJP-Regular.ttf",
+      "Ranges": "32-126,160-255,12352-12447,19968-40959"
+    }
+  ],
   "FontSpacingVertical": 1,
   "FontSpacingHorizontal": 1,
   "UseFontCharacterFile": false,
