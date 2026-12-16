@@ -1,6 +1,7 @@
 ﻿using PopnSim.Charting;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -37,6 +38,8 @@ public class ChartService : IChartService
 
         Songs.Clear();
         int loadedCharts = 0;
+        TimeSpan reportInterval = TimeSpan.FromMilliseconds(20);
+        Stopwatch stopwatch = Stopwatch.StartNew();
 
         // Iterate through packs
         foreach (var packDir in Directory.GetDirectories(songsDir))
@@ -71,7 +74,12 @@ public class ChartService : IChartService
                     }
 
                     loadedCharts++;
-                    progress?.Report(loadedCharts);
+
+                    if (stopwatch.Elapsed >= reportInterval)
+                    {
+                        stopwatch.Restart();
+                        progress?.Report(loadedCharts);
+                    }
                 }
 
                 if (csMeta is null)
@@ -88,6 +96,8 @@ public class ChartService : IChartService
 
             Console.WriteLine(chartpack);
         }
+
+        progress?.Report(loadedCharts);
     }
 
     public void LoadChartNotes(Chartset chartset, ref Chart chart)
