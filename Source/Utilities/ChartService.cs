@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace PopnSim.Utilities;
 
@@ -27,7 +28,7 @@ public class ChartService : IChartService
         return chartCount;
     }
 
-    public void LoadCharts(string songsDir)
+    public async Task LoadChartsAsync(string songsDir, IProgress<int>? progress = null)
     {
         if (!Directory.Exists(songsDir))
         {
@@ -35,6 +36,7 @@ public class ChartService : IChartService
         }
 
         Songs.Clear();
+        int loadedCharts = 0;
 
         // Iterate through packs
         foreach (var packDir in Directory.GetDirectories(songsDir))
@@ -52,7 +54,7 @@ public class ChartService : IChartService
                 // Iterate through charts
                 foreach (var chartFile in Directory.GetFiles(setDir, "*.pms"))
                 {
-                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = PmsParser.ParseChartMetadata(chartFile);
+                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = await PmsParser.ParseChartMetadataAsync(chartFile);
                     Chart chart = new Chart(chartFile, cMeta);
                     charts.Add(chart);
 
@@ -67,6 +69,9 @@ public class ChartService : IChartService
                     {
                         throw new Exception($"Inconsistent chartset metadata found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                     }
+
+                    loadedCharts++;
+                    progress?.Report(loadedCharts);
                 }
 
                 if (csMeta is null)

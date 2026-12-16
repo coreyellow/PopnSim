@@ -7,7 +7,9 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Xna.Framework;
 using PopnSim.Utilities;
 using System;
+using System.Collections.Concurrent;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace PopnSim.Scenes;
 
@@ -20,6 +22,10 @@ public class LoadingChartsScene : Scene
     private TextRuntime _progressText = null!;
     private TextRuntime _fileText = null!;
     private ProgressBar _progressBar = null!;
+    private readonly ConcurrentQueue<int> _pendingProgress = new();
+    private Task _loadTask = null!;
+    private bool _loadCompletionHandled;
+    private int _totalCharts = 0;
 
     public override void Initialize()
     {
@@ -45,10 +51,13 @@ public class LoadingChartsScene : Scene
 
         CheckSongsDir();
         SetMaxChartProgress();
+        _loadTask = LoadChartsAsync();
     }
 
     public override void Update(GameTime gameTime)
     {
+        LoadUpdate();
+
         Game1.GumUI.Update(gameTime);
     }
 
@@ -71,7 +80,46 @@ public class LoadingChartsScene : Scene
 
     private void SetMaxChartProgress()
     {
-        var totalCharts = _chartService.PrefetchChartCount(_songsDir);
-        _progressText.Text = $"0 / {totalCharts} (0%)";
+        _totalCharts = _chartService.PrefetchChartCount(_songsDir);
+        _progressText.Text = $"0 / {_totalCharts} (0%)";
+    }
+
+    private async Task LoadChartsAsync()
+    {
+        var progress = new Progress<int>(value => _pendingProgress.Enqueue(value));
+        await _chartService.LoadChartsAsync(_songsDir, progress);
+    }
+
+    private void LoadUpdate()
+    {
+        while (_pendingProgress.TryDequeue(out int value))
+        {
+            float percentage = _totalCharts == 0 ? 0 : (float)value / _totalCharts * 100;
+            _progressBar.Percentage = percentage;
+            _progressText.Text = $"{value} / {_totalCharts} ({percentage}%)";
+        }
+
+        if (!_loadCompletionHandled && _loadTask.IsCompleted)
+        {
+            _loadCompletionHandled = true;
+
+            if (_loadTask.IsFaulted)
+            {
+                Exception exception = _loadTask.Exception?.GetBaseException()
+                    ?? new Exception("Unknown error occurred while loading charts.");
+                _logger.LogError(exception, "Error loading charts.");
+                _fileText.Text = "Error loading charts.";
+            }
+            else if (_loadTask.IsCanceled)
+            {
+                _logger.LogWarning("Chart loading was canceled.");
+                _fileText.Text = "Chart loading canceled.";
+            }
+            else
+            {
+                _logger.LogInformation("Charts loaded successfully.");
+                Game1.ChangeScene(new TitleScene());
+            }
+        }
     }
 }

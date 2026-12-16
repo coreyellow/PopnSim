@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace PopnSim.Utilities;
 
@@ -15,7 +16,7 @@ public static class PmsParser
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
     }
 
-    public static (ChartsetMetadata, ChartMetadata) ParseChartMetadata(string filePath)
+    public static async Task<(ChartsetMetadata, ChartMetadata)> ParseChartMetadataAsync(string filePath)
     {
         if (!File.Exists(filePath))
         {
@@ -30,7 +31,7 @@ public static class PmsParser
         Difficulty? difficulty = null;
         float? totalRecovery = null;
 
-        foreach (string line in File.ReadLines(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
+        foreach (string line in await File.ReadAllLinesAsync(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
         {
             int separator = line.IndexOf(' ');
             if (separator < 0)
@@ -109,7 +110,7 @@ public static class PmsParser
         double currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
         double currStartingTimestamp = 0;
 
-        foreach (string line in File.ReadLines(filePath))
+        foreach (string line in File.ReadAllLines(filePath, Encoding.GetEncoding(932)))
         {
             var match = regex.Match(line);
             if (!match.Success)
