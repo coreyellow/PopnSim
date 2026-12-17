@@ -13,7 +13,7 @@ internal class Program
 
         Console.WriteLine(Directory.GetCurrentDirectory());
         ChartService chartService = new ChartService();
-        chartService.LoadCharts("../../../../Songs");
+        chartService.LoadChartsAsync("../../../../Songs").Wait();
 
         // Test loading a specific chart
         Chartset testSet = chartService.Songs[0].Chartsets[0];
