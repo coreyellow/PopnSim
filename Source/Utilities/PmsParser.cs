@@ -18,6 +18,9 @@ public static class PmsParser
 
     public static async Task<(ChartsetMetadata, ChartMetadata)> ParseChartMetadataAsync(string filePath)
     {
+        // TODO: Implement a fallback for Shift_JIS decoder failures when reading PMS files.
+        // [koubo2329] chart fails because of lines that do not decode new lines correctly.
+        // Log a warning and try to read the file with a concatenation fix.
         if (!File.Exists(filePath))
         {
             throw new FileNotFoundException($"The file '{filePath}' does not exist.");

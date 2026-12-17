@@ -57,7 +57,19 @@ public class ChartService : IChartService
                 // Iterate through charts
                 foreach (var chartFile in Directory.GetFiles(setDir, "*.pms"))
                 {
-                    (ChartsetMetadata tempCsMeta, ChartMetadata cMeta) = await PmsParser.ParseChartMetadataAsync(chartFile);
+                    ChartsetMetadata tempCsMeta;
+                    ChartMetadata cMeta;
+
+                    try
+                    {
+                        (tempCsMeta, cMeta) = await PmsParser.ParseChartMetadataAsync(chartFile);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Error parsing chart metadata for '{chartFile}': {ex.Message}");
+                        continue;
+                    }
+
                     Chart chart = new Chart(chartFile, cMeta);
                     charts.Add(chart);
 
@@ -88,11 +100,14 @@ public class ChartService : IChartService
 
                 if (csMeta is null)
                 {
-                    throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
+                    Console.WriteLine($"Warning: No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
+                    //throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                 }
-
-                Chartset chartset = new Chartset(setTitle, (ChartsetMetadata)csMeta, charts.ToArray());
-                chartsets.Add(chartset);
+                else
+                {
+                    Chartset chartset = new Chartset(setTitle, (ChartsetMetadata)csMeta, charts.ToArray());
+                    chartsets.Add(chartset);
+                }
             }
 
             Chartpack chartpack = new Chartpack(packTitle, chartsets);
