@@ -77,7 +77,7 @@ public static class PmsParser
             new ChartsetMetadata(
                 Required(title, "#TITLE", filePath),
                 Required(artist, "#ARTIST", filePath),
-                Required(genre, "#GENRE", filePath),
+                genre,
                 Required(initialBpm, "#BPM", filePath)),
             new ChartMetadata(
                 Required(level, "#PLAYLEVEL", filePath),
