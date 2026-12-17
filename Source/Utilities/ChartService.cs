@@ -90,10 +90,14 @@ public class ChartService : IChartService
                     if (stopwatch.Elapsed >= reportInterval)
                     {
                         stopwatch.Restart();
+
+                        char[] separators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
+                        string[] chartFileParts = chartFile.Split(separators, StringSplitOptions.RemoveEmptyEntries);
                         progress?.Report(new LoadChartProgress
                         {
                             ChartsLoaded = loadedCharts,
-                            ChartName = Path.GetFileNameWithoutExtension(chartFile)
+                            // (Pack/Set/Chart.pms)
+                            ChartName = Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1])
                         });
                     }
                 }

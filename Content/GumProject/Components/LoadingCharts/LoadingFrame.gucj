@@ -96,7 +96,7 @@
           "Name": "FileText.FontSize",
           "Type": "int",
           "SetsValue": true,
-          "ValueAsInt": 30
+          "ValueAsInt": 20
         },
         {
           "Name": "FileText.Height",
@@ -117,10 +117,22 @@
           "ValueAsString": "..."
         },
         {
+          "Name": "FileText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "FileText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
           "Name": "FileText.VerticalAlignment",
           "Type": "VerticalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 2
         },
         {
           "Name": "FileText.Width",

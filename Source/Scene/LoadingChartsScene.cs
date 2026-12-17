@@ -51,6 +51,7 @@ public class LoadingChartsScene : Scene
 
         CheckSongsDir();
         SetMaxChartProgress();
+
         _loadTask = LoadChartsAsync();
     }
 
@@ -94,7 +95,7 @@ public class LoadingChartsScene : Scene
     {
         while (_pendingProgress.TryDequeue(out var value))
         {
-            float percentage = _totalCharts == 0 ? 0 : (float)value.ChartsLoaded / _totalCharts * 100;
+            int percentage = _totalCharts == 0 ? 0 : (int)((float)value.ChartsLoaded / _totalCharts * 100);
             _progressBar.Percentage = percentage;
             _progressText.Text = $"{value.ChartsLoaded} / {_totalCharts} ({percentage}%)";
             _fileText.Text = value.ChartName;
