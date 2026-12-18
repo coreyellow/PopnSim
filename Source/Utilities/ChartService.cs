@@ -1,4 +1,5 @@
-﻿using PopnSim.Charting;
+﻿using Microsoft.Extensions.Logging;
+using PopnSim.Charting;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,7 +10,13 @@ namespace PopnSim.Utilities;
 
 public class ChartService : IChartService
 {
+    private readonly ILogger<ChartService> _logger;
     public List<Chartpack> Songs { get; private set; } = new List<Chartpack>();
+
+    public ChartService(ILogger<ChartService> logger)
+    {
+        _logger = logger;
+    }
 
     public int PrefetchChartCount(string songsDir)
     {
@@ -72,7 +79,7 @@ public class ChartService : IChartService
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"Error parsing chart metadata for '{chartFile}': {ex.Message}");
+                        _logger.LogError(ex, $"Error parsing chart metadata for '{chartFile}'");
                         progressStats.BadCharts++;
                         continue;
                     }
@@ -107,7 +114,7 @@ public class ChartService : IChartService
 
                 if (csMeta is null)
                 {
-                    Console.WriteLine($"Warning: No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
+                    _logger.LogWarning($"Warning: No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                 }
                 else
                 {

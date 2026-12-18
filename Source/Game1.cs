@@ -92,7 +92,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
                 }));
 
         Services.AddService(loggerFactory);
-        Services.AddService<IChartService>(new ChartService());
+        Services.AddService<IChartService>(new ChartService(
+            loggerFactory.CreateLogger<ChartService>()
+        ));
 
         Graphics = new GraphicsDeviceManager(this);
 
