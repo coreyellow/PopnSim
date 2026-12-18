@@ -37,6 +37,7 @@ partial class LoadingFrame : WindowFrame
         });
     }
     public TextRuntime LoadingText { get; protected set; }
+    public TextRuntime BadChartsText { get; protected set; }
     public TextRuntime ProgressText { get; protected set; }
     public TextRuntime FileText { get; protected set; }
     public ProgressBar ProgressBar { get; protected set; }
@@ -54,6 +55,7 @@ partial class LoadingFrame : WindowFrame
     {
         base.ReactToVisualChanged();
         LoadingText = this.Visual?.GetGraphicalUiElementByName("LoadingText") as global::Gum.GueDeriving.TextRuntime;
+        BadChartsText = this.Visual?.GetGraphicalUiElementByName("BadChartsText") as global::Gum.GueDeriving.TextRuntime;
         ProgressText = this.Visual?.GetGraphicalUiElementByName("ProgressText") as global::Gum.GueDeriving.TextRuntime;
         FileText = this.Visual?.GetGraphicalUiElementByName("FileText") as global::Gum.GueDeriving.TextRuntime;
         ProgressBar = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ProgressBar>(this.Visual,"ProgressBar");

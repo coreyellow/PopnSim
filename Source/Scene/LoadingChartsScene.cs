@@ -21,6 +21,7 @@ public class LoadingChartsScene : Scene
     private LoadChartsScreen _screen = null!;
     private TextRuntime _progressText = null!;
     private TextRuntime _fileText = null!;
+    private TextRuntime _badChartsText = null!;
     private ProgressBar _progressBar = null!;
     private readonly ConcurrentQueue<LoadChartProgress> _pendingProgress = new();
     private Task _loadTask = null!;
@@ -47,6 +48,7 @@ public class LoadingChartsScene : Scene
         var frame = _screen.LoadingFrame;
         _progressText = frame.ProgressText;
         _fileText = frame.FileText;
+        _badChartsText = frame.BadChartsText;
         _progressBar = frame.ProgressBar;
 
         CheckSongsDir();
@@ -98,6 +100,7 @@ public class LoadingChartsScene : Scene
             int percentage = _totalCharts == 0 ? 0 : (int)((float)value.ChartsLoaded / _totalCharts * 100);
             _progressBar.Percentage = percentage;
             _progressText.Text = $"{value.ChartsLoaded} / {_totalCharts} ({percentage}%)";
+            _badChartsText.Text = $"(Bad Charts: {value.BadCharts})";
             _fileText.Text = value.ChartName;
         }
 

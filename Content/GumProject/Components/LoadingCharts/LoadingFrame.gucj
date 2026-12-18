@@ -86,6 +86,78 @@
           "ValueAsInt": 0
         },
         {
+          "Name": "BadChartsText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 20
+        },
+        {
+          "Name": "BadChartsText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 35
+        },
+        {
+          "Name": "BadChartsText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "BadChartsText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "(Bad Charts: 0)"
+        },
+        {
+          "Name": "BadChartsText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BadChartsText.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 533
+        },
+        {
+          "Name": "BadChartsText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -10
+        },
+        {
+          "Name": "BadChartsText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "BadChartsText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 4
+        },
+        {
+          "Name": "BadChartsText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 10
+        },
+        {
+          "Name": "BadChartsText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BadChartsText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
           "Name": "FileText.Font",
           "Type": "string",
           "SetsValue": true,
@@ -416,6 +488,10 @@
     },
     {
       "Name": "LoadingText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "BadChartsText",
       "BaseType": "Text"
     },
     {

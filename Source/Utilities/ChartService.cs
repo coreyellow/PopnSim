@@ -37,9 +37,15 @@ public class ChartService : IChartService
         }
 
         Songs.Clear();
-        int loadedCharts = 0;
         TimeSpan reportInterval = TimeSpan.FromMilliseconds(20);
         Stopwatch stopwatch = Stopwatch.StartNew();
+
+        LoadChartProgress progressStats = new LoadChartProgress
+        {
+            ChartsLoaded = 0,
+            BadCharts = 0,
+            ChartName = String.Empty
+        };
 
         // Iterate through packs
         foreach (var packDir in Directory.GetDirectories(songsDir))
@@ -67,6 +73,7 @@ public class ChartService : IChartService
                     catch (Exception ex)
                     {
                         Console.WriteLine($"Error parsing chart metadata for '{chartFile}': {ex.Message}");
+                        progressStats.BadCharts++;
                         continue;
                     }
 
@@ -85,7 +92,7 @@ public class ChartService : IChartService
                         throw new Exception($"Inconsistent chartset metadata found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                     }
 
-                    loadedCharts++;
+                    progressStats.ChartsLoaded++;
 
                     if (stopwatch.Elapsed >= reportInterval)
                     {
@@ -93,19 +100,14 @@ public class ChartService : IChartService
 
                         char[] separators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
                         string[] chartFileParts = chartFile.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-                        progress?.Report(new LoadChartProgress
-                        {
-                            ChartsLoaded = loadedCharts,
-                            // (Pack/Set/Chart.pms)
-                            ChartName = Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1])
-                        });
+                        progressStats.ChartName = Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1]);
+                        progress?.Report(progressStats);
                     }
                 }
 
                 if (csMeta is null)
                 {
                     Console.WriteLine($"Warning: No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
-                    //throw new Exception($"No valid charts found in chartset '{setTitle}' of chartpack '{packTitle}'.");
                 }
                 else
                 {
@@ -120,11 +122,8 @@ public class ChartService : IChartService
             Console.WriteLine(chartpack);
         }
 
-        progress?.Report(new LoadChartProgress
-        {
-            ChartsLoaded = loadedCharts,
-            ChartName = String.Empty
-        });
+        progressStats.ChartName = String.Empty;
+        progress?.Report(progressStats);
     }
 
     public void LoadChartNotes(Chartset chartset, ref Chart chart)
