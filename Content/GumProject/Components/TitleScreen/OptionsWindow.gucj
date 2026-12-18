@@ -1,5 +1,5 @@
 {
-  "Name": "OptionsWindow",
+  "Name": "TitleScreen/OptionsWindow",
   "BaseType": "Controls/Window",
   "States": [
     {

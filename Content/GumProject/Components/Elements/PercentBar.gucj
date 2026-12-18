@@ -115,6 +115,18 @@
           "ValueAsInt": 7
         },
         {
+          "Name": "Bar.Alpha",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 255
+        },
+        {
+          "Name": "Bar.Blend",
+          "Type": "Blend",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
           "Name": "Bar.ExposeChildrenEvents",
           "Type": "bool",
           "SetsValue": true,

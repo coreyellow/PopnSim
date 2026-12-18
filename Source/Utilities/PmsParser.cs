@@ -1,10 +1,11 @@
-﻿using System;
+﻿using PopnSim.Charting;
+using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text.RegularExpressions;
-using System.Text;
-using PopnSim.Charting;
 using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace PopnSim.Utilities;
 
@@ -15,8 +16,11 @@ public static class PmsParser
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
     }
 
-    public static (ChartsetMetadata, ChartMetadata) ParseChartMetadata(string filePath)
+    public static async Task<(ChartsetMetadata, ChartMetadata)> ParseChartMetadataAsync(string filePath)
     {
+        // TODO: Implement a fallback for Shift_JIS decoder failures when reading PMS files.
+        // [koubo2329] chart fails because of lines that do not decode new lines correctly.
+        // Log a warning and try to read the file with a concatenation fix.
         if (!File.Exists(filePath))
         {
             throw new FileNotFoundException($"The file '{filePath}' does not exist.");
@@ -30,7 +34,7 @@ public static class PmsParser
         Difficulty? difficulty = null;
         float? totalRecovery = null;
 
-        foreach (string line in File.ReadLines(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
+        foreach (string line in await File.ReadAllLinesAsync(filePath, Encoding.GetEncoding(932))) // Shift_JIS encoding
         {
             int separator = line.IndexOf(' ');
             if (separator < 0)
@@ -76,7 +80,7 @@ public static class PmsParser
             new ChartsetMetadata(
                 Required(title, "#TITLE", filePath),
                 Required(artist, "#ARTIST", filePath),
-                Required(genre, "#GENRE", filePath),
+                genre,
                 Required(initialBpm, "#BPM", filePath)),
             new ChartMetadata(
                 Required(level, "#PLAYLEVEL", filePath),
@@ -109,7 +113,7 @@ public static class PmsParser
         double currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
         double currStartingTimestamp = 0;
 
-        foreach (string line in File.ReadLines(filePath))
+        foreach (string line in File.ReadAllLines(filePath, Encoding.GetEncoding(932)))
         {
             var match = regex.Match(line);
             if (!match.Success)
@@ -152,7 +156,7 @@ public static class PmsParser
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "03": // BPM change
-                    currBpm = (double) Convert.ToInt32(rest, 16); // Convert from hex to decimal
+                    currBpm = (double)Convert.ToInt32(rest, 16); // Convert from hex to decimal
                     currMeasureTime = CalculateMeasureTime(currMeasureLength, currBpm);
                     break;
                 case "08": // Extended BPM change
@@ -175,7 +179,7 @@ public static class PmsParser
                         {
                             continue; // No note in this position
                         }
-                        
+
                         int quantization = noteObjects.Count;
                         double relativeTime = noteIndex * (currMeasureTime / quantization);
 

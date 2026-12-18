@@ -407,11 +407,11 @@
     },
     {
       "Name": "TitleText",
-      "BaseType": "TitleText"
+      "BaseType": "TitleScreen/TitleText"
     },
     {
       "Name": "OptionsWindow",
-      "BaseType": "OptionsWindow"
+      "BaseType": "TitleScreen/OptionsWindow"
     }
   ],
   "Events": [],

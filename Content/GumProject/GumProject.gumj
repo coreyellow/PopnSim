@@ -1,5 +1,15 @@
 {
   "FontRanges": "32-126,160-255",
+  "FontRangeEntries": [
+    {
+      "FontFamily": null,
+      "Ranges": "32-126,160-255"
+    },
+    {
+      "FontFamily": "Fonts/NotoSansJP-Regular.ttf",
+      "Ranges": "32-126,160-255,1024-1279,2020,2200,9733-9734,9834,12288-12543,19968-40959,65281-65374"
+    }
+  ],
   "FontSpacingVertical": 1,
   "FontSpacingHorizontal": 1,
   "UseFontCharacterFile": false,
@@ -59,6 +69,11 @@
   "ScreenReferences": [
     {
       "Name": "DemoScreenGum",
+      "ElementType": 0,
+      "LinkType": 0
+    },
+    {
+      "Name": "LoadChartsScreen",
       "ElementType": 0,
       "LinkType": 0
     },
@@ -265,6 +280,16 @@
       "LinkType": 0
     },
     {
+      "Name": "Controls/WindowFrame",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
+      "Name": "Custom/ProgressBar",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "Elements/CautionLines",
       "ElementType": 1,
       "LinkType": 0
@@ -305,7 +330,7 @@
       "LinkType": 0
     },
     {
-      "Name": "OptionsWindow",
+      "Name": "LoadingCharts/LoadingFrame",
       "ElementType": 1,
       "LinkType": 0
     },
@@ -315,7 +340,12 @@
       "LinkType": 0
     },
     {
-      "Name": "TitleText",
+      "Name": "TitleScreen/OptionsWindow",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
+      "Name": "TitleScreen/TitleText",
       "ElementType": 1,
       "LinkType": 0
     }

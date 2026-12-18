@@ -1,17 +1,11 @@
-﻿using System;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
-using MonoGame.Extended;
+﻿using Content.Screens;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
-using Content.Screens;
-
-using PopnSim;
-using PopnSim.Utilities;
-using Gum.Wireframe;
-using System.ComponentModel;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Xna.Framework;
+using MonoGame.Extended;
+using System;
 
 
 namespace PopnSim.Scenes;
@@ -19,10 +13,10 @@ namespace PopnSim.Scenes;
 public class TitleScene : Scene
 {
     private static readonly int ANIMATION_DURATION = 2;
-    private FramesPerSecondCounter _fpsCounter;
-    private ILogger<TitleScene> _logger;
-    private TitleScreen _titleScreen;
-    private TextRuntime[] _titleTextArray;
+    private FramesPerSecondCounter _fpsCounter = null!;
+    private ILogger<TitleScene> _logger = null!;
+    private TitleScreen _titleScreen = null!;
+    private TextRuntime[] _titleTextArray = null!;
 
     public override void Initialize()
     {
@@ -83,12 +77,12 @@ public class TitleScene : Scene
         Game1.GumUI.Draw();
     }
 
-    private void HandlePlayClicked(object sender, EventArgs e)
+    private void HandlePlayClicked(object? sender, EventArgs e)
     {
         _logger.LogInformation("Play button clicked.");
     }
 
-    private void HandleOptionsClicked(object sender, EventArgs e)
+    private void HandleOptionsClicked(object? sender, EventArgs e)
     {
         _logger.LogInformation("Options button clicked.");
         _titleScreen.OptionsWindow.X = 0;
@@ -96,13 +90,13 @@ public class TitleScene : Scene
         _titleScreen.OptionsWindow.IsVisible = true;
     }
 
-    private void HandleExitClicked(object sender, EventArgs e)
+    private void HandleExitClicked(object? sender, EventArgs e)
     {
         _logger.LogInformation("Exit button clicked.");
         Game1.Instance.Exit();
     }
 
-    private void HandleOptionsClosedClicked(object sender, EventArgs e)
+    private void HandleOptionsClosedClicked(object? sender, EventArgs e)
     {
         _logger.LogInformation("Options window closed.");
         _titleScreen.OptionsWindow.IsVisible = false;

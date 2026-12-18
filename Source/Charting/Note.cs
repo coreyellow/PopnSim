@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace PopnSim.Charting;
+﻿namespace PopnSim.Charting;
 
 public readonly struct Note
 {

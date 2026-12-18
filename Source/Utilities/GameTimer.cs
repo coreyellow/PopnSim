@@ -1,5 +1,5 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using System;
 
 namespace PopnSim.Utilities;
 
@@ -9,13 +9,18 @@ public class GameTimer
     public double Remaining { get; private set; }
     public bool IsRunning { get; private set; }
     public bool Loop { get; set; }
-    public event Action Finished;
+    public event Action? Finished;
 
     public GameTimer(double duration, bool loop = false)
     {
         Duration = duration;
         Remaining = duration;
         Loop = loop;
+    }
+
+    public GameTimer(double duration, Action finishedCallback, bool loop = false) : this(duration, loop)
+    {
+        Finished += finishedCallback;
     }
 
     public void Start() => IsRunning = true;

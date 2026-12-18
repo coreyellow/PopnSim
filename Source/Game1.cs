@@ -1,22 +1,20 @@
+using Gum;
+using Gum.DataTypes;
+using Microsoft.Extensions.Logging;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
-using Microsoft.Extensions.Logging;
 using PopnSim.Input;
 using PopnSim.Scenes;
-using Gum;
-using Gum.Forms;
-using Gum.Forms.Controls;
+using PopnSim.Utilities;
 using System;
-using Gum.DataTypes;
 
 namespace PopnSim;
 
 public class Game1 : Microsoft.Xna.Framework.Game
 {
-    internal static Game1 s_instance;
+    internal static Game1 s_instance = null!;
 
     /// <summary>
     /// Gets a reference to the Game1 instance.
@@ -26,22 +24,22 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// <summary>
     /// The scene that is currently active and being updated/drawn.
     /// </summary>
-    private static Scene s_activeScene;
+    private static Scene? s_activeScene;
 
     /// <summary>
     /// The next scene to switch to on a scene transition.
     /// </summary>
-    private static Scene s_nextScene;
+    private static Scene? s_nextScene;
 
     /// <summary>
     /// Gets the graphics device manager to control the presentation of graphics.
     /// </summary>
-    public static GraphicsDeviceManager Graphics { get; private set; }
+    public static GraphicsDeviceManager Graphics { get; private set; } = null!;
 
     /// <summary>
     /// Gets the graphics device used to create graphical resources and perform primitive rendering.
     /// </summary>
-    public static new GraphicsDevice GraphicsDevice { get; private set; }
+    public static new GraphicsDevice GraphicsDevice { get; private set; } = null!;
 
     /// <summary>
     /// Gets the reference for Gum's API.
@@ -51,22 +49,22 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// <summary>
     /// Gets the loaded Gum project that contains the UI definitions for the game.
     /// </summary>
-    public static GumProjectSave GumProject { get; private set; }
+    public static GumProjectSave GumProject { get; private set; } = null!;
 
     /// <summary>
     /// Gets the sprite batch used for all 2D rendering.
     /// </summary>
-    public static SpriteBatch SpriteBatch { get; private set; }
+    public static SpriteBatch SpriteBatch { get; private set; } = null!;
 
     /// <summary>
     /// Gets the content manager used to load global assets.
     /// </summary>
-    public static new ContentManager Content { get; private set; }
+    public static new ContentManager Content { get; private set; } = null!;
 
     /// <summary>
     /// Gets a reference to the input management system.
     /// </summary>
-    public static InputManager Input { get; private set; }
+    public static InputManager Input { get; private set; } = null!;
 
     /// <summary>
     /// Gets or Sets a value that indicates if the game should exit when the esc key on the keyboard is pressed.
@@ -92,7 +90,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
                     options.SingleLine = true;
                     options.TimestampFormat = "[HH:mm:ss.fff] ";
                 }));
-        Services.AddService(typeof(ILoggerFactory), loggerFactory);
+
+        Services.AddService(loggerFactory);
+        Services.AddService<IChartService>(new ChartService());
 
         Graphics = new GraphicsDeviceManager(this);
 
@@ -144,11 +144,14 @@ public class Game1 : Microsoft.Xna.Framework.Game
         SpriteBatch = new SpriteBatch(GraphicsDevice);
         Input = new InputManager();
 
-        GumProject = GumUI.Initialize(this, "GumProject/GumProject.gumj");
+        string gumProjectPath = "GumProject/GumProject.gumj";
+        GumProject = GumUI.Initialize(this, gumProjectPath) ??
+            throw new InvalidOperationException($"Failed to initialize GumProject from path: {gumProjectPath}");
+
         GumUI.EnableExpandToWindow();
 
-        // Start with the title scene
-        ChangeScene(new TitleScene());
+        // Start with the loading charts scene
+        ChangeScene(new LoadingChartsScene());
     }
 
     protected override void Update(GameTime gameTime)
@@ -188,6 +191,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         s_activeScene = s_nextScene;
         s_nextScene = null;
+
+        GumService.Default.Root.Children.Clear();
 
         if (s_activeScene != null) { s_activeScene.Initialize(); }
     }

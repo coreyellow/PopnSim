@@ -1,6 +1,5 @@
 ﻿using PopnSim.Charting;
 using PopnSim.Utilities;
-using System;
 using System.Text;
 
 namespace TestConsole;
@@ -13,12 +12,13 @@ internal class Program
         Console.OutputEncoding = System.Text.Encoding.GetEncoding(932);
 
         Console.WriteLine(Directory.GetCurrentDirectory());
-        ChartLibrary.LoadCharts("../../../../Songs");
+        ChartService chartService = new ChartService();
+        chartService.LoadChartsAsync("../../../../Songs").Wait();
 
         // Test loading a specific chart
-        Chartset testSet = ChartLibrary.Songs[0].Chartsets[0];
+        Chartset testSet = chartService.Songs[0].Chartsets[0];
         Chart testChart = testSet.Charts[0];
-        ChartLibrary.LoadChartNotes(testSet, ref testChart);
+        chartService.LoadChartNotes(testSet, ref testChart);
 
         List<Note> testNotes = testChart.Notes.OrderBy(n => n.Time).ToList();
         for (int i = testNotes.Count - 1; i >= 0; i--)

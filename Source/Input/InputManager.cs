@@ -1,6 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-
-namespace PopnSim.Input;
+﻿namespace PopnSim.Input;
 
 public class InputManager
 {

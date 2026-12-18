@@ -1,5 +1,5 @@
 {
-  "Name": "TitleText",
+  "Name": "TitleScreen/TitleText",
   "BaseType": "Container",
   "States": [
     {

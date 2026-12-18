@@ -7,9 +7,9 @@ using RenderingLibrary.Graphics;
 
 using System.Linq;
 
-namespace Content.Components
+namespace Content.Components.Custom
 {
-    partial class OptionsWindow
+    partial class ProgressBar
     {
         partial void CustomInitialize()
         {

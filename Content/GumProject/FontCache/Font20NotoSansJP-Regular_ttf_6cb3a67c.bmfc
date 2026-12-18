@@ -3,9 +3,9 @@ fileVersion=1
 
 # font settings
 fontName=
-fontFile=..\Fonts\LiberationSans-Regular.ttf
-fontSize=-72
-isBold=1
+fontFile=..\Fonts\NotoSansJP-Regular.ttf
+fontSize=-20
+isBold=0
 isItalic=0
 useSmoothing=1
 aa=1
@@ -42,10 +42,10 @@ invB=0
 outlineThickness=0
 
 # selected chars
-chars=32-126,160-255
+chars=32-126,160-255,1024-1279,2020,2200,9733-9734,9834,12288-12543,19968-40959,65281-65374
 
 # output path
-outputPath=Font72LiberationSans-Regular_ttf_ba33345d_Bold
+outputPath=Font20NotoSansJP-Regular_ttf_6cb3a67c
 
 # kernsmith extensions
 autofit=1

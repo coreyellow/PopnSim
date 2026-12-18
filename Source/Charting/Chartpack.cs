@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace PopnSim.Charting;
@@ -10,10 +9,10 @@ public class Chartpack
     public List<Chartset> Chartsets { get; set; }
 
     public Chartpack(string title, List<Chartset> chartsets)
-	{
-		Title = title;
-		Chartsets = chartsets;
-	}
+    {
+        Title = title;
+        Chartsets = chartsets;
+    }
 
     public int CountCharts()
     {
