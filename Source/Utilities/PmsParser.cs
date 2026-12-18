@@ -76,6 +76,10 @@ public static class PmsParser
             }
         }
 
+        // #DIFFICULTY might be missing
+        // Fall back to looking at the file name for difficulty if it's not present in the PMS file
+        difficulty ??= GetDifficultyByFilename(filePath);
+
         return (
             new ChartsetMetadata(
                 Required(title, "#TITLE", filePath),
@@ -254,5 +258,35 @@ public static class PmsParser
     {
         return value ?? throw new InvalidDataException(
             $"Missing required field '{field}' in PMS file '{filePath}'.");
+    }
+
+    private static Difficulty? GetDifficultyByFilename(string filePath)
+    {
+        // Get contents inside square brackets from the file name
+        var regex = @"\[(.*?)\]";
+        var matches = Regex.Matches(Path.GetFileNameWithoutExtension(filePath), regex);
+
+        foreach (Match match in matches)
+        {
+            var matchStr = match.Value.ToLowerInvariant();
+            if (matchStr.Contains("easy"))
+            {
+                return Difficulty.Easy;
+            }
+            if (matchStr.Contains("normal"))
+            {
+                return Difficulty.Normal;
+            }
+            if (matchStr.Contains("hyper"))
+            {
+                return Difficulty.Hyper;
+            }
+            if (matchStr.Contains("extra") || matchStr.Contains("ex"))
+            {
+                return Difficulty.Extra;
+            }
+        }
+
+        return null;
     }
 }
