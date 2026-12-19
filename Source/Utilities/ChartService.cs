@@ -73,13 +73,17 @@ public class ChartService : IChartService
                     ChartsetMetadata tempCsMeta;
                     ChartMetadata cMeta;
 
+                    char[] separators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
+                    string[] chartFileParts = chartFile.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+                    progressStats.ChartName = Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1]);
+
                     try
                     {
                         (tempCsMeta, cMeta) = await PmsParser.ParseChartMetadataAsync(chartFile);
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogError(ex, $"Error parsing chart metadata for '{chartFile}'");
+                        _logger.LogError(ex.Message, $"Error parsing chart metadata for '{progressStats.ChartName}'");
                         progressStats.BadCharts++;
                         continue;
                     }
@@ -104,10 +108,6 @@ public class ChartService : IChartService
                     if (stopwatch.Elapsed >= reportInterval)
                     {
                         stopwatch.Restart();
-
-                        char[] separators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
-                        string[] chartFileParts = chartFile.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-                        progressStats.ChartName = Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1]);
                         progress?.Report(progressStats);
                     }
                 }
