@@ -67,7 +67,7 @@ public class ChartService : IChartService
             Chartpack chartpack = await LoadChartpackAsync(packDir, context);
 
             Songs.Add(chartpack);
-            Console.WriteLine(chartpack);
+            _logger.LogInformation($"Loaded {chartpack}");
         }
 
         context.ProgressState.ChartName = String.Empty;
