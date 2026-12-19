@@ -22,6 +22,19 @@ public class ChartService : IChartService
         public LoadChartProgress Snapshot => new(ChartsLoaded, BadCharts, ChartName);
     }
 
+    private sealed class ChartLoadContext
+    {
+        public ProgressState ProgressState { get; } = new();
+        public Stopwatch Stopwatch { get; } = Stopwatch.StartNew();
+        public TimeSpan ReportInterval { get; } = TimeSpan.FromMilliseconds(20);
+        public IProgress<LoadChartProgress>? Progress { get; }
+
+        public ChartLoadContext(IProgress<LoadChartProgress>? progress)
+        {
+            Progress = progress;
+        }
+    }
+
     public ChartService(ILogger<ChartService> logger)
     {
         _logger = logger;
@@ -47,46 +60,28 @@ public class ChartService : IChartService
         ValidateDir(songsDir);
 
         Songs.Clear();
-        TimeSpan reportInterval = TimeSpan.FromMilliseconds(20);
-        Stopwatch stopwatch = Stopwatch.StartNew();
-        ProgressState progressState = new();
+        ChartLoadContext context = new(progress);
 
         foreach (var packDir in Directory.GetDirectories(songsDir))
         {
-            Chartpack chartpack = await LoadChartpackAsync(
-                packDir,
-                progressState,
-                stopwatch,
-                reportInterval,
-                progress);
+            Chartpack chartpack = await LoadChartpackAsync(packDir, context);
 
             Songs.Add(chartpack);
             Console.WriteLine(chartpack);
         }
 
-        progressState.ChartName = String.Empty;
-        progress?.Report(progressState.Snapshot);
+        context.ProgressState.ChartName = String.Empty;
+        context.Progress?.Report(context.ProgressState.Snapshot);
     }
 
-    private async Task<Chartpack> LoadChartpackAsync(
-        string packDir,
-        ProgressState progressState,
-        Stopwatch stopwatch,
-        TimeSpan reportInterval,
-        IProgress<LoadChartProgress>? progress)
+    private async Task<Chartpack> LoadChartpackAsync(string packDir, ChartLoadContext context)
     {
         string packTitle = Path.GetFileName(packDir);
         List<Chartset> chartsets = [];
 
         foreach (var setDir in Directory.GetDirectories(packDir))
         {
-            Chartset? chartset = await LoadChartsetAsync(
-                setDir,
-                packTitle,
-                progressState,
-                stopwatch,
-                reportInterval,
-                progress);
+            Chartset? chartset = await LoadChartsetAsync(setDir, packTitle, context);
 
             if (chartset is not null)
             {
@@ -97,13 +92,7 @@ public class ChartService : IChartService
         return new Chartpack(packTitle, chartsets);
     }
 
-    private async Task<Chartset?> LoadChartsetAsync(
-        string setDir,
-        string packTitle,
-        ProgressState progressState,
-        Stopwatch stopwatch,
-        TimeSpan reportInterval,
-        IProgress<LoadChartProgress>? progress)
+    private async Task<Chartset?> LoadChartsetAsync(string setDir, string packTitle, ChartLoadContext context)
     {
         string setTitle = Path.GetFileName(setDir);
         List<Chart> charts = new();
@@ -111,9 +100,9 @@ public class ChartService : IChartService
 
         foreach (var chartFile in Directory.GetFiles(setDir, "*.pms"))
         {
-            progressState.ChartName = GetChartName(chartFile);
+            context.ProgressState.ChartName = GetChartName(chartFile);
 
-            var parsedChart = await TryLoadChartAsync(chartFile, progressState);
+            var parsedChart = await TryLoadChartAsync(chartFile, context.ProgressState);
             if (parsedChart is null)
             {
                 continue;
@@ -131,8 +120,8 @@ public class ChartService : IChartService
                 throw new Exception($"Inconsistent chartset metadata found in chartset '{setTitle}' of chartpack '{packTitle}'.");
             }
 
-            progressState.ChartsLoaded++;
-            ReportProgressIfNeeded(progressState, stopwatch, reportInterval, progress);
+            context.ProgressState.ChartsLoaded++;
+            ReportProgressIfNeeded(context);
         }
 
         if (chartsetMetadata is null)
@@ -144,9 +133,7 @@ public class ChartService : IChartService
         return new Chartset(setTitle, (ChartsetMetadata)chartsetMetadata, charts.ToArray());
     }
 
-    private async Task<(ChartsetMetadata ChartsetMetadata, Chart Chart)?> TryLoadChartAsync(
-        string chartFile,
-        ProgressState progressState)
+    private async Task<(ChartsetMetadata ChartsetMetadata, Chart Chart)?> TryLoadChartAsync(string chartFile, ProgressState progressState)
     {
         try
         {
@@ -170,19 +157,15 @@ public class ChartService : IChartService
         return Path.Join(chartFileParts[^3], chartFileParts[^2], chartFileParts[^1]);
     }
 
-    private static void ReportProgressIfNeeded(
-        ProgressState progressState,
-        Stopwatch stopwatch,
-        TimeSpan reportInterval,
-        IProgress<LoadChartProgress>? progress)
+    private static void ReportProgressIfNeeded(ChartLoadContext context)
     {
-        if (stopwatch.Elapsed < reportInterval)
+        if (context.Stopwatch.Elapsed < context.ReportInterval)
         {
             return;
         }
 
-        stopwatch.Restart();
-        progress?.Report(progressState.Snapshot);
+        context.Stopwatch.Restart();
+        context.Progress?.Report(context.ProgressState.Snapshot);
     }
 
     public void LoadChartNotes(Chartset chartset, ref Chart chart)
