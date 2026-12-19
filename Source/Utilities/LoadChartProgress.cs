@@ -2,11 +2,16 @@
 
 namespace PopnSim.Utilities;
 
-public struct LoadChartProgress
+public readonly struct LoadChartProgress
 {
-    public int ChartsLoaded { get; set; } = 0;
-    public int BadCharts { get; set; } = 0;
-    public string ChartName { get; set; } = String.Empty;
+    public int ChartsLoaded { get; }
+    public int BadCharts { get; }
+    public string ChartName { get; }
 
-    public LoadChartProgress() { }
+    public LoadChartProgress(int chartsLoaded, int badCharts, string chartName)
+    {
+        ChartsLoaded = chartsLoaded;
+        BadCharts = badCharts;
+        ChartName = chartName;
+    }
 }
