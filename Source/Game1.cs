@@ -98,37 +98,13 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         Graphics = new GraphicsDeviceManager(this);
 
-        // Window settings
-        bool isWindowed = true;
-        Graphics.HardwareModeSwitch = false;
-
-        if (isWindowed)
-        {
-            Graphics.PreferredBackBufferWidth = 1280;
-            Graphics.PreferredBackBufferHeight = 720;
-            Graphics.IsFullScreen = false;
-            Window.IsBorderless = false;
-
-        }
-        else
-        {
-            var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-            Graphics.PreferredBackBufferWidth = displayMode.Width;
-            Graphics.PreferredBackBufferHeight = displayMode.Height;
-            Graphics.IsFullScreen = true;
-            Window.IsBorderless = true;
-        }
-
-        // Frame rate settings:
-        // Disable VSync
-        Graphics.SynchronizeWithVerticalRetrace = false;
-
-        // Caps frames
-        var FPSCap = 1000;
-        IsFixedTimeStep = false;
-        TargetElapsedTime = TimeSpan.FromSeconds(1.0 / FPSCap);
-
+        IsWindowed(true);
         Window.AllowUserResizing = true;
+
+        Graphics.SynchronizeWithVerticalRetrace = false;    // VSync
+        Instance.IsFixedTimeStep = false;                   // FPS Cap
+        var FPSCap = 1000;
+        TargetElapsedTime = TimeSpan.FromSeconds(1.0 / FPSCap);
 
         Content = base.Content;
         Content.RootDirectory = "Content";
@@ -197,5 +173,25 @@ public class Game1 : Microsoft.Xna.Framework.Game
         GumService.Default.Root.Children.Clear();
 
         if (s_activeScene != null) { s_activeScene.Initialize(); }
+    }
+
+    private static void IsWindowed(bool isWindowed)
+    {
+        if (isWindowed)
+        {
+            Graphics.PreferredBackBufferWidth = 1280;
+            Graphics.PreferredBackBufferHeight = 720;
+            Graphics.IsFullScreen = false;
+            Instance.Window.IsBorderless = false;
+        }
+        else
+        {
+            var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
+            Graphics.PreferredBackBufferWidth = displayMode.Width;
+            Graphics.PreferredBackBufferHeight = displayMode.Height;
+            Graphics.IsFullScreen = true;
+            Instance.Window.IsBorderless = true;
+        }
+        Graphics.ApplyChanges();
     }
 }
