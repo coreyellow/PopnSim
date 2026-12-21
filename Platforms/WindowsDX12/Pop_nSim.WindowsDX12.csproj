@@ -27,6 +27,12 @@
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\..\Resources\settings.ini" Link="settings.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.6.1" />
     <PackageReference Include="MonoGame.Runtime.Windows.DX12" Version="3.8.6.1" />
   </ItemGroup>
