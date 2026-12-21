@@ -1,6 +1,5 @@
 ﻿using Content.Screens;
 using Gum.Forms.Controls;
-using Gum.GueDeriving;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Xna.Framework;
@@ -12,11 +11,9 @@ namespace PopnSim.Scenes;
 
 public class TitleScene : Scene
 {
-    private static readonly int ANIMATION_DURATION = 2;
     private FramesPerSecondCounter _fpsCounter = null!;
     private ILogger<TitleScene> _logger = null!;
     private TitleScreen _titleScreen = null!;
-    private TextRuntime[] _titleTextArray = null!;
 
     public override void Initialize()
     {
@@ -28,17 +25,6 @@ public class TitleScene : Scene
         Game1.ExitOnEscape = true;
 
         _fpsCounter = new FramesPerSecondCounter();
-        _titleTextArray =
-        [
-            _titleScreen.TitleText.TitleText1,
-            _titleScreen.TitleText.TitleText2,
-            _titleScreen.TitleText.TitleText3,
-            _titleScreen.TitleText.TitleText4,
-            _titleScreen.TitleText.TitleText5,
-            _titleScreen.TitleText.TitleText6,
-            _titleScreen.TitleText.TitleText7,
-            _titleScreen.TitleText.TitleText8
-        ];
     }
 
     public override void LoadContent()
@@ -57,12 +43,7 @@ public class TitleScene : Scene
     {
         _fpsCounter.Update(gameTime);
 
-        // Title text wave animation
-        for (int i = 0; i < _titleTextArray.Length; i++)
-        {
-            var text = _titleTextArray[i];
-            text.Y = (float)(Math.Sin((gameTime.TotalGameTime.TotalSeconds + i * 0.2) * Math.PI * 2 / ANIMATION_DURATION) * 10);
-        }
+        _titleScreen.TitleText.Update(gameTime);
 
         Game1.GumUI.Update(gameTime);
     }
