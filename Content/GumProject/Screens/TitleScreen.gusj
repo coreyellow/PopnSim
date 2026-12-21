@@ -77,28 +77,40 @@
           "ValueAsInt": 1
         },
         {
-          "Name": "FpsCounterText.IsBold",
-          "Type": "bool",
-          "SetsValue": true,
-          "ValueAsBool": true
-        },
-        {
-          "Name": "FpsCounterText.Text",
-          "Type": "string",
-          "SetsValue": true,
-          "ValueAsString": "FPS: 0"
-        },
-        {
-          "Name": "FpsCounterText.X",
+          "Name": "FpsCounter.X",
           "Type": "float",
           "SetsValue": true,
           "ValueAsFloat": 10
         },
         {
-          "Name": "FpsCounterText.Y",
+          "Name": "FpsCounter.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsCounter.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsCounter.Y",
           "Type": "float",
           "SetsValue": true,
           "ValueAsFloat": 10
+        },
+        {
+          "Name": "FpsCounter.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsCounter.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
         },
         {
           "Name": "MenuButtons.ChildrenLayout",
@@ -386,10 +398,6 @@
   "Categories": [],
   "Instances": [
     {
-      "Name": "FpsCounterText",
-      "BaseType": "Text"
-    },
-    {
       "Name": "MenuButtons",
       "BaseType": "Controls/Panel"
     },
@@ -412,6 +420,10 @@
     {
       "Name": "OptionsWindow",
       "BaseType": "TitleScreen/OptionsWindow"
+    },
+    {
+      "Name": "FpsCounter",
+      "BaseType": "FpsCounter"
     }
   ],
   "Events": [],

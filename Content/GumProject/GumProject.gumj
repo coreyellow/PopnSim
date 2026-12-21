@@ -330,6 +330,11 @@
       "LinkType": 0
     },
     {
+      "Name": "FpsCounter",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "LoadingCharts/LoadingFrame",
       "ElementType": 1,
       "LinkType": 0
