@@ -128,8 +128,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         GumUI.EnableExpandToWindow();
 
-        // Start with the loading charts scene
         ChangeScene(new LoadingChartsScene());
+        //ChangeScene(new TitleScene());
     }
 
     protected override void Update(GameTime gameTime)
