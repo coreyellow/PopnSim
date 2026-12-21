@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PopnSim.Input;
 using PopnSim.Scenes;
+using PopnSim.Settings;
 using PopnSim.Utilities;
 using System;
 
@@ -71,6 +72,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// </summary>
     public static bool ExitOnEscape { get; set; }
 
+    /// <summary>
+    /// Gets the paths used by the game.
+    /// </summary>
+    public static GamePaths Paths { get; private set; } = null!;
+
     public Game1()
     {
         // Ensure that multiple cores are not created.
@@ -81,6 +87,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         // Store reference to engine for global member access.
         s_instance = this;
+
+        Paths = GamePaths.Create();
 
         var loggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(builder =>
             builder
@@ -128,8 +136,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         GumUI.EnableExpandToWindow();
 
-        //ChangeScene(new LoadingChartsScene());
-        ChangeScene(new TitleScene());
+        ChangeScene(new LoadingChartsScene());
+        //ChangeScene(new TitleScene());
     }
 
     protected override void Update(GameTime gameTime)
