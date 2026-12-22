@@ -74,7 +74,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     /// <summary>
     /// Gets the paths used by the game.
-    /// </summary>
+    /// </summary]
     public static GamePaths Paths { get; private set; } = null!;
 
     /// <summary>
@@ -190,11 +190,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
     {
         var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
 
-        switch (Settings.Current.DisplayType)
+        switch (Settings.Current.Display.DisplayType)
         {
             case DisplayType.Windowed:
-                Graphics.PreferredBackBufferWidth = Settings.Current.ResolutionWidth;
-                Graphics.PreferredBackBufferHeight = Settings.Current.ResolutionHeight;
+                Graphics.PreferredBackBufferWidth = Settings.Current.Display.ResolutionWidth;
+                Graphics.PreferredBackBufferHeight = Settings.Current.Display.ResolutionHeight;
                 Graphics.IsFullScreen = false;
                 Instance.Window.IsBorderless = false;
                 break;
@@ -215,8 +215,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     private static TimeSpan HandleFps()
     {
-        Graphics.SynchronizeWithVerticalRetrace = Settings.Current.VSync;
-        Instance.IsFixedTimeStep = Settings.Current.FpsCapped;
-        return TimeSpan.FromSeconds(1.0 / Settings.Current.FpsLimit);
+        Graphics.SynchronizeWithVerticalRetrace = Settings.Current.Display.VSync;
+        Instance.IsFixedTimeStep = Settings.Current.Display.FpsCapped;
+        return TimeSpan.FromSeconds(1.0 / Settings.Current.Display.FpsLimit);
     }
 }
