@@ -8,5 +8,4 @@
   <Project Path="Platforms/DesktopVK/Pop_nSim.DesktopVK.csproj" />
   <Project Path="Platforms/WindowsDX/Pop_nSim.WindowsDX.csproj" />
   <Project Path="Platforms/WindowsDX12/Pop_nSim.WindowsDX12.csproj" />
-  <Project Path="TestConsole/TestConsole.csproj" Id="c6f9820c-4330-46b5-a140-688235885fc5" />
 </Solution>

@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
 	<PackageReference Include="Gum.MonoGame" Version="2026.11.2.1" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.Ini" Version="11.0.1" />
 	<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
 	<PackageReference Include="MonoGame.Extended" Version="6.1.1" />
   </ItemGroup>

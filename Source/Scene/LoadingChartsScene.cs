@@ -17,7 +17,7 @@ public class LoadingChartsScene : Scene
 {
     private ILogger<LoadingChartsScene> _logger = null!;
     private IChartService _chartService = null!;
-    private string _songsDir = Path.Combine(AppContext.BaseDirectory, "Songs");
+    private string _songsDir = null!;
     private LoadChartsScreen _screen = null!;
     private TextRuntime _progressText = null!;
     private TextRuntime _fileText = null!;
@@ -34,6 +34,8 @@ public class LoadingChartsScene : Scene
         _logger = loggerFactory?.CreateLogger<LoadingChartsScene>() ?? NullLogger<LoadingChartsScene>.Instance;
 
         _chartService = Game1.Instance.Services.GetService<IChartService>() ?? throw new InvalidOperationException("ChartService not found in services.");
+
+        _songsDir = Game1.Paths.SongsDirectory;
 
         Game1.ExitOnEscape = true;
 

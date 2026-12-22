@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PopnSim.Input;
 using PopnSim.Scenes;
+using PopnSim.Settings;
 using PopnSim.Utilities;
 using System;
 
@@ -71,6 +72,16 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// </summary>
     public static bool ExitOnEscape { get; set; }
 
+    /// <summary>
+    /// Gets the paths used by the game.
+    /// </summary]
+    public static GamePaths Paths { get; private set; } = null!;
+
+    /// <summary>
+    /// Gets the settings manager used to load and manage game settings.
+    /// </summary>
+    public static SettingsManager Settings { get; private set; } = null!;
+
     public Game1()
     {
         // Ensure that multiple cores are not created.
@@ -81,6 +92,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         // Store reference to engine for global member access.
         s_instance = this;
+
+        Paths = GamePaths.Create();
+        Settings = new SettingsManager();
 
         var loggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(builder =>
             builder
@@ -98,13 +112,10 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         Graphics = new GraphicsDeviceManager(this);
 
-        IsWindowed(true);
+        HandleDisplayType();
         Window.AllowUserResizing = true;
 
-        Graphics.SynchronizeWithVerticalRetrace = false;    // VSync
-        Instance.IsFixedTimeStep = false;                   // FPS Cap
-        var FPSCap = 1000;
-        TargetElapsedTime = TimeSpan.FromSeconds(1.0 / FPSCap);
+        TargetElapsedTime = HandleFps();
 
         Content = base.Content;
         Content.RootDirectory = "Content";
@@ -128,8 +139,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         GumUI.EnableExpandToWindow();
 
-        //ChangeScene(new LoadingChartsScene());
-        ChangeScene(new TitleScene());
+        ChangeScene(new LoadingChartsScene());
+        //ChangeScene(new TitleScene());
     }
 
     protected override void Update(GameTime gameTime)
@@ -175,23 +186,37 @@ public class Game1 : Microsoft.Xna.Framework.Game
         if (s_activeScene != null) { s_activeScene.Initialize(); }
     }
 
-    private static void IsWindowed(bool isWindowed)
+    private static void HandleDisplayType()
     {
-        if (isWindowed)
+        var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
+
+        switch (Settings.Current.Display.DisplayType)
         {
-            Graphics.PreferredBackBufferWidth = 1280;
-            Graphics.PreferredBackBufferHeight = 720;
-            Graphics.IsFullScreen = false;
-            Instance.Window.IsBorderless = false;
+            case DisplayType.Windowed:
+                Graphics.PreferredBackBufferWidth = Settings.Current.Display.ResolutionWidth;
+                Graphics.PreferredBackBufferHeight = Settings.Current.Display.ResolutionHeight;
+                Graphics.IsFullScreen = false;
+                Instance.Window.IsBorderless = false;
+                break;
+            case DisplayType.Fullscreen:
+                Graphics.PreferredBackBufferWidth = displayMode.Width;
+                Graphics.PreferredBackBufferHeight = displayMode.Height;
+                Graphics.IsFullScreen = true;
+                Instance.Window.IsBorderless = false;
+                break;
+            case DisplayType.Borderless:
+                Graphics.PreferredBackBufferWidth = displayMode.Width;
+                Graphics.PreferredBackBufferHeight = displayMode.Height;
+                Graphics.IsFullScreen = true;
+                Instance.Window.IsBorderless = true;
+                break;
         }
-        else
-        {
-            var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-            Graphics.PreferredBackBufferWidth = displayMode.Width;
-            Graphics.PreferredBackBufferHeight = displayMode.Height;
-            Graphics.IsFullScreen = true;
-            Instance.Window.IsBorderless = true;
-        }
-        Graphics.ApplyChanges();
+    }
+
+    private static TimeSpan HandleFps()
+    {
+        Graphics.SynchronizeWithVerticalRetrace = Settings.Current.Display.VSync;
+        Instance.IsFixedTimeStep = Settings.Current.Display.FpsCapped;
+        return TimeSpan.FromSeconds(1.0 / Settings.Current.Display.FpsLimit);
     }
 }
