@@ -6,7 +6,7 @@ public class GameSettings
     public int ResolutionHeight { get; set; } = 720;
     public DisplayType DisplayType { get; set; } = DisplayType.Windowed;
     public bool VSync { get; set; } = true;
-    public int FpsLimit { get; set; } = 60;
+    public int FpsLimit { get; set; } = 240;
     public bool FpsCapped { get; set; } = true;
 
 }

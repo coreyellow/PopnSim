@@ -112,13 +112,10 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         Graphics = new GraphicsDeviceManager(this);
 
-        IsWindowed(true);
+        HandleDisplayType();
         Window.AllowUserResizing = true;
 
-        Graphics.SynchronizeWithVerticalRetrace = false;    // VSync
-        Instance.IsFixedTimeStep = false;                   // FPS Cap
-        var FPSCap = 1000;
-        TargetElapsedTime = TimeSpan.FromSeconds(1.0 / FPSCap);
+        TargetElapsedTime = HandleFps();
 
         Content = base.Content;
         Content.RootDirectory = "Content";
@@ -189,23 +186,37 @@ public class Game1 : Microsoft.Xna.Framework.Game
         if (s_activeScene != null) { s_activeScene.Initialize(); }
     }
 
-    private static void IsWindowed(bool isWindowed)
+    private static void HandleDisplayType()
     {
-        if (isWindowed)
+        var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
+
+        switch (Settings.Current.DisplayType)
         {
-            Graphics.PreferredBackBufferWidth = 1280;
-            Graphics.PreferredBackBufferHeight = 720;
-            Graphics.IsFullScreen = false;
-            Instance.Window.IsBorderless = false;
+            case DisplayType.Windowed:
+                Graphics.PreferredBackBufferWidth = Settings.Current.ResolutionWidth;
+                Graphics.PreferredBackBufferHeight = Settings.Current.ResolutionHeight;
+                Graphics.IsFullScreen = false;
+                Instance.Window.IsBorderless = false;
+                break;
+            case DisplayType.Fullscreen:
+                Graphics.PreferredBackBufferWidth = displayMode.Width;
+                Graphics.PreferredBackBufferHeight = displayMode.Height;
+                Graphics.IsFullScreen = true;
+                Instance.Window.IsBorderless = false;
+                break;
+            case DisplayType.Borderless:
+                Graphics.PreferredBackBufferWidth = displayMode.Width;
+                Graphics.PreferredBackBufferHeight = displayMode.Height;
+                Graphics.IsFullScreen = true;
+                Instance.Window.IsBorderless = true;
+                break;
         }
-        else
-        {
-            var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-            Graphics.PreferredBackBufferWidth = displayMode.Width;
-            Graphics.PreferredBackBufferHeight = displayMode.Height;
-            Graphics.IsFullScreen = true;
-            Instance.Window.IsBorderless = true;
-        }
-        Graphics.ApplyChanges();
+    }
+
+    private static TimeSpan HandleFps()
+    {
+        Graphics.SynchronizeWithVerticalRetrace = Settings.Current.VSync;
+        Instance.IsFixedTimeStep = Settings.Current.FpsCapped;
+        return TimeSpan.FromSeconds(1.0 / Settings.Current.FpsLimit);
     }
 }
