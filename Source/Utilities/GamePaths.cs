@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace PopnSim.Settings;
+namespace PopnSim.Utilities;
 
 public sealed class GamePaths
 {
