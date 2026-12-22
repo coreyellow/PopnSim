@@ -77,6 +77,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// </summary>
     public static GamePaths Paths { get; private set; } = null!;
 
+    /// <summary>
+    /// Gets the settings manager used to load and manage game settings.
+    /// </summary>
+    public static SettingsManager Settings { get; private set; } = null!;
+
     public Game1()
     {
         // Ensure that multiple cores are not created.
@@ -89,6 +94,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
         s_instance = this;
 
         Paths = GamePaths.Create();
+        Settings = new SettingsManager();
 
         var loggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(builder =>
             builder
