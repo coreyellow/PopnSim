@@ -355,6 +355,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/PackContainer",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "SongSelectScreen/PackRow",
       "ElementType": 1,
       "LinkType": 0

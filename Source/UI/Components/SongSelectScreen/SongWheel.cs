@@ -11,17 +11,13 @@ partial class SongWheel
 {
     private ILogger<SongWheel> _logger = null!;
     private IChartService _chartService = null!;
-    private readonly List<PackRow> _rows = new();
+    private readonly List<PackContainer> _containers = new();
 
     /// <summary>
-    /// The index of the row that is currently selected 
+    /// The index of the container that is currently selected 
     /// </summary>
     private int _selectedIndex = -1;
 
-    /// <summary>
-    /// The index of the row that is in the middle of the wheel
-    /// </summary>
-    private int _centeredIndex = 0;
     public event EventHandler? SelectionChanged;
 
     partial void CustomInitialize()
@@ -32,25 +28,27 @@ partial class SongWheel
         _chartService = Game1.Instance.Services.GetService<IChartService>()
             ?? throw new InvalidOperationException("IChartService not found in service provider.");
 
-        AddPackRows();
+        AddPackContainers();
     }
 
-    private void AddPackRows()
+    private void AddPackContainers()
     {
         var chartpacks = _chartService.Songs;
         foreach (var chartpack in chartpacks)
         {
-            var row = new PackRow(chartpack);
-            _rows.Add(row);
+            var container = new PackContainer(chartpack);
+            _containers.Add(container);
 
-            row.Clicked += (_, _) => SelectRow(_rows.IndexOf(row));
-            AddChild(row);
+            container.PackRow.Clicked += (_, _) => SelectRow(_containers.IndexOf(container));
+            AddChild(container);
         }
+
+        _logger.LogDebug("Added {Count} pack containers to the SongWheel.", _containers.Count);
     }
 
     private void SelectRow(int index)
     {
-        if (index < 0 || index >= _rows.Count)
+        if (index < 0 || index >= _containers.Count)
         {
             _logger.LogWarning("Attempted to select row at index {Index}, which is out of bounds.", index);
             return;
@@ -58,9 +56,9 @@ partial class SongWheel
 
         _selectedIndex = index;
 
-        for (int i = 0; i < _rows.Count; i++)
+        for (int i = 0; i < _containers.Count; i++)
         {
-            _rows[i].IsSelected = (i == index);
+            _containers[i].PackRow.IsSelected = (i == index);
         }
 
         CenterRow(index);
@@ -69,7 +67,7 @@ partial class SongWheel
 
     private void CenterRow(int index)
     {
-        if (index < 0 || index >= _rows.Count)
+        if (index < 0 || index >= _containers.Count)
         {
             _logger.LogError("Attempted to center row at index {Index}, which is out of bounds.", index);
             return;
@@ -82,11 +80,10 @@ partial class SongWheel
             return;
         }
 
-        var centeredRow = _rows[index];
+        var centeredRow = _containers[index];
         var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
         var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
 
         Visual.Y += parentCenterY - rowCenterY;
-        _centeredIndex = index;
     }
 }
