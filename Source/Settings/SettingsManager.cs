@@ -35,6 +35,9 @@ public class SettingsManager
         Current = settings;
     }
 
+    /// <summary>
+    /// If settings.ini doesn't exist, generate one based on the GameSettings class
+    /// </summary>
     private void CreateDefaultSettingsFile()
     {
         using var writer = new StreamWriter(_filePath);

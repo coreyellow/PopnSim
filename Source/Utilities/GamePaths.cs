@@ -15,6 +15,11 @@ public sealed class GamePaths
 
     public string SongsDirectory { get; }
 
+    /// <summary>
+    /// Get paths necessary for the game dynamically either in dev or deployment.
+    /// </summary>
+    /// <returns>An instance of GamePaths</returns>
+    /// <exception cref="DirectoryNotFoundException"></exception>
     public static GamePaths Create()
     {
         string baseDirectory = AppContext.BaseDirectory;
@@ -44,6 +49,13 @@ public sealed class GamePaths
             $"Could not locate the source Resources directory or package root from '{baseDirectory}'.");
     }
 
+    /// <summary>
+    /// Checks through all parents of the startDirectory to find a match, 
+    /// preferably using Directory.Exists or File.Exists.
+    /// </summary>
+    /// <param name="startDirectory"></param>
+    /// <param name="match"></param>
+    /// <returns>The path of the directory, null if not found</returns>
     private static string? FindDirectory(string startDirectory, Func<string, bool> match)
     {
         DirectoryInfo? directory = new(startDirectory);
