@@ -49,11 +49,10 @@ partial class SongWheel
 
         _selectedIndex = index;
 
-        foreach (var row in _rows)
+        for (int i = 0; i < _rows.Count; i++)
         {
-            row.IsSelected = false;
+            _rows[i].IsSelected = (i == index);
         }
-        _rows[index].IsSelected = true;
 
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }

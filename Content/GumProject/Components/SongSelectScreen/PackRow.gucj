@@ -264,19 +264,19 @@
               "Name": "Background.FillBlue",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 170
+              "ValueAsInt": 80
             },
             {
               "Name": "Background.FillGreen",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 170
+              "ValueAsInt": 70
             },
             {
               "Name": "Background.FillRed",
               "Type": "int",
               "SetsValue": true,
-              "ValueAsInt": 170
+              "ValueAsInt": 70
             },
             {
               "Name": "Background.IsFilled",
@@ -289,6 +289,24 @@
               "Type": "int",
               "SetsValue": true,
               "ValueAsInt": 255
+            },
+            {
+              "Name": "Width",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 600
+            },
+            {
+              "Name": "X",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": -100
+            },
+            {
+              "Name": "Y",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 0
             }
           ],
           "VariableLists": [
@@ -296,7 +314,7 @@
               "Name": "Background.VariableReferences",
               "Type": "string",
               "StringValues": [
-                "FillColor = Components/Styles.LightGray.FillColor"
+                "FillColor = Components/Styles.DarkGray.FillColor"
               ]
             }
           ]
@@ -337,9 +355,33 @@
               "Category": "Rendering",
               "SetsValue": true,
               "ValueAsInt": 255
+            },
+            {
+              "Name": "Width",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 500
+            },
+            {
+              "Name": "X",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 0
+            },
+            {
+              "Name": "Y",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 0
             }
           ],
-          "VariableLists": []
+          "VariableLists": [
+            {
+              "Name": "Background.VariableReferences",
+              "Type": "string",
+              "StringValues": []
+            }
+          ]
         }
       ]
     }

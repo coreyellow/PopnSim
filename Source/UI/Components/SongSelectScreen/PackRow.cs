@@ -1,3 +1,4 @@
+using Gum.Wireframe;
 using PopnSim.Charting;
 using System;
 
@@ -13,8 +14,13 @@ partial class PackRow
         get => _isSelected;
         set
         {
+            if (_isSelected == value)
+            {
+                return;
+            }
+
             _isSelected = value;
-            CategoryState = value ? Category.Selected : Category.Unselected;
+            Visual.PlayAnimation(value ? "Select" : "Unselect");
         }
     }
 
@@ -22,6 +28,7 @@ partial class PackRow
 
     partial void CustomInitialize()
     {
+        CategoryState = Category.Unselected;
         Visual.Click += HandleClick;
     }
 
@@ -35,10 +42,5 @@ partial class PackRow
     private void HandleClick(object? sender, EventArgs e)
     {
         Clicked?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void AnimateSelected()
-    {
-
     }
 }

@@ -140,7 +140,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
         string gumProjectPath = "GumProject/GumProject.gumj";
         GumProject = GumUI.Initialize(this, gumProjectPath) ??
             throw new InvalidOperationException($"Failed to initialize GumProject from path: {gumProjectPath}");
-
+        GumUI.LoadAnimations();
         GumUI.EnableExpandToWindow();
 
         ChangeScene(new LoadingChartsScene());

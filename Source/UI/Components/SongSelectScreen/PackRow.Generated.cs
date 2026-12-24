@@ -5,6 +5,7 @@ using Gum.Converters;
 using Gum.DataTypes;
 using Gum.GueDeriving;
 using Gum.Managers;
+using Gum.StateAnimation.Runtime;
 using Gum.Wireframe;
 using GumRuntime;
 using RenderingLibrary.Graphics;
@@ -68,6 +69,11 @@ partial class PackRow : WindowFrame
     public TextRuntime PackNameText { get; protected set; }
     public TextRuntime ChartsetCountText { get; protected set; }
 
+
+    #region Animation Fields
+    public AnimationRuntime Select {get; protected set;}
+    public AnimationRuntime Unselect {get; protected set;}
+    #endregion
     public int BackgroundFillBlue
     {
         get => Background.FillBlue;
@@ -100,6 +106,8 @@ partial class PackRow : WindowFrame
         base.ReactToVisualChanged();
         PackNameText = this.Visual?.GetGraphicalUiElementByName("PackNameText") as global::Gum.GueDeriving.TextRuntime;
         ChartsetCountText = this.Visual?.GetGraphicalUiElementByName("ChartsetCountText") as global::Gum.GueDeriving.TextRuntime;
+        Select = this.Visual.GetAnimation("Select");
+        Unselect = this.Visual.GetAnimation("Unselect");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code
