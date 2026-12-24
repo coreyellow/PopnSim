@@ -31,8 +31,11 @@ public class SettingsManager
             .AddIniFile(_filePath, optional: false)
             .Build();
 
+        // Ini file gets priority
         config.Bind(settings);
+
         Current = settings;
+        UpdateSettingsFile();
     }
 
     /// <summary>
@@ -59,6 +62,31 @@ public class SettingsManager
                 writer.WriteLine($"{propSetting.Name}={defaultValue}");
             }
 
+            writer.WriteLine();
+        }
+    }
+
+    /// <summary>
+    /// Overwrite settings.ini while also keeping existing settings intact
+    /// </summary>
+    private void UpdateSettingsFile()
+    {
+        using var writer = new StreamWriter(_filePath);
+
+        Type gameSettings = typeof(GameSettings);
+        PropertyInfo[] gameSettingsProps = gameSettings.GetProperties();
+        foreach (PropertyInfo prop in gameSettingsProps)
+        {
+            writer.WriteLine($"[{prop.Name}]");
+
+            object? sectionInstance = prop.GetValue(Current);
+            Type sectionSettings = prop.PropertyType;
+            PropertyInfo[] sectionSettingsProps = sectionSettings.GetProperties();
+            foreach (PropertyInfo propSetting in sectionSettingsProps)
+            {
+                object? value = propSetting.GetValue(sectionInstance);
+                writer.WriteLine($"{propSetting.Name}={value}");
+            }
             writer.WriteLine();
         }
     }
