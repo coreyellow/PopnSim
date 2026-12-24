@@ -1,19 +1,9 @@
-using Gum.Converters;
-using Gum.DataTypes;
-using Gum.Managers;
-using Gum.Wireframe;
+namespace Content.Screens;
 
-using RenderingLibrary.Graphics;
-
-using System.Linq;
-
-namespace Content.Screens
+partial class SongSelectScreen
 {
-    partial class SongSelectScreen
+    partial void CustomInitialize()
     {
-        partial void CustomInitialize()
-        {
-        
-        }
+
     }
 }

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using PopnSim;
+using PopnSim.Scenes;
 using System;
 
 namespace Content.Screens;
@@ -24,6 +25,7 @@ partial class TitleScreen
     private void HandlePlayClicked(object? sender, EventArgs e)
     {
         _logger.LogInformation("Play button clicked.");
+        Game1.ChangeScene(new SongSelectScene());
     }
 
     private void HandleOptionsClicked(object? sender, EventArgs e)

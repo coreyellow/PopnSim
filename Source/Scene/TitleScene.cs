@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Xna.Framework;
 
-
 namespace PopnSim.Scenes;
 
 public class TitleScene : Scene
@@ -44,6 +43,4 @@ public class TitleScene : Scene
 
         Game1.GumUI.Draw();
     }
-
-
 }
