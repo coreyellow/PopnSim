@@ -1,8 +1,11 @@
-﻿namespace PopnSim.Settings;
+﻿using Microsoft.Extensions.Logging;
+
+namespace PopnSim.Settings;
 
 public class GameSettings
 {
     public DisplaySettings Display { get; set; } = new();
+    public DebugSettings Debug { get; set; } = new();
 }
 
 public class DisplaySettings
@@ -13,4 +16,9 @@ public class DisplaySettings
     public bool VSync { get; set; } = true;
     public int FpsLimit { get; set; } = 60;
     public bool FpsCapped { get; set; } = true;
+}
+
+public class DebugSettings
+{
+    public LogLevel LogLevel { get; set; } = LogLevel.Information;
 }

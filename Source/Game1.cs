@@ -99,7 +99,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         var loggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(builder =>
             builder
-                .SetMinimumLevel(LogLevel.Debug)
+                .SetMinimumLevel(Settings.Current.Debug.LogLevel)
                 .AddSimpleConsole(options =>
                 {
                     options.SingleLine = true;
