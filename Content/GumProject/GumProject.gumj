@@ -355,6 +355,16 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/PackRow",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
+      "Name": "SongSelectScreen/SongWheel",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "Styles",
       "ElementType": 1,
       "LinkType": 0

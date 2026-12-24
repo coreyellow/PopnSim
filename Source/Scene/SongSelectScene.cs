@@ -3,6 +3,8 @@ using Gum.Forms.Controls;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Xna.Framework;
+using PopnSim.Utilities;
+using System;
 
 namespace PopnSim.Scenes;
 
@@ -10,6 +12,7 @@ public class SongSelectScene : Scene
 {
     private ILogger<SongSelectScene> _logger = null!;
     private SongSelectScreen _screen = null!;
+    private IChartService _chartService = null!;
 
     public override void Initialize()
     {
@@ -17,6 +20,9 @@ public class SongSelectScene : Scene
         _logger = loggerFactory?.CreateLogger<SongSelectScene>() ?? NullLogger<SongSelectScene>.Instance;
 
         _logger.LogDebug("Initializing SongSelectScene");
+
+        _chartService = Game1.Instance.Services.GetService<IChartService>()
+            ?? throw new InvalidOperationException("IChartService not found in service provider.");
 
         Game1.ExitOnEscape = false;
 

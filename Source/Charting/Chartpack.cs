@@ -14,6 +14,11 @@ public class Chartpack
         Chartsets = chartsets;
     }
 
+    public int CountChartsets()
+    {
+        return Chartsets.Count;
+    }
+
     public int CountCharts()
     {
         return Chartsets.Sum(chartset => chartset.Charts.Length);

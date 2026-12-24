@@ -41,6 +41,11 @@
           "ValueAsInt": 5
         },
         {
+          "Name": "ChartInfo.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "ChartInfo.X",
           "Type": "float",
           "SetsValue": true,
@@ -83,12 +88,16 @@
   "Categories": [],
   "Instances": [
     {
-      "Name": "ChartInfo",
-      "BaseType": "SongSelectScreen/ChartInfo"
-    },
-    {
       "Name": "BackButton",
       "BaseType": "SongSelectScreen/BackButton"
+    },
+    {
+      "Name": "SongWheel",
+      "BaseType": "SongSelectScreen/SongWheel"
+    },
+    {
+      "Name": "ChartInfo",
+      "BaseType": "SongSelectScreen/ChartInfo"
     }
   ],
   "Events": [],
