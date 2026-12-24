@@ -5,37 +5,73 @@
       "Name": "Default",
       "Variables": [
         {
-          "Name": "ChartInfoInstance.X",
+          "Name": "BackButton.X",
           "Type": "float",
           "SetsValue": true,
           "ValueAsFloat": 10
         },
         {
-          "Name": "ChartInfoInstance.XOrigin",
+          "Name": "BackButton.XOrigin",
           "Type": "HorizontalAlignment",
           "SetsValue": true,
           "ValueAsInt": 0
         },
         {
-          "Name": "ChartInfoInstance.XUnits",
+          "Name": "BackButton.XUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
           "ValueAsInt": 0
         },
         {
-          "Name": "ChartInfoInstance.Y",
+          "Name": "BackButton.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -10
+        },
+        {
+          "Name": "BackButton.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "BackButton.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 5
+        },
+        {
+          "Name": "ChartInfo.X",
           "Type": "float",
           "SetsValue": true,
           "ValueAsFloat": 10
         },
         {
-          "Name": "ChartInfoInstance.YOrigin",
+          "Name": "ChartInfo.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartInfo.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartInfo.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 10
+        },
+        {
+          "Name": "ChartInfo.YOrigin",
           "Type": "VerticalAlignment",
           "SetsValue": true,
           "ValueAsInt": 0
         },
         {
-          "Name": "ChartInfoInstance.YUnits",
+          "Name": "ChartInfo.YUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
           "ValueAsInt": 1
@@ -47,8 +83,12 @@
   "Categories": [],
   "Instances": [
     {
-      "Name": "ChartInfoInstance",
+      "Name": "ChartInfo",
       "BaseType": "SongSelectScreen/ChartInfo"
+    },
+    {
+      "Name": "BackButton",
+      "BaseType": "SongSelectScreen/BackButton"
     }
   ],
   "Events": [],

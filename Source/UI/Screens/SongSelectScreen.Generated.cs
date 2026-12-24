@@ -39,7 +39,8 @@ partial class SongSelectScreen : global::Gum.Forms.Controls.FrameworkElement
             return gue;
         });
     }
-    public ChartInfo ChartInfoInstance { get; protected set; }
+    public ChartInfo ChartInfo { get; protected set; }
+    public BackButton BackButton { get; protected set; }
 
     public SongSelectScreen(InteractiveGue visual) : base(visual)
     {
@@ -53,7 +54,8 @@ partial class SongSelectScreen : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        ChartInfoInstance = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ChartInfo>(this.Visual,"ChartInfoInstance");
+        ChartInfo = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ChartInfo>(this.Visual,"ChartInfo");
+        BackButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<BackButton>(this.Visual,"BackButton");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

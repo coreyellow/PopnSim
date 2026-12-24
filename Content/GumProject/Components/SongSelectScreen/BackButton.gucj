@@ -1,0 +1,52 @@
+{
+  "Name": "SongSelectScreen/BackButton",
+  "BaseType": "Controls/ButtonDeny",
+  "States": [
+    {
+      "Name": "Default",
+      "Variables": [
+        {
+          "Name": "Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 10
+        },
+        {
+          "Name": "State",
+          "Type": "State",
+          "Category": "States and Visibility",
+          "ValueAsString": "Default"
+        },
+        {
+          "Name": "TextInstance.Text",
+          "Type": "string",
+          "ExposedAsName": "Text",
+          "SetsValue": true,
+          "ValueAsString": "Go Back"
+        }
+      ],
+      "VariableLists": []
+    }
+  ],
+  "Categories": [],
+  "Instances": [
+    {
+      "Name": "Background",
+      "BaseType": "NineSlice",
+      "DefinedByBase": true
+    },
+    {
+      "Name": "TextInstance",
+      "BaseType": "Text",
+      "DefinedByBase": true
+    },
+    {
+      "Name": "FocusedIndicator",
+      "BaseType": "NineSlice",
+      "DefinedByBase": true
+    }
+  ],
+  "Events": [],
+  "Behaviors": [],
+  "VariablesHiddenFromInstances": []
+}

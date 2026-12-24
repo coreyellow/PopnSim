@@ -345,6 +345,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/BackButton",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "SongSelectScreen/ChartInfo",
       "ElementType": 1,
       "LinkType": 0
