@@ -1,4 +1,4 @@
-//Code for Controls/WindowFrame (Container)
+//Code for Custom/WindowFrame (Container)
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
@@ -8,8 +8,8 @@ using Gum.Wireframe;
 using GumRuntime;
 using RenderingLibrary.Graphics;
 using System.Linq;
-namespace Content.Components.Controls;
-[global::Gum.DataTypes.GumElement("Controls/WindowFrame")]
+namespace Content.Components.Custom;
+[global::Gum.DataTypes.GumElement("Custom/WindowFrame")]
 partial class WindowFrame : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -22,13 +22,13 @@ partial class WindowFrame : global::Gum.Forms.Controls.FrameworkElement
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
             var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("Controls/WindowFrame");
+            var element = ObjectFinder.Self.GetRequiredElementSave("Custom/WindowFrame");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new WindowFrame(visual);
             return visual;
         });
         global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(WindowFrame)] = template;
-        ElementSaveExtensions.RegisterGueInstantiation("Controls/WindowFrame", () => 
+        ElementSaveExtensions.RegisterGueInstantiation("Custom/WindowFrame", () => 
         {
             var gue = template.CreateContent(null, true) as InteractiveGue;
             return gue;

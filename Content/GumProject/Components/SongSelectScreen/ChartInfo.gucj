@@ -1,0 +1,759 @@
+{
+  "Name": "SongSelectScreen/ChartInfo",
+  "BaseType": "Custom/WindowFrame",
+  "States": [
+    {
+      "Name": "Default",
+      "Variables": [
+        {
+          "Name": "ArtistText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "ArtistText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 16
+        },
+        {
+          "Name": "ArtistText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "ArtistText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ArtistText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "ArtistText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "ArtistText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "\u003CArtist\u003E"
+        },
+        {
+          "Name": "ArtistText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ArtistText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ArtistText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ArtistText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ArtistText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "ArtistText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ArtistText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ArtistText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "ArtistText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ArtistText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "BpmText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "BpmText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 16
+        },
+        {
+          "Name": "BpmText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "BpmText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BpmText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "BpmText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "BpmText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "BPM: \u003CBPM\u003E"
+        },
+        {
+          "Name": "BpmText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "BpmText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "BpmText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BpmText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "BpmText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "BpmText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BpmText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BpmText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "BpmText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "BpmText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ChartDataText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "ChartDataText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 16
+        },
+        {
+          "Name": "ChartDataText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "ChartDataText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "ChartDataText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "ChartDataText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Difficulty: \u003CLevel\u003E [\u003CDifficulty\u003E], Total Notes: \u003CNoteCount\u003E, Length: \u003CLength\u003E"
+        },
+        {
+          "Name": "ChartDataText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ChartDataText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ChartDataText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "ChartDataText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "ChartDataText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "ChartDataText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "ChildrenLayout",
+          "Type": "ChildrenLayout",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "GenreText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 16
+        },
+        {
+          "Name": "GenreText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "GenreText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "GenreText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "GenreText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Genre: \u003CGenre\u003E"
+        },
+        {
+          "Name": "GenreText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "GenreText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "GenreText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "GenreText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "GenreText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "GenreText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "GenreText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "PackText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "PackText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 16
+        },
+        {
+          "Name": "PackText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "PackText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "PackText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "PackText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "PackText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "From: \u003CPackTitle\u003E"
+        },
+        {
+          "Name": "PackText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "PackText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "PackText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "PackText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "PackText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "PackText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "PackText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "PackText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "PackText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "PackText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongTitleText.Font",
+          "Type": "string",
+          "SetsValue": true,
+          "IsFont": true,
+          "ValueAsString": "Fonts/NotoSansJP-Regular.ttf"
+        },
+        {
+          "Name": "SongTitleText.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 20
+        },
+        {
+          "Name": "SongTitleText.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 30
+        },
+        {
+          "Name": "SongTitleText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongTitleText.IsBold",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": true
+        },
+        {
+          "Name": "SongTitleText.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "TextStack"
+        },
+        {
+          "Name": "SongTitleText.Text",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "\u003CSong Title\u003E"
+        },
+        {
+          "Name": "SongTitleText.TextOverflowHorizontalMode",
+          "Type": "TextOverflowHorizontalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongTitleText.TextOverflowVerticalMode",
+          "Type": "TextOverflowVerticalMode",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongTitleText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongTitleText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongTitleText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "SongTitleText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongTitleText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongTitleText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "SongTitleText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongTitleText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "State",
+          "Type": "State",
+          "Category": "States and Visibility",
+          "ValueAsString": "Default"
+        },
+        {
+          "Name": "TextStack.ChildrenLayout",
+          "Type": "ChildrenLayout",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "TextStack.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -20
+        },
+        {
+          "Name": "TextStack.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "TextStack.StackSpacing",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "TextStack.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -20
+        },
+        {
+          "Name": "TextStack.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "TextStack.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "TextStack.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "TextStack.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 6
+        },
+        {
+          "Name": "TextStack.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "TextStack.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "TextStack.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 7
+        },
+        {
+          "Name": "Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 400
+        }
+      ],
+      "VariableLists": []
+    }
+  ],
+  "Categories": [],
+  "Instances": [
+    {
+      "Name": "Background",
+      "BaseType": "Rectangle",
+      "DefinedByBase": true
+    },
+    {
+      "Name": "TextStack",
+      "BaseType": "Container"
+    },
+    {
+      "Name": "SongTitleText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "ArtistText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "GenreText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "PackText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "BpmText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "ChartDataText",
+      "BaseType": "Text"
+    }
+  ],
+  "Events": [],
+  "Behaviors": [],
+  "VariablesHiddenFromInstances": []
+}

@@ -78,6 +78,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen",
+      "ElementType": 0,
+      "LinkType": 0
+    },
+    {
       "Name": "TitleScreen",
       "ElementType": 0,
       "LinkType": 0
@@ -280,12 +285,12 @@
       "LinkType": 0
     },
     {
-      "Name": "Controls/WindowFrame",
+      "Name": "Custom/ProgressBar",
       "ElementType": 1,
       "LinkType": 0
     },
     {
-      "Name": "Custom/ProgressBar",
+      "Name": "Custom/WindowFrame",
       "ElementType": 1,
       "LinkType": 0
     },
@@ -335,7 +340,12 @@
       "LinkType": 0
     },
     {
-      "Name": "LoadingCharts/LoadingFrame",
+      "Name": "LoadingChartsScreen/LoadingFrame",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
+      "Name": "SongSelectScreen/ChartInfo",
       "ElementType": 1,
       "LinkType": 0
     },

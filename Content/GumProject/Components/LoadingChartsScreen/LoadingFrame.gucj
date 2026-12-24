@@ -1,6 +1,6 @@
 {
-  "Name": "LoadingCharts/LoadingFrame",
-  "BaseType": "Controls/WindowFrame",
+  "Name": "LoadingChartsScreen/LoadingFrame",
+  "BaseType": "Custom/WindowFrame",
   "States": [
     {
       "Name": "Default",

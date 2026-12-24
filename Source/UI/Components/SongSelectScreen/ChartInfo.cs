@@ -7,9 +7,9 @@ using RenderingLibrary.Graphics;
 
 using System.Linq;
 
-namespace Content.Components.Controls
+namespace Content.Components.SongSelectScreen
 {
-    partial class WindowFrame
+    partial class ChartInfo
     {
         partial void CustomInitialize()
         {

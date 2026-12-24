@@ -1,5 +1,5 @@
 //Code for LoadChartsScreen
-using Content.Components.LoadingCharts;
+using Content.Components.LoadingChartsScreen;
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;

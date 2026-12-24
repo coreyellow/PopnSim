@@ -1,4 +1,4 @@
-//Code for LoadingCharts/LoadingFrame (Controls/WindowFrame)
+//Code for LoadingChartsScreen/LoadingFrame (Controls/WindowFrame)
 using Content.Components.Controls;
 using Content.Components.Custom;
 using Gum;
@@ -10,8 +10,8 @@ using Gum.Wireframe;
 using GumRuntime;
 using RenderingLibrary.Graphics;
 using System.Linq;
-namespace Content.Components.LoadingCharts;
-[global::Gum.DataTypes.GumElement("LoadingCharts/LoadingFrame")]
+namespace Content.Components.LoadingChartsScreen;
+[global::Gum.DataTypes.GumElement("LoadingChartsScreen/LoadingFrame")]
 partial class LoadingFrame : WindowFrame
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -24,13 +24,13 @@ partial class LoadingFrame : WindowFrame
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
             var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("LoadingCharts/LoadingFrame");
+            var element = ObjectFinder.Self.GetRequiredElementSave("LoadingChartsScreen/LoadingFrame");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new LoadingFrame(visual);
             return visual;
         });
         global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(LoadingFrame)] = template;
-        ElementSaveExtensions.RegisterGueInstantiation("LoadingCharts/LoadingFrame", () => 
+        ElementSaveExtensions.RegisterGueInstantiation("LoadingChartsScreen/LoadingFrame", () => 
         {
             var gue = template.CreateContent(null, true) as InteractiveGue;
             return gue;

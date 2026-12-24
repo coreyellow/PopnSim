@@ -7,9 +7,9 @@ using RenderingLibrary.Graphics;
 
 using System.Linq;
 
-namespace Content.Components.LoadingCharts
+namespace Content.Components.Custom
 {
-    partial class LoadingFrame
+    partial class WindowFrame
     {
         partial void CustomInitialize()
         {

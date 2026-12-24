@@ -11,7 +11,7 @@
   "Instances": [
     {
       "Name": "LoadingFrame",
-      "BaseType": "LoadingCharts/LoadingFrame"
+      "BaseType": "LoadingChartsScreen/LoadingFrame"
     }
   ],
   "Events": [],

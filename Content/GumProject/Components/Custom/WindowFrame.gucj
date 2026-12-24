@@ -1,5 +1,5 @@
 {
-  "Name": "Controls/WindowFrame",
+  "Name": "Custom/WindowFrame",
   "BaseType": "Container",
   "States": [
     {
