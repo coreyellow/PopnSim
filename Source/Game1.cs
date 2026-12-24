@@ -81,6 +81,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
     /// Gets the settings manager used to load and manage game settings.
     /// </summary>
     public static SettingsManager Settings { get; private set; } = null!;
+    private static ILogger<Game1> _logger = null!;
 
     public Game1()
     {
@@ -98,12 +99,15 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         var loggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(builder =>
             builder
-                .SetMinimumLevel(LogLevel.Information)
+                .SetMinimumLevel(LogLevel.Debug)
                 .AddSimpleConsole(options =>
                 {
                     options.SingleLine = true;
                     options.TimestampFormat = "[HH:mm:ss.fff] ";
-                }));
+                })
+        );
+
+        _logger = loggerFactory.CreateLogger<Game1>();
 
         Services.AddService(loggerFactory);
         Services.AddService<IChartService>(new ChartService(
@@ -174,16 +178,26 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     private static void TransitionScene()
     {
-        if (s_activeScene != null) { s_activeScene.Dispose(); }
+        if (s_activeScene != null)
+        {
+            s_activeScene.Dispose();
+            _logger.LogDebug("Disposed scene: {SceneType}", s_activeScene.GetType().Name);
+        }
 
         GC.Collect();
+        _logger.LogDebug("GC Collection");
 
         s_activeScene = s_nextScene;
         s_nextScene = null;
 
         GumService.Default.Root.Children.Clear();
+        _logger.LogDebug("Cleared Gum Root Children");
 
-        if (s_activeScene != null) { s_activeScene.Initialize(); }
+        if (s_activeScene != null)
+        {
+            s_activeScene.Initialize();
+            _logger.LogDebug("Initialized scene: {SceneType}", s_activeScene.GetType().Name);
+        }
     }
 
     private static void HandleDisplayType()
