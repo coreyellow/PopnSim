@@ -6,6 +6,44 @@
       "Name": "Default",
       "Variables": [
         {
+          "Name": "Background.FillBlue",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillBlue"
+        },
+        {
+          "Name": "Background.FillGreen",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillGreen"
+        },
+        {
+          "Name": "Background.FillRed",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillRed"
+        },
+        {
+          "Name": "Background.StrokeBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 170
+        },
+        {
+          "Name": "Background.StrokeGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 170
+        },
+        {
+          "Name": "Background.StrokeRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 170
+        },
+        {
+          "Name": "CategoryState",
+          "Type": "Category",
+          "SetsValue": true
+        },
+        {
           "Name": "ChartsetCountText.Font",
           "Type": "string",
           "SetsValue": true,
@@ -206,10 +244,106 @@
           "ValueAsFloat": 500
         }
       ],
-      "VariableLists": []
+      "VariableLists": [
+        {
+          "Name": "Background.VariableReferences",
+          "Type": "string",
+          "StringValues": []
+        }
+      ]
     }
   ],
-  "Categories": [],
+  "Categories": [
+    {
+      "Name": "Category",
+      "States": [
+        {
+          "Name": "Selected",
+          "Variables": [
+            {
+              "Name": "Background.FillBlue",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 170
+            },
+            {
+              "Name": "Background.FillGreen",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 170
+            },
+            {
+              "Name": "Background.FillRed",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 170
+            },
+            {
+              "Name": "Background.IsFilled",
+              "Type": "bool",
+              "SetsValue": true,
+              "ValueAsBool": true
+            },
+            {
+              "Name": "Background.StrokeAlpha",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 255
+            }
+          ],
+          "VariableLists": [
+            {
+              "Name": "Background.VariableReferences",
+              "Type": "string",
+              "StringValues": [
+                "FillColor = Components/Styles.LightGray.FillColor"
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Unselected",
+          "Variables": [
+            {
+              "Name": "Background.FillBlue",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillBlue",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Background.FillGreen",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillGreen",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Background.FillRed",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillRed",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Background.IsFilled",
+              "Type": "bool",
+              "SetsValue": true,
+              "ValueAsBool": true
+            },
+            {
+              "Name": "Background.StrokeAlpha",
+              "Type": "int",
+              "Category": "Rendering",
+              "SetsValue": true,
+              "ValueAsInt": 255
+            }
+          ],
+          "VariableLists": []
+        }
+      ]
+    }
+  ],
   "Instances": [
     {
       "Name": "Background",

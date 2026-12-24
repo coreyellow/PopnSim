@@ -35,8 +35,56 @@ partial class PackRow : WindowFrame
             return gue;
         });
     }
+    public enum Category
+    {
+        Selected,
+        Unselected,
+    }
+
+    Category? _categoryState;
+    public Category? CategoryState
+    {
+        get => _categoryState;
+        set
+        {
+            _categoryState = value;
+            if(value != null)
+            {
+                if(Visual.Categories.ContainsKey("Category"))
+                {
+                    var category = Visual.Categories["Category"];
+                    var state = category.States.Find(item => item.Name == value.ToString());
+                    this.Visual.ApplyState(state);
+                }
+                else
+                {
+                    var category = ((global::Gum.DataTypes.ElementSave)this.Visual.Tag).Categories.FirstOrDefault(item => item.Name == "Category");
+                    var state = category.States.Find(item => item.Name == value.ToString());
+                    this.Visual.ApplyState(state);
+                }
+            }
+        }
+    }
     public TextRuntime PackNameText { get; protected set; }
     public TextRuntime ChartsetCountText { get; protected set; }
+
+    public int BackgroundFillBlue
+    {
+        get => Background.FillBlue;
+        set => Background.FillBlue = value;
+    }
+
+    public int BackgroundFillGreen
+    {
+        get => Background.FillGreen;
+        set => Background.FillGreen = value;
+    }
+
+    public int BackgroundFillRed
+    {
+        get => Background.FillRed;
+        set => Background.FillRed = value;
+    }
 
     public PackRow(InteractiveGue visual) : base(visual)
     {
