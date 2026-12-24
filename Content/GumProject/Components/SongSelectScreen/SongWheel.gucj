@@ -21,7 +21,7 @@
           "Name": "HeightUnits",
           "Type": "DimensionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 2
+          "ValueAsInt": 4
         },
         {
           "Name": "State",
@@ -69,7 +69,7 @@
           "Name": "YOrigin",
           "Type": "VerticalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 1
+          "ValueAsInt": 0
         },
         {
           "Name": "YUnits",
