@@ -19,7 +19,7 @@ public sealed class GamePaths
     {
         string baseDirectory = AppContext.BaseDirectory;
         string? resourcesDirectory = FindDirectory(baseDirectory, directory =>
-            File.Exists(Path.Combine(directory, "Resources", "settings.ini")));
+            Directory.Exists(Path.Combine(directory, "Resources", "Songs")));
 
         if (resourcesDirectory is not null)
         {

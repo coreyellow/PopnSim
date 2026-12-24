@@ -373,3 +373,6 @@ Content/GumProject/GumProject.user.setj
 # Songs directory
 Resources/Songs/*
 !Resources/Songs/.gitkeep
+
+# settings
+Resources/settings.ini

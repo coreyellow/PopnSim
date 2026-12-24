@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Reflection;
 
 namespace PopnSim.Settings;
 
@@ -21,7 +23,7 @@ public class SettingsManager
     {
         if (!File.Exists(_filePath))
         {
-            throw new FileNotFoundException($"Settings file not found at '{_filePath}'.");
+            CreateDefaultSettingsFile();
         }
 
         var settings = new GameSettings();
@@ -31,5 +33,30 @@ public class SettingsManager
 
         config.Bind(settings);
         Current = settings;
+    }
+
+    private void CreateDefaultSettingsFile()
+    {
+        using var writer = new StreamWriter(_filePath);
+
+        GameSettings defaultSettings = new GameSettings();
+        Type gameSettings = typeof(GameSettings);
+        PropertyInfo[] gameSettingsProperties = gameSettings.GetProperties();
+
+        foreach (PropertyInfo prop in gameSettingsProperties)
+        {
+            writer.WriteLine($"[{prop.Name}]");
+
+            object? defaultPropSettings = prop.GetValue(defaultSettings);
+            Type propSettings = prop.PropertyType;
+            PropertyInfo[] propSettingsProperties = propSettings.GetProperties();
+            foreach (PropertyInfo propSetting in propSettingsProperties)
+            {
+                object? defaultValue = propSetting.GetValue(defaultPropSettings);
+                writer.WriteLine($"{propSetting.Name}={defaultValue}");
+            }
+
+            writer.WriteLine();
+        }
     }
 }
