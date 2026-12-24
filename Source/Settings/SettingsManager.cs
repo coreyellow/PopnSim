@@ -44,18 +44,18 @@ public class SettingsManager
 
         GameSettings defaultSettings = new GameSettings();
         Type gameSettings = typeof(GameSettings);
-        PropertyInfo[] gameSettingsProperties = gameSettings.GetProperties();
+        PropertyInfo[] gameSettingsProps = gameSettings.GetProperties();
 
-        foreach (PropertyInfo prop in gameSettingsProperties)
+        foreach (PropertyInfo prop in gameSettingsProps)
         {
             writer.WriteLine($"[{prop.Name}]");
 
-            object? defaultPropSettings = prop.GetValue(defaultSettings);
-            Type propSettings = prop.PropertyType;
-            PropertyInfo[] propSettingsProperties = propSettings.GetProperties();
-            foreach (PropertyInfo propSetting in propSettingsProperties)
+            object? sectionInstance = prop.GetValue(defaultSettings);
+            Type sectionSettings = prop.PropertyType;
+            PropertyInfo[] sectionSettingsProps = sectionSettings.GetProperties();
+            foreach (PropertyInfo propSetting in sectionSettingsProps)
             {
-                object? defaultValue = propSetting.GetValue(defaultPropSettings);
+                object? defaultValue = propSetting.GetValue(sectionInstance);
                 writer.WriteLine($"{propSetting.Name}={defaultValue}");
             }
 
