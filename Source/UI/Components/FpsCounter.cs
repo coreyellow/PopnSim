@@ -1,25 +1,35 @@
 using Microsoft.Xna.Framework;
-using MonoGame.Extended;
+using System;
 
 namespace Content.Components;
 
 partial class FpsCounter
 {
-    private FramesPerSecondCounter _fps = null!;
+    private int _frameCount;
+    private double _elapsedTime;
+    public double UpdateInterval { get; set; } = 0.25; // Update interval in seconds
+    public int FramesPerSecond { get; private set; }
 
     partial void CustomInitialize()
     {
-        _fps = new FramesPerSecondCounter();
+
     }
 
     public void Update(GameTime gameTime)
     {
-        _fps.Update(gameTime);
+        _elapsedTime += gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (_elapsedTime >= UpdateInterval)
+        {
+            FramesPerSecond = (int)Math.Round(_frameCount / _elapsedTime);
+            _frameCount = 0;
+            _elapsedTime -= UpdateInterval; // Preserves leftover fractional time
+        }
     }
 
     public void Draw(GameTime gameTime)
     {
-        _fps.Draw(gameTime);
-        FpsText.Text = _fps.FramesPerSecond.ToString();
+        _frameCount++;
+        FpsText.Text = FramesPerSecond.ToString();
     }
 }
