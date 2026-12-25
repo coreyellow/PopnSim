@@ -1,3 +1,4 @@
+using Gum.Wireframe;
 using PopnSim.Charting;
 
 namespace Content.Components.SongSelectScreen;
@@ -30,17 +31,39 @@ partial class PackContainer
 
     public void Expand()
     {
-        foreach (var chartRow in ChartRows)
-        {
-            AddChild(chartRow);
-        }
+        SetExpanded(true);
     }
 
     public void Collapse()
     {
-        foreach (var chartRow in ChartRows)
+        SetExpanded(false);
+    }
+
+    private void SetExpanded(bool isExpanded)
+    {
+        var wasLayoutSuspended = GraphicalUiElement.IsAllLayoutSuspended;
+        GraphicalUiElement.IsAllLayoutSuspended = true;
+        try
         {
-            RemoveChild(chartRow);
+            foreach (var chartRow in ChartRows)
+            {
+                if (isExpanded)
+                {
+                    AddChild(chartRow);
+                }
+                else
+                {
+                    RemoveChild(chartRow);
+                }
+            }
+        }
+        finally
+        {
+            GraphicalUiElement.IsAllLayoutSuspended = wasLayoutSuspended;
+            if (!wasLayoutSuspended)
+            {
+                Visual.Parent?.UpdateLayout();
+            }
         }
     }
 }
