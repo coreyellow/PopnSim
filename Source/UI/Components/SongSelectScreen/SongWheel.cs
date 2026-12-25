@@ -14,7 +14,8 @@ partial class SongWheel
     private readonly List<PackContainer> _containers = new();
 
     /// <summary>
-    /// The index of the container that is currently selected 
+    /// The index of the container that is currently selected.
+    /// -1 indicates that no container is selected.
     /// </summary>
     private int _selectedIndex = -1;
 
@@ -39,14 +40,14 @@ partial class SongWheel
             var container = new PackContainer(chartpack);
             _containers.Add(container);
 
-            container.PackRow.Clicked += (_, _) => SelectRow(_containers.IndexOf(container));
+            container.PackRow.Clicked += (_, _) => SelectContainer(_containers.IndexOf(container));
             AddChild(container);
         }
 
         _logger.LogDebug("Added {Count} pack containers to the SongWheel.", _containers.Count);
     }
 
-    private void SelectRow(int index)
+    private void SelectContainer(int index)
     {
         if (index < 0 || index >= _containers.Count)
         {
@@ -54,18 +55,29 @@ partial class SongWheel
             return;
         }
 
-        _selectedIndex = index;
-
-        for (int i = 0; i < _containers.Count; i++)
+        if (_selectedIndex.Equals(index))
         {
-            _containers[i].PackRow.IsSelected = (i == index);
+            _containers[_selectedIndex].PackRow.IsSelected = false;
+            _containers[_selectedIndex].Collapse();
+            _selectedIndex = -1;
+        }
+        else
+        {
+            if (_selectedIndex != -1)
+            {
+                _containers[_selectedIndex].PackRow.IsSelected = false;
+                _containers[_selectedIndex].Collapse();
+            }
+            _selectedIndex = index;
+            _containers[_selectedIndex].PackRow.IsSelected = true;
+            _containers[_selectedIndex].Expand();
         }
 
-        CenterRow(index);
+        CenterPackRow(index);
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private void CenterRow(int index)
+    private void CenterPackRow(int index)
     {
         if (index < 0 || index >= _containers.Count)
         {
@@ -80,7 +92,7 @@ partial class SongWheel
             return;
         }
 
-        var centeredRow = _containers[index];
+        var centeredRow = _containers[index].PackRow;
         var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
         var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
 

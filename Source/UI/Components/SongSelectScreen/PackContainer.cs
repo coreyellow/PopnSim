@@ -6,6 +6,8 @@ partial class PackContainer
 {
     public Chartpack Chartpack { get; private set; }
     public PackRow PackRow { get; private set; }
+    public ChartRow[] ChartRows { get; private set; }
+
     partial void CustomInitialize()
     {
 
@@ -16,5 +18,29 @@ partial class PackContainer
         Chartpack = chartpack;
         PackRow = new PackRow(chartpack);
         AddChild(PackRow);
+
+        var chartsets = chartpack.Chartsets;
+        ChartRows = new ChartRow[chartsets.Count];
+        for (int i = 0; i < chartsets.Count; i++)
+        {
+            var chartRow = new ChartRow(chartsets[i]);
+            ChartRows[i] = chartRow;
+        }
+    }
+
+    public void Expand()
+    {
+        foreach (var chartRow in ChartRows)
+        {
+            AddChild(chartRow);
+        }
+    }
+
+    public void Collapse()
+    {
+        foreach (var chartRow in ChartRows)
+        {
+            RemoveChild(chartRow);
+        }
     }
 }

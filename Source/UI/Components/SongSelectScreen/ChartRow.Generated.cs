@@ -1,0 +1,80 @@
+//Code for SongSelectScreen/ChartRow (Custom/WindowFrame)
+using Content.Components.Custom;
+using Gum;
+using Gum.Converters;
+using Gum.DataTypes;
+using Gum.GueDeriving;
+using Gum.Managers;
+using Gum.StateAnimation.Runtime;
+using Gum.Wireframe;
+using GumRuntime;
+using RenderingLibrary.Graphics;
+using System.Linq;
+namespace Content.Components.SongSelectScreen;
+[global::Gum.DataTypes.GumElement("SongSelectScreen/ChartRow")]
+partial class ChartRow : WindowFrame
+{
+    #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    #else
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    #endif
+    public static new void RegisterRuntimeType()
+    {
+        var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
+        {
+            var visual = new global::Gum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/ChartRow");
+            element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
+            if(createForms) visual.FormsControlAsObject = new ChartRow(visual);
+            return visual;
+        });
+        global::Gum.Forms.Controls.FrameworkElement.DefaultFormsTemplates[typeof(ChartRow)] = template;
+        ElementSaveExtensions.RegisterGueInstantiation("SongSelectScreen/ChartRow", () => 
+        {
+            var gue = template.CreateContent(null, true) as InteractiveGue;
+            return gue;
+        });
+    }
+    public ContainerRuntime TextContainer { get; protected set; }
+    public TextRuntime SongTitleText { get; protected set; }
+    public TextRuntime ArtistText { get; protected set; }
+
+    public int BackgroundFillBlue
+    {
+        get => Background.FillBlue;
+        set => Background.FillBlue = value;
+    }
+
+    public int BackgroundFillGreen
+    {
+        get => Background.FillGreen;
+        set => Background.FillGreen = value;
+    }
+
+    public int BackgroundFillRed
+    {
+        get => Background.FillRed;
+        set => Background.FillRed = value;
+    }
+
+    public ChartRow(InteractiveGue visual) : base(visual)
+    {
+    }
+    public ChartRow()
+    {
+
+
+
+    }
+    protected override void ReactToVisualChanged()
+    {
+        base.ReactToVisualChanged();
+        TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
+        SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
+        ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
+        CustomInitialize();
+    }
+    //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code
+    partial void CustomInitialize();
+}
