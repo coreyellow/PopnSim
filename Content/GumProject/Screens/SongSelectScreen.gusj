@@ -80,6 +80,18 @@
           "Type": "PositionUnitType",
           "SetsValue": true,
           "ValueAsInt": 1
+        },
+        {
+          "Name": "FpsCounter.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 425
+        },
+        {
+          "Name": "FpsCounter.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 10
         }
       ],
       "VariableLists": []
@@ -98,6 +110,10 @@
     {
       "Name": "ChartInfo",
       "BaseType": "SongSelectScreen/ChartInfo"
+    },
+    {
+      "Name": "FpsCounter",
+      "BaseType": "FpsCounter"
     }
   ],
   "Events": [],

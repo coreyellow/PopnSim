@@ -42,12 +42,16 @@ public class SongSelectScene : Scene
 
     public override void Update(GameTime gameTime)
     {
+        _screen.FpsCounter.Update(gameTime);
+
         Game1.GumUI.Update(gameTime);
     }
 
     public override void Draw(GameTime gameTime)
     {
         Game1.GraphicsDevice.Clear(Color.Black);
+
+        _screen.FpsCounter.Draw(gameTime);
 
         Game1.GumUI.Draw();
     }

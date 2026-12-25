@@ -1,4 +1,5 @@
 //Code for SongSelectScreen
+using Content.Components;
 using Content.Components.SongSelectScreen;
 using Gum;
 using Gum.Converters;
@@ -42,6 +43,7 @@ partial class SongSelectScreen : global::Gum.Forms.Controls.FrameworkElement
     public BackButton BackButton { get; protected set; }
     public SongWheel SongWheel { get; protected set; }
     public ChartInfo ChartInfo { get; protected set; }
+    public FpsCounter FpsCounter { get; protected set; }
 
     public SongSelectScreen(InteractiveGue visual) : base(visual)
     {
@@ -58,6 +60,7 @@ partial class SongSelectScreen : global::Gum.Forms.Controls.FrameworkElement
         BackButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<BackButton>(this.Visual,"BackButton");
         SongWheel = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<SongWheel>(this.Visual,"SongWheel");
         ChartInfo = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ChartInfo>(this.Visual,"ChartInfo");
+        FpsCounter = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<FpsCounter>(this.Visual,"FpsCounter");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code
