@@ -14,7 +14,7 @@ partial class PackContainer
     /// The index of the chart row that is currently selected.
     /// -1 indicates that no chart row is selected.
     /// </summary>
-    public int _selectedIndex = -1;
+    public int SelectedIndex = -1;
     public EventHandler? SelectionChanged;
 
     partial void CustomInitialize()
@@ -52,10 +52,10 @@ partial class PackContainer
     private void SetExpanded(bool expand)
     {
         IsExpanded = expand;
-        if (!expand && _selectedIndex != -1)
+        if (!expand && SelectedIndex != -1)
         {
-            ChartRows[_selectedIndex].ResetSelection();
-            _selectedIndex = -1;
+            ChartRows[SelectedIndex].ResetSelection();
+            SelectedIndex = -1;
         }
 
         foreach (var chartRow in ChartRows)
@@ -77,19 +77,19 @@ partial class PackContainer
         {
             return;
         }
-        if (_selectedIndex.Equals(index))
+        if (SelectedIndex.Equals(index))
         {
-            ChartRows[_selectedIndex].IsSelected = false;
-            _selectedIndex = -1;
+            ChartRows[SelectedIndex].IsSelected = false;
+            SelectedIndex = -1;
         }
         else
         {
-            if (_selectedIndex != -1)
+            if (SelectedIndex != -1)
             {
-                ChartRows[_selectedIndex].IsSelected = false;
+                ChartRows[SelectedIndex].IsSelected = false;
             }
             ChartRows[index].IsSelected = true;
-            _selectedIndex = index;
+            SelectedIndex = index;
         }
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }

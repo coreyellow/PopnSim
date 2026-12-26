@@ -42,6 +42,7 @@ partial class SongWheel
             _containers.Add(container);
 
             container.PackRow.Clicked += (_, _) => SelectContainer(_containers.IndexOf(container));
+            container.SelectionChanged += (_, _) => CenterChartRow(container.SelectedIndex);
             SongWheelContainer.AddChild(container);
         }
 
@@ -105,6 +106,31 @@ partial class SongWheel
         }
 
         var centeredRow = _containers[index].PackRow;
+        var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
+        var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
+
+        SongWheelContainer.Y += parentCenterY - rowCenterY;
+        SongWheelContainer.UpdateLayout();
+        UpdateVisibilities();
+    }
+
+    private void CenterChartRow(int chartRowIndex)
+    {
+        var container = _containers[_selectedIndex];
+        if (chartRowIndex < 0 || chartRowIndex >= container.ChartRows.Length)
+        {
+            _logger.LogError("Attempted to center chart row at index {ChartRowIndex}, which is out of bounds for container {Container}.", chartRowIndex, container.Chartpack.Title);
+            return;
+        }
+
+        var parent = Visual.Parent;
+        if (parent == null)
+        {
+            _logger.LogWarning("Cannot center chart row at index {ChartRowIndex} because SongWheel has no parent.", chartRowIndex);
+            return;
+        }
+
+        var centeredRow = container.ChartRows[chartRowIndex];
         var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
         var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
 
