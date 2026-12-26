@@ -12,16 +12,88 @@
           "ValueAsInt": 1
         },
         {
+          "Name": "ClipsChildren",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": true
+        },
+        {
           "Name": "Height",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": 100
         },
         {
           "Name": "HeightUnits",
           "Type": "DimensionUnitType",
           "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongWheelContainer.ChildrenLayout",
+          "Type": "ChildrenLayout",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "SongWheelContainer.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "SongWheelContainer.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
           "ValueAsInt": 4
+        },
+        {
+          "Name": "SongWheelContainer.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 600
+        },
+        {
+          "Name": "SongWheelContainer.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 4
+        },
+        {
+          "Name": "SongWheelContainer.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "SongWheelContainer.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "SongWheelContainer.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 4
+        },
+        {
+          "Name": "SongWheelContainer.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "SongWheelContainer.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "SongWheelContainer.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 1
         },
         {
           "Name": "State",
@@ -33,13 +105,13 @@
           "Name": "Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": 600
         },
         {
           "Name": "WidthUnits",
           "Type": "DimensionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 4
+          "ValueAsInt": 0
         },
         {
           "Name": "X",
@@ -75,14 +147,19 @@
           "Name": "YUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 7
+          "ValueAsInt": 1
         }
       ],
       "VariableLists": []
     }
   ],
   "Categories": [],
-  "Instances": [],
+  "Instances": [
+    {
+      "Name": "SongWheelContainer",
+      "BaseType": "Container"
+    }
+  ],
   "Events": [],
   "Behaviors": [],
   "VariablesHiddenFromInstances": []

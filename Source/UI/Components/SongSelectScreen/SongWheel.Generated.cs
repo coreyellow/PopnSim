@@ -34,6 +34,7 @@ partial class SongWheel : global::Gum.Forms.Controls.FrameworkElement
             return gue;
         });
     }
+    public ContainerRuntime SongWheelContainer { get; protected set; }
 
     public SongWheel(InteractiveGue visual) : base(visual)
     {
@@ -47,6 +48,7 @@ partial class SongWheel : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
+        SongWheelContainer = this.Visual?.GetGraphicalUiElementByName("SongWheelContainer") as global::Gum.GueDeriving.ContainerRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

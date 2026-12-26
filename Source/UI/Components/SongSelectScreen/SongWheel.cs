@@ -1,3 +1,4 @@
+using Gum.Wireframe;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using PopnSim;
@@ -41,10 +42,10 @@ partial class SongWheel
             _containers.Add(container);
 
             container.PackRow.Clicked += (_, _) => SelectContainer(_containers.IndexOf(container));
-            AddChild(container);
+            SongWheelContainer.AddChild(container);
         }
 
-        _logger.LogDebug("Added {Count} pack containers to the SongWheel.", _containers.Count);
+        _logger.LogDebug("Added {Count} pack containers to the SongWheelContainer.", _containers.Count);
     }
 
     private void SelectContainer(int index)
@@ -96,6 +97,48 @@ partial class SongWheel
         var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
         var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
 
-        Visual.Y += parentCenterY - rowCenterY;
+        SongWheelContainer.Y += parentCenterY - rowCenterY;
+        SongWheelContainer.UpdateLayout();
+        UpdateVisibilities();
+    }
+
+    private void UpdateVisibilities()
+    {
+        if (_selectedIndex < 0)
+        {
+            return;
+        }
+
+        var viewportTop = Visual.AbsoluteTop;
+        var viewportBottom = Visual.AbsoluteBottom;
+        var wasLayoutSuspended = GraphicalUiElement.IsAllLayoutSuspended;
+        GraphicalUiElement.IsAllLayoutSuspended = true;
+        try
+        {
+            foreach (var chartRow in _containers[_selectedIndex].ChartRows)
+            {
+                var isVisible = IntersectsViewport(
+                    chartRow.Visual.AbsoluteTop,
+                    chartRow.Visual.AbsoluteHeight,
+                    viewportTop,
+                    viewportBottom);
+
+                chartRow.SetContentsVisible(isVisible);
+            }
+        }
+        finally
+        {
+            GraphicalUiElement.IsAllLayoutSuspended = wasLayoutSuspended;
+            if (!wasLayoutSuspended)
+            {
+                SongWheelContainer.UpdateLayout();
+            }
+        }
+    }
+
+    private static bool IntersectsViewport(float top, float height, float viewportTop, float viewportBottom)
+    {
+        var bottom = top + height;
+        return bottom >= viewportTop && top <= viewportBottom;
     }
 }

@@ -20,4 +20,18 @@ partial class ChartRow
         var artistText = TextContainer.GetGraphicalUiElementByName("ArtistText") as TextRuntime;
         artistText?.Text = chartset.Metadata.Artist;
     }
+
+    public void SetContentsVisible(bool isVisible)
+    {
+        // Keep the row itself visible so it continues to occupy space in the stack.
+        if (Background.Visible != isVisible)
+        {
+            Background.Visible = isVisible;
+        }
+
+        if (TextContainer.Visible != isVisible)
+        {
+            TextContainer.Visible = isVisible;
+        }
+    }
 }
