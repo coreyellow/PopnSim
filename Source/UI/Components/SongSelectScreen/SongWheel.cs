@@ -30,6 +30,8 @@ partial class SongWheel
         _chartService = Game1.Instance.Services.GetService<IChartService>()
             ?? throw new InvalidOperationException("IChartService not found in service provider.");
 
+        SongWheelContainer.Y = Game1.GraphicsDevice.Viewport.Height / 2f;
+
         AddPackContainers();
     }
 
