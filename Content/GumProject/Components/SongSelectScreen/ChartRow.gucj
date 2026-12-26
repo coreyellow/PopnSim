@@ -319,7 +319,7 @@
           "Name": "Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 450
+          "ValueAsFloat": 550
         },
         {
           "Name": "X",
@@ -397,6 +397,12 @@
               "Type": "float",
               "SetsValue": true,
               "ValueAsFloat": 550
+            },
+            {
+              "Name": "X",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 0
             }
           ],
           "VariableLists": [
@@ -437,7 +443,13 @@
               "Name": "Width",
               "Type": "float",
               "SetsValue": true,
-              "ValueAsFloat": 450
+              "ValueAsFloat": 550
+            },
+            {
+              "Name": "X",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 100
             }
           ],
           "VariableLists": [
