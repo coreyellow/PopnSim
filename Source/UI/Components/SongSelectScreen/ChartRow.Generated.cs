@@ -36,10 +36,45 @@ partial class ChartRow : WindowFrame
             return gue;
         });
     }
+    public enum Category
+    {
+        Selected,
+        Unselected,
+    }
+
+    Category? _categoryState;
+    public Category? CategoryState
+    {
+        get => _categoryState;
+        set
+        {
+            _categoryState = value;
+            if(value != null)
+            {
+                if(Visual.Categories.ContainsKey("Category"))
+                {
+                    var category = Visual.Categories["Category"];
+                    var state = category.States.Find(item => item.Name == value.ToString());
+                    this.Visual.ApplyState(state);
+                }
+                else
+                {
+                    var category = ((global::Gum.DataTypes.ElementSave)this.Visual.Tag).Categories.FirstOrDefault(item => item.Name == "Category");
+                    var state = category.States.Find(item => item.Name == value.ToString());
+                    this.Visual.ApplyState(state);
+                }
+            }
+        }
+    }
     public ContainerRuntime TextContainer { get; protected set; }
     public TextRuntime SongTitleText { get; protected set; }
     public TextRuntime ArtistText { get; protected set; }
 
+
+    #region Animation Fields
+    public AnimationRuntime Select {get; protected set;}
+    public AnimationRuntime Unselect {get; protected set;}
+    #endregion
     public int BackgroundFillBlue
     {
         get => Background.FillBlue;
@@ -73,6 +108,8 @@ partial class ChartRow : WindowFrame
         TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
         SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
         ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
+        Select = this.Visual.GetAnimation("Select");
+        Unselect = this.Visual.GetAnimation("Unselect");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

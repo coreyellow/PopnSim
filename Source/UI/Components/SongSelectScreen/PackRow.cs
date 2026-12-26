@@ -8,7 +8,6 @@ partial class PackRow
 {
     public Chartpack Chartpack { get; private set; }
     public event EventHandler? Clicked;
-
     public bool IsSelected
     {
         get => _isSelected;
@@ -21,10 +20,8 @@ partial class PackRow
 
             _isSelected = value;
             Visual.PlayAnimation(value ? "Select" : "Unselect");
-            //CategoryState = value ? Category.Selected : Category.Unselected;
         }
     }
-
     private bool _isSelected;
 
     partial void CustomInitialize()

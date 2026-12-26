@@ -124,6 +124,12 @@
           "ExposedAsName": "BackgroundFillRed"
         },
         {
+          "Name": "Background.IsFilled",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": true
+        },
+        {
           "Name": "Background.StrokeBlue",
           "Type": "int",
           "SetsValue": true,
@@ -140,6 +146,11 @@
           "Type": "int",
           "SetsValue": true,
           "ValueAsInt": 170
+        },
+        {
+          "Name": "CategoryState",
+          "Type": "Category",
+          "SetsValue": true
         },
         {
           "Name": "ChildrenLayout",
@@ -356,7 +367,90 @@
       ]
     }
   ],
-  "Categories": [],
+  "Categories": [
+    {
+      "Name": "Category",
+      "States": [
+        {
+          "Name": "Selected",
+          "Variables": [
+            {
+              "Name": "Background.FillBlue",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 80
+            },
+            {
+              "Name": "Background.FillGreen",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 70
+            },
+            {
+              "Name": "Background.FillRed",
+              "Type": "int",
+              "SetsValue": true,
+              "ValueAsInt": 70
+            },
+            {
+              "Name": "Width",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 550
+            }
+          ],
+          "VariableLists": [
+            {
+              "Name": "Background.VariableReferences",
+              "Type": "string",
+              "StringValues": [
+                "FillColor = Components/Styles.DarkGray.FillColor"
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Unselected",
+          "Variables": [
+            {
+              "Name": "Background.FillBlue",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillBlue",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Background.FillGreen",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillGreen",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Background.FillRed",
+              "Type": "int",
+              "ExposedAsName": "BackgroundFillRed",
+              "SetsValue": true,
+              "ValueAsInt": 0
+            },
+            {
+              "Name": "Width",
+              "Type": "float",
+              "SetsValue": true,
+              "ValueAsFloat": 450
+            }
+          ],
+          "VariableLists": [
+            {
+              "Name": "Background.VariableReferences",
+              "Type": "string",
+              "StringValues": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "Instances": [
     {
       "Name": "Background",

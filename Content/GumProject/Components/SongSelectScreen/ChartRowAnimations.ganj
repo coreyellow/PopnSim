@@ -1,4 +1,45 @@
 {
   "ElementName": null,
-  "Animations": []
+  "Animations": [
+    {
+      "Name": "Select",
+      "Loops": false,
+      "States": [
+        {
+          "StateName": "Category/Unselected",
+          "Time": 0,
+          "InterpolationType": 11,
+          "Easing": 1
+        },
+        {
+          "StateName": "Category/Selected",
+          "Time": 0.1,
+          "InterpolationType": 7,
+          "Easing": 1
+        }
+      ],
+      "Animations": [],
+      "Events": []
+    },
+    {
+      "Name": "Unselect",
+      "Loops": false,
+      "States": [
+        {
+          "StateName": "Category/Selected",
+          "Time": 0,
+          "InterpolationType": 11,
+          "Easing": 1
+        },
+        {
+          "StateName": "Category/Unselected",
+          "Time": 0.1,
+          "InterpolationType": 7,
+          "Easing": 1
+        }
+      ],
+      "Animations": [],
+      "Events": []
+    }
+  ]
 }

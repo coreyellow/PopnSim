@@ -1,14 +1,34 @@
 using Gum.GueDeriving;
+using Gum.Wireframe;
 using PopnSim.Charting;
+using System;
 
 namespace Content.Components.SongSelectScreen;
 
 partial class ChartRow
 {
     public Chartset Chartset { get; private set; }
+    public event EventHandler? Clicked;
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value)
+            {
+                return;
+            }
+
+            _isSelected = value;
+            Visual.PlayAnimation(value ? "Select" : "Unselect");
+        }
+    }
+    private bool _isSelected;
+
     partial void CustomInitialize()
     {
-
+        CategoryState = Category.Unselected;
+        Visual.ClickBubbling += HandleClick;
     }
 
     public ChartRow(Chartset chartset) : this()
@@ -21,9 +41,12 @@ partial class ChartRow
         artistText?.Text = chartset.Metadata.Artist;
     }
 
+    /// <summary>
+    /// Used instead of making ChartRow invisible so it continues to occupy space in the stack.
+    /// </summary>
+    /// <param name="isVisible"></param>
     public void SetContentsVisible(bool isVisible)
     {
-        // Keep the row itself visible so it continues to occupy space in the stack.
         if (Background.Visible != isVisible)
         {
             Background.Visible = isVisible;
@@ -33,5 +56,10 @@ partial class ChartRow
         {
             TextContainer.Visible = isVisible;
         }
+    }
+
+    private void HandleClick(object? sender, EventArgs e)
+    {
+        Clicked?.Invoke(this, EventArgs.Empty);
     }
 }
