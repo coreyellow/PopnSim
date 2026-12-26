@@ -21,6 +21,7 @@ partial class PackRow
 
             _isSelected = value;
             Visual.PlayAnimation(value ? "Select" : "Unselect");
+            //CategoryState = value ? Category.Selected : Category.Unselected;
         }
     }
 

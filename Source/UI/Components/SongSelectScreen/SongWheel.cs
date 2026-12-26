@@ -56,24 +56,35 @@ partial class SongWheel
             return;
         }
 
-        if (_selectedIndex.Equals(index))
+        var wasLayoutSuspended = GraphicalUiElement.IsAllLayoutSuspended;
+        GraphicalUiElement.IsAllLayoutSuspended = true;
+        try
         {
-            _containers[_selectedIndex].PackRow.IsSelected = false;
-            _containers[_selectedIndex].Collapse();
-            _selectedIndex = -1;
-        }
-        else
-        {
-            if (_selectedIndex != -1)
+            if (_selectedIndex.Equals(index))
             {
                 _containers[_selectedIndex].PackRow.IsSelected = false;
                 _containers[_selectedIndex].Collapse();
+                _selectedIndex = -1;
             }
-            _selectedIndex = index;
-            _containers[_selectedIndex].PackRow.IsSelected = true;
-            _containers[_selectedIndex].Expand();
+            else
+            {
+                if (_selectedIndex != -1)
+                {
+                    _containers[_selectedIndex].PackRow.IsSelected = false;
+                    _containers[_selectedIndex].Collapse();
+                }
+
+                _selectedIndex = index;
+                _containers[_selectedIndex].PackRow.IsSelected = true;
+                _containers[_selectedIndex].Expand();
+            }
+        }
+        finally
+        {
+            GraphicalUiElement.IsAllLayoutSuspended = wasLayoutSuspended;
         }
 
+        SongWheelContainer.UpdateLayout();
         CenterPackRow(index);
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }

@@ -33,13 +33,13 @@
           "Name": "Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": 600
         },
         {
           "Name": "WidthUnits",
           "Type": "DimensionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 4
+          "ValueAsInt": 0
         },
         {
           "Name": "X",

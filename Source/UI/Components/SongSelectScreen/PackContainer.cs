@@ -41,28 +41,15 @@ partial class PackContainer
 
     private void SetExpanded(bool isExpanded)
     {
-        var wasLayoutSuspended = GraphicalUiElement.IsAllLayoutSuspended;
-        GraphicalUiElement.IsAllLayoutSuspended = true;
-        try
+        foreach (var chartRow in ChartRows)
         {
-            foreach (var chartRow in ChartRows)
+            if (isExpanded)
             {
-                if (isExpanded)
-                {
-                    AddChild(chartRow);
-                }
-                else
-                {
-                    RemoveChild(chartRow);
-                }
+                AddChild(chartRow);
             }
-        }
-        finally
-        {
-            GraphicalUiElement.IsAllLayoutSuspended = wasLayoutSuspended;
-            if (!wasLayoutSuspended)
+            else
             {
-                Visual.Parent?.UpdateLayout();
+                RemoveChild(chartRow);
             }
         }
     }
