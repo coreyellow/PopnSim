@@ -13,7 +13,7 @@
         },
         {
           "StateName": "Category/Selected",
-          "Time": 0.3,
+          "Time": 0.1,
           "InterpolationType": 7,
           "Easing": 1
         }
@@ -33,7 +33,7 @@
         },
         {
           "StateName": "Category/Unselected",
-          "Time": 0.3,
+          "Time": 0.1,
           "InterpolationType": 7,
           "Easing": 1
         }
