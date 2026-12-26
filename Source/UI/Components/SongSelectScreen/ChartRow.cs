@@ -9,20 +9,8 @@ partial class ChartRow
 {
     public Chartset Chartset { get; private set; }
     public event EventHandler? Clicked;
-    public bool IsSelected
-    {
-        get => _isSelected;
-        set
-        {
-            if (_isSelected == value)
-            {
-                return;
-            }
+    public bool IsSelected => _isSelected;
 
-            _isSelected = value;
-            Visual.PlayAnimation(value ? "Select" : "Unselect");
-        }
-    }
     private bool _isSelected;
 
     partial void CustomInitialize()
@@ -56,6 +44,28 @@ partial class ChartRow
         {
             TextContainer.Visible = isVisible;
         }
+    }
+
+    public void SelectRow()
+    {
+        if (_isSelected)
+        {
+            return;
+        }
+
+        _isSelected = true;
+        Visual.PlayAnimation("Select");
+    }
+
+    public void DeselectRow()
+    {
+        if (!_isSelected)
+        {
+            return;
+        }
+
+        _isSelected = false;
+        Visual.PlayAnimation("Unselect");
     }
 
     public void ResetSelection()

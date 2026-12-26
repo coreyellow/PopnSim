@@ -8,20 +8,8 @@ partial class PackRow
 {
     public Chartpack Chartpack { get; private set; }
     public event EventHandler? Clicked;
-    public bool IsSelected
-    {
-        get => _isSelected;
-        set
-        {
-            if (_isSelected == value)
-            {
-                return;
-            }
+    public bool IsSelected => _isSelected;
 
-            _isSelected = value;
-            Visual.PlayAnimation(value ? "Select" : "Unselect");
-        }
-    }
     private bool _isSelected;
 
     partial void CustomInitialize()
@@ -40,5 +28,33 @@ partial class PackRow
     private void HandleClick(object? sender, EventArgs e)
     {
         Clicked?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void SelectRow()
+    {
+        if (_isSelected)
+        {
+            return;
+        }
+
+        _isSelected = true;
+        Visual.PlayAnimation("Select");
+    }
+
+    public void DeselectRow()
+    {
+        if (!_isSelected)
+        {
+            return;
+        }
+
+        _isSelected = false;
+        Visual.PlayAnimation("Unselect");
+    }
+
+    public void ResetSelection()
+    {
+        _isSelected = false;
+        CategoryState = Category.Unselected;
     }
 }

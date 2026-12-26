@@ -9,13 +9,13 @@ partial class PackContainer
     public PackRow PackRow { get; private set; }
     public ChartRow[] ChartRows { get; private set; }
     public bool IsExpanded { get; private set; } = false;
+    public event EventHandler? SelectionChanged;
 
     /// <summary>
     /// The index of the chart row that is currently selected.
     /// -1 indicates that no chart row is selected.
     /// </summary>
-    public int SelectedIndex = -1;
-    public EventHandler? SelectionChanged;
+    public int SelectedIndex { get; private set; } = -1;
 
     partial void CustomInitialize()
     {
@@ -79,16 +79,16 @@ partial class PackContainer
         }
         if (SelectedIndex.Equals(index))
         {
-            ChartRows[SelectedIndex].IsSelected = false;
+            ChartRows[SelectedIndex].DeselectRow();
             SelectedIndex = -1;
         }
         else
         {
             if (SelectedIndex != -1)
             {
-                ChartRows[SelectedIndex].IsSelected = false;
+                ChartRows[SelectedIndex].DeselectRow();
             }
-            ChartRows[index].IsSelected = true;
+            ChartRows[index].SelectRow();
             SelectedIndex = index;
         }
         SelectionChanged?.Invoke(this, EventArgs.Empty);

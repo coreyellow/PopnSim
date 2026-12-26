@@ -63,7 +63,7 @@ partial class SongWheel
         {
             if (_selectedIndex.Equals(index))
             {
-                _containers[_selectedIndex].PackRow.IsSelected = false;
+                _containers[_selectedIndex].PackRow.DeselectRow();
                 _containers[_selectedIndex].Collapse();
                 _selectedIndex = -1;
             }
@@ -71,12 +71,12 @@ partial class SongWheel
             {
                 if (_selectedIndex != -1)
                 {
-                    _containers[_selectedIndex].PackRow.IsSelected = false;
+                    _containers[_selectedIndex].PackRow.DeselectRow();
                     _containers[_selectedIndex].Collapse();
                 }
 
                 _selectedIndex = index;
-                _containers[_selectedIndex].PackRow.IsSelected = true;
+                _containers[_selectedIndex].PackRow.SelectRow();
                 _containers[_selectedIndex].Expand();
             }
         }
