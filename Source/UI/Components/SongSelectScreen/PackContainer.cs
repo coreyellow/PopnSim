@@ -49,12 +49,18 @@ partial class PackContainer
         SetExpanded(false);
     }
 
-    private void SetExpanded(bool isExpanded)
+    private void SetExpanded(bool expand)
     {
-        IsExpanded = isExpanded;
+        IsExpanded = expand;
+        if (!expand && _selectedIndex != -1)
+        {
+            ChartRows[_selectedIndex].ResetSelection();
+            _selectedIndex = -1;
+        }
+
         foreach (var chartRow in ChartRows)
         {
-            if (isExpanded)
+            if (expand)
             {
                 AddChild(chartRow);
             }

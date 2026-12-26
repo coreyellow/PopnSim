@@ -58,6 +58,12 @@ partial class ChartRow
         }
     }
 
+    public void ResetSelection()
+    {
+        _isSelected = false;
+        CategoryState = Category.Unselected;
+    }
+
     private void HandleClick(object? sender, EventArgs e)
     {
         Clicked?.Invoke(this, EventArgs.Empty);
