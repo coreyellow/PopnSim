@@ -360,6 +360,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/DifficultyBox",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "SongSelectScreen/PackContainer",
       "ElementType": 1,
       "LinkType": 0

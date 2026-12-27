@@ -1,0 +1,472 @@
+{
+  "Name": "SongSelectScreen/DifficultyBox",
+  "BaseType": "Container",
+  "States": [
+    {
+      "Name": "Default",
+      "Variables": [
+        {
+          "Name": "Background.FillBlue",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillBlue"
+        },
+        {
+          "Name": "Background.FillGreen",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillGreen"
+        },
+        {
+          "Name": "Background.FillRed",
+          "Type": "int",
+          "ExposedAsName": "BackgroundFillRed"
+        },
+        {
+          "Name": "Background.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "Background.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "Background.IsFilled",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": true
+        },
+        {
+          "Name": "Background.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
+          "Name": "Background.StrokeAlpha",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "Background.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "Background.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "ChildrenLayout",
+          "Type": "ChildrenLayout",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DifficultyNameContainer.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 30
+        },
+        {
+          "Name": "DifficultyNameContainer.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 75
+        },
+        {
+          "Name": "DiffLabel.Blue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffLabel.Green",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffLabel.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "DiffLabel.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "DiffLabel.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "DiffLabel.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "DifficultyNameContainer"
+        },
+        {
+          "Name": "DiffLabel.Red",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffLabel.Text",
+          "Type": "string",
+          "ExposedAsName": "DiffLabelText",
+          "SetsValue": true,
+          "ValueAsString": "\u003CDiff\u003E"
+        },
+        {
+          "Name": "DiffLabel.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "DiffLabel.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "DiffLabel.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "DiffRectangle.FillBlue",
+          "Type": "int",
+          "ExposedAsName": "DiffRectangleFillBlue",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "DiffRectangle.FillGreen",
+          "Type": "int",
+          "ExposedAsName": "DiffRectangleFillGreen",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "DiffRectangle.FillRed",
+          "Type": "int",
+          "ExposedAsName": "DiffRectangleFillRed",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "DiffRectangle.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 2
+        },
+        {
+          "Name": "DiffRectangle.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "DiffRectangle.IsFilled",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "DiffRectangle.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "DifficultyNameContainer"
+        },
+        {
+          "Name": "DiffRectangle.StrokeBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffRectangle.StrokeGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffRectangle.StrokeRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DiffRectangle.UseGradient",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "DiffRectangle.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "DiffRectangle.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 4
+        },
+        {
+          "Name": "IsRenderTarget",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "LevelContainer.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 75
+        },
+        {
+          "Name": "LevelContainer.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 75
+        },
+        {
+          "Name": "LevelContainer.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 30
+        },
+        {
+          "Name": "LevelLabel.Blue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelLabel.FontSize",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 48
+        },
+        {
+          "Name": "LevelLabel.Green",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelLabel.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "LevelLabel.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "LevelLabel.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "LevelLabel.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "LevelContainer"
+        },
+        {
+          "Name": "LevelLabel.Red",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelLabel.Text",
+          "Type": "string",
+          "ExposedAsName": "LevelLabelText",
+          "SetsValue": true,
+          "ValueAsString": "#"
+        },
+        {
+          "Name": "LevelLabel.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 1
+        },
+        {
+          "Name": "LevelLabel.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "LevelLabel.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "LevelRectangle.FillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "LevelRectangle.FillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "LevelRectangle.FillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 130
+        },
+        {
+          "Name": "LevelRectangle.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "LevelRectangle.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "LevelRectangle.IsFilled",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": false
+        },
+        {
+          "Name": "LevelRectangle.Parent",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "LevelContainer"
+        },
+        {
+          "Name": "LevelRectangle.StrokeBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelRectangle.StrokeGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelRectangle.StrokeRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "LevelRectangle.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "LevelRectangle.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "State",
+          "Type": "State",
+          "Category": "States and Visibility",
+          "ValueAsString": "Default"
+        },
+        {
+          "Name": "Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 75
+        }
+      ],
+      "VariableLists": [
+        {
+          "Name": "DiffRectangle.VariableReferences",
+          "Type": "string",
+          "StringValues": []
+        },
+        {
+          "Name": "LevelRectangle.VariableReferences",
+          "Type": "string",
+          "StringValues": []
+        }
+      ]
+    }
+  ],
+  "Categories": [],
+  "Instances": [
+    {
+      "Name": "Background",
+      "BaseType": "Rectangle"
+    },
+    {
+      "Name": "DifficultyNameContainer",
+      "BaseType": "Container"
+    },
+    {
+      "Name": "LevelContainer",
+      "BaseType": "Container"
+    },
+    {
+      "Name": "LevelRectangle",
+      "BaseType": "Rectangle"
+    },
+    {
+      "Name": "LevelLabel",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "DiffRectangle",
+      "BaseType": "Rectangle"
+    },
+    {
+      "Name": "DiffLabel",
+      "BaseType": "Text"
+    }
+  ],
+  "Events": [],
+  "Behaviors": [],
+  "VariablesHiddenFromInstances": []
+}
