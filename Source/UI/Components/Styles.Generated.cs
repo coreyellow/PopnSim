@@ -53,6 +53,10 @@ partial class Styles : global::Gum.Forms.Controls.FrameworkElement
     public RectangleRuntime Warning { get; protected set; }
     public RectangleRuntime Danger { get; protected set; }
     public RectangleRuntime Accent { get; protected set; }
+    public RectangleRuntime EasyDiff { get; protected set; }
+    public RectangleRuntime NormalDiff { get; protected set; }
+    public RectangleRuntime HyperDiff { get; protected set; }
+    public RectangleRuntime ExtraDiff { get; protected set; }
     public TextRuntime Tiny { get; protected set; }
     public TextRuntime Small { get; protected set; }
     public TextRuntime Normal { get; protected set; }
@@ -95,6 +99,10 @@ partial class Styles : global::Gum.Forms.Controls.FrameworkElement
         Warning = this.Visual?.GetGraphicalUiElementByName("Warning") as global::Gum.GueDeriving.RectangleRuntime;
         Danger = this.Visual?.GetGraphicalUiElementByName("Danger") as global::Gum.GueDeriving.RectangleRuntime;
         Accent = this.Visual?.GetGraphicalUiElementByName("Accent") as global::Gum.GueDeriving.RectangleRuntime;
+        EasyDiff = this.Visual?.GetGraphicalUiElementByName("EasyDiff") as global::Gum.GueDeriving.RectangleRuntime;
+        NormalDiff = this.Visual?.GetGraphicalUiElementByName("NormalDiff") as global::Gum.GueDeriving.RectangleRuntime;
+        HyperDiff = this.Visual?.GetGraphicalUiElementByName("HyperDiff") as global::Gum.GueDeriving.RectangleRuntime;
+        ExtraDiff = this.Visual?.GetGraphicalUiElementByName("ExtraDiff") as global::Gum.GueDeriving.RectangleRuntime;
         Tiny = this.Visual?.GetGraphicalUiElementByName("Tiny") as global::Gum.GueDeriving.TextRuntime;
         Small = this.Visual?.GetGraphicalUiElementByName("Small") as global::Gum.GueDeriving.TextRuntime;
         Normal = this.Visual?.GetGraphicalUiElementByName("Normal") as global::Gum.GueDeriving.TextRuntime;
