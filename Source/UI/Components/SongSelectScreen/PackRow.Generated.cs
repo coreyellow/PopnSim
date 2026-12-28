@@ -1,5 +1,5 @@
-//Code for SongSelectScreen/PackRow (Custom/WindowFrame)
-using Content.Components.Custom;
+//Code for SongSelectScreen/PackRow (SongSelectScreen/SongWheelRow)
+using Content.Components.SongSelectScreen;
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
@@ -12,7 +12,7 @@ using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
 [global::Gum.DataTypes.GumElement("SongSelectScreen/PackRow")]
-partial class PackRow : WindowFrame
+partial class PackRow : SongWheelRow
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -66,8 +66,8 @@ partial class PackRow : WindowFrame
             }
         }
     }
-    public TextRuntime PackNameText { get; protected set; }
     public TextRuntime ChartsetCountText { get; protected set; }
+    public TextRuntime PackNameText { get; protected set; }
 
 
     #region Animation Fields
@@ -104,8 +104,8 @@ partial class PackRow : WindowFrame
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        PackNameText = this.Visual?.GetGraphicalUiElementByName("PackNameText") as global::Gum.GueDeriving.TextRuntime;
         ChartsetCountText = this.Visual?.GetGraphicalUiElementByName("ChartsetCountText") as global::Gum.GueDeriving.TextRuntime;
+        PackNameText = this.Visual?.GetGraphicalUiElementByName("PackNameText") as global::Gum.GueDeriving.TextRuntime;
         Select = this.Visual.GetAnimation("Select");
         Unselect = this.Visual.GetAnimation("Unselect");
         CustomInitialize();

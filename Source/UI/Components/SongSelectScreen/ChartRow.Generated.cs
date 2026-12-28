@@ -1,5 +1,5 @@
-//Code for SongSelectScreen/ChartRow (Custom/WindowFrame)
-using Content.Components.Custom;
+//Code for SongSelectScreen/ChartRow (SongSelectScreen/SongWheelRow)
+using Content.Components.SongSelectScreen;
 using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
@@ -12,7 +12,7 @@ using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
 [global::Gum.DataTypes.GumElement("SongSelectScreen/ChartRow")]
-partial class ChartRow : WindowFrame
+partial class ChartRow : SongWheelRow
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -66,9 +66,9 @@ partial class ChartRow : WindowFrame
             }
         }
     }
-    public ContainerRuntime TextContainer { get; protected set; }
     public TextRuntime SongTitleText { get; protected set; }
     public TextRuntime ArtistText { get; protected set; }
+    public ContainerRuntime TextContainer { get; protected set; }
 
 
     #region Animation Fields
@@ -105,9 +105,9 @@ partial class ChartRow : WindowFrame
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
         SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
         ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
+        TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
         Select = this.Visual.GetAnimation("Select");
         Unselect = this.Visual.GetAnimation("Unselect");
         CustomInitialize();

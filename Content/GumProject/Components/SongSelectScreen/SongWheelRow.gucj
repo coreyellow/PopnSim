@@ -1,0 +1,29 @@
+{
+  "Name": "SongSelectScreen/SongWheelRow",
+  "BaseType": "Custom/WindowFrame",
+  "States": [
+    {
+      "Name": "Default",
+      "Variables": [
+        {
+          "Name": "State",
+          "Type": "State",
+          "Category": "States and Visibility",
+          "ValueAsString": "Default"
+        }
+      ],
+      "VariableLists": []
+    }
+  ],
+  "Categories": [],
+  "Instances": [
+    {
+      "Name": "Background",
+      "BaseType": "Rectangle",
+      "DefinedByBase": true
+    }
+  ],
+  "Events": [],
+  "Behaviors": [],
+  "VariablesHiddenFromInstances": []
+}

@@ -380,6 +380,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/SongWheelRow",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "Styles",
       "ElementType": 1,
       "LinkType": 0

@@ -1,6 +1,6 @@
 {
   "Name": "SongSelectScreen/ChartRow",
-  "BaseType": "Custom/WindowFrame",
+  "BaseType": "SongSelectScreen/SongWheelRow",
   "States": [
     {
       "Name": "Default",
@@ -315,6 +315,11 @@
           "ValueAsInt": 2
         },
         {
+          "Name": "TextContainer.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "TextContainer.StackSpacing",
           "Type": "float",
           "SetsValue": true,
@@ -493,6 +498,14 @@
   ],
   "Instances": [
     {
+      "Name": "SongTitleText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "ArtistText",
+      "BaseType": "Text"
+    },
+    {
       "Name": "Background",
       "BaseType": "Rectangle",
       "DefinedByBase": true
@@ -500,14 +513,6 @@
     {
       "Name": "TextContainer",
       "BaseType": "Container"
-    },
-    {
-      "Name": "SongTitleText",
-      "BaseType": "Text"
-    },
-    {
-      "Name": "ArtistText",
-      "BaseType": "Text"
     }
   ],
   "Events": [],

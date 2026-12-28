@@ -1,6 +1,6 @@
 {
   "Name": "SongSelectScreen/PackRow",
-  "BaseType": "Custom/WindowFrame",
+  "BaseType": "SongSelectScreen/SongWheelRow",
   "States": [
     {
       "Name": "Default",
@@ -73,6 +73,11 @@
           "Type": "HorizontalAlignment",
           "SetsValue": true,
           "ValueAsInt": 2
+        },
+        {
+          "Name": "ChartsetCountText.Parent",
+          "Type": "string",
+          "SetsValue": true
         },
         {
           "Name": "ChartsetCountText.Text",
@@ -164,6 +169,11 @@
           "Type": "HorizontalAlignment",
           "SetsValue": true,
           "ValueAsInt": 0
+        },
+        {
+          "Name": "PackNameText.Parent",
+          "Type": "string",
+          "SetsValue": true
         },
         {
           "Name": "PackNameText.Text",
@@ -477,11 +487,11 @@
       "DefinedByBase": true
     },
     {
-      "Name": "PackNameText",
+      "Name": "ChartsetCountText",
       "BaseType": "Text"
     },
     {
-      "Name": "ChartsetCountText",
+      "Name": "PackNameText",
       "BaseType": "Text"
     }
   ],
