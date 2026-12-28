@@ -70,11 +70,6 @@ partial class ChartRow : SongWheelRow
     public TextRuntime ArtistText { get; protected set; }
     public ContainerRuntime TextContainer { get; protected set; }
 
-
-    #region Animation Fields
-    public AnimationRuntime Select {get; protected set;}
-    public AnimationRuntime Unselect {get; protected set;}
-    #endregion
     public string ArtistLabelText
     {
         get => ArtistText.Text;
@@ -120,8 +115,6 @@ partial class ChartRow : SongWheelRow
         SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
         ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
         TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
-        Select = this.Visual.GetAnimation("Select");
-        Unselect = this.Visual.GetAnimation("Unselect");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

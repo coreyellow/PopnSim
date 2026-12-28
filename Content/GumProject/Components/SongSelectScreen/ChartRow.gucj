@@ -349,7 +349,7 @@
           "Name": "X",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": 100
         },
         {
           "Name": "XOrigin",

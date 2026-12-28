@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using PopnSim.Charting;
 using System;
 
@@ -92,5 +93,26 @@ partial class PackContainer
             SelectedIndex = index;
         }
         SelectionChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// For use in Update loop.
+    /// </summary>
+    /// <param name="gameTime"></param>
+    public void UpdateChartRowsAnimations(GameTime gameTime)
+    {
+        foreach (var chartRow in ChartRows)
+        {
+            chartRow.UpdateAnimation(gameTime);
+        }
+    }
+
+    /// <summary>
+    /// For use in Update loop.
+    /// </summary>
+    /// <param name="gameTime"></param>
+    public void UpdatePackRowAnimation(GameTime gameTime)
+    {
+        PackRow.UpdateAnimation(gameTime);
     }
 }

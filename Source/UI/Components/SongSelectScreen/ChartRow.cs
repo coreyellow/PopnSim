@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using PopnSim.Charting;
 
 namespace Content.Components.SongSelectScreen;
@@ -10,7 +11,6 @@ partial class ChartRow
 
     partial void CustomInitialize()
     {
-        CategoryState = Category.Unselected;
         Visual.ClickBubbling += HandleClick;
     }
 
@@ -38,8 +38,12 @@ partial class ChartRow
         }
     }
 
-    protected override void ResetSelectionState()
+    protected override void ApplySelectionProgress(float progress)
     {
-        CategoryState = Category.Unselected;
+        BackgroundFillRed = (int)MathHelper.Lerp(0f, DarkGrayRed, progress);
+        BackgroundFillGreen = (int)MathHelper.Lerp(0f, DarkGrayGreen, progress);
+        BackgroundFillBlue = (int)MathHelper.Lerp(0f, DarkGrayBlue, progress);
+
+        X = MathHelper.Lerp(100f, 20f, progress);
     }
 }

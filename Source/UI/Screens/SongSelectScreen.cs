@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Xna.Framework;
 using PopnSim;
 using PopnSim.Scenes;
 using PopnSim.Utilities;
@@ -21,6 +22,17 @@ partial class SongSelectScreen
             ?? throw new InvalidOperationException("IChartService not found in service provider.");
 
         BackButton.Click += HandleBackClicked;
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        FpsCounter.Update(gameTime);
+        SongWheel.UpdateAnimations(gameTime);
+    }
+
+    public void Draw(GameTime gameTime)
+    {
+        FpsCounter.Draw(gameTime);
     }
 
     private void HandleBackClicked(object? sender, System.EventArgs e)

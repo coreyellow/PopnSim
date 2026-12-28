@@ -1,6 +1,7 @@
 using Gum.Wireframe;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Xna.Framework;
 using PopnSim;
 using PopnSim.Utilities;
 using System;
@@ -143,7 +144,7 @@ partial class SongWheel
 
     private void UpdateVisibilities()
     {
-        if (_selectedIndex < 0)
+        if (_selectedIndex < 0 || _selectedIndex >= _containers.Count)
         {
             return;
         }
@@ -179,5 +180,23 @@ partial class SongWheel
     {
         var bottom = top + height;
         return bottom >= viewportTop && top <= viewportBottom;
+    }
+
+    /// <summary>
+    /// For use in Update loop.
+    /// </summary>
+    /// <param name="gameTime"></param>
+    public void UpdateAnimations(GameTime gameTime)
+    {
+        foreach (var container in _containers)
+        {
+            container.UpdatePackRowAnimation(gameTime);
+        }
+
+        // Early exit so that only the selected container's chart rows' animations are updated.
+        if (_selectedIndex < 0 || _selectedIndex >= _containers.Count)
+            return;
+
+        _containers[_selectedIndex].UpdateChartRowsAnimations(gameTime);
     }
 }
