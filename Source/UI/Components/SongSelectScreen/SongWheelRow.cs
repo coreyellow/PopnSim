@@ -9,6 +9,8 @@ namespace Content.Components.SongSelectScreen;
 partial class SongWheelRow
 {
     private const float SelectionDuration = 0.15f;
+    private const int AnimationFps = 120;
+
     protected const float DarkGrayRed = 70f;
     protected const float DarkGrayGreen = 70f;
     protected const float DarkGrayBlue = 80f;
@@ -33,6 +35,12 @@ partial class SongWheelRow
     /// The elapsed time of the animation.
     /// </summary>
     private float _animationTime = 0f;
+
+    /// <summary>
+    /// Used to store the accumulated ElapsedGameTime between update calls.
+    /// Resets when the next animation frame occurs.
+    /// </summary>
+    private float _accumulatedTime = 0f;
 
     public event EventHandler Clicked;
     public bool IsSelected { get; private set; }
@@ -76,7 +84,17 @@ partial class SongWheelRow
             return;
         }
 
-        _animationTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _accumulatedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (_accumulatedTime > 1f / AnimationFps)
+        {
+            _animationTime += _accumulatedTime;
+            _accumulatedTime = 0f;
+        }
+        else
+        {
+            return;
+        }
 
         var linearProgress = MathHelper.Clamp(
             _animationTime / SelectionDuration, 0f, 1f);
