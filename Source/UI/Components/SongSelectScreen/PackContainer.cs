@@ -4,13 +4,23 @@ using System;
 
 namespace Content.Components.SongSelectScreen;
 
+internal class SelectRowEventArgs : EventArgs
+{
+    public int RowIndex { get; }
+
+    public SelectRowEventArgs(int rowIndex)
+    {
+        RowIndex = rowIndex;
+    }
+}
+
 partial class PackContainer
 {
     public Chartpack Chartpack { get; private set; }
     public PackRow PackRow { get; private set; }
     public ChartRow[] ChartRows { get; private set; }
     public bool IsExpanded { get; private set; } = false;
-    public event EventHandler? SelectionChanged;
+    public event EventHandler<SelectRowEventArgs>? SelectionChanged;
 
     /// <summary>
     /// The index of the chart row that is currently selected.
@@ -92,7 +102,7 @@ partial class PackContainer
             ChartRows[index].SelectRow();
             SelectedIndex = index;
         }
-        SelectionChanged?.Invoke(this, EventArgs.Empty);
+        SelectionChanged?.Invoke(this, new SelectRowEventArgs(index));
     }
 
     /// <summary>

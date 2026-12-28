@@ -45,7 +45,7 @@ partial class SongWheel
             _containers.Add(container);
 
             container.PackRow.Clicked += (_, _) => SelectContainer(_containers.IndexOf(container));
-            container.SelectionChanged += (_, _) => CenterChartRow(container.SelectedIndex);
+            container.SelectionChanged += (_, e) => CenterChartRow(e.RowIndex);
             SongWheelContainer.AddChild(container);
         }
 
