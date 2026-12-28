@@ -50,6 +50,7 @@
         {
           "Name": "ArtistText.Text",
           "Type": "string",
+          "ExposedAsName": "ArtistLabelText",
           "SetsValue": true,
           "ValueAsString": "\u003CArtist\u003E"
         },
@@ -227,6 +228,7 @@
         {
           "Name": "SongTitleText.Text",
           "Type": "string",
+          "ExposedAsName": "SongTitleLabelText",
           "SetsValue": true,
           "ValueAsString": "\u003CSong Title\u003E"
         },

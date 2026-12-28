@@ -75,6 +75,12 @@ partial class ChartRow : SongWheelRow
     public AnimationRuntime Select {get; protected set;}
     public AnimationRuntime Unselect {get; protected set;}
     #endregion
+    public string ArtistLabelText
+    {
+        get => ArtistText.Text;
+        set => ArtistText.Text = value;
+    }
+
     public int BackgroundFillBlue
     {
         get => Background.FillBlue;
@@ -91,6 +97,12 @@ partial class ChartRow : SongWheelRow
     {
         get => Background.FillRed;
         set => Background.FillRed = value;
+    }
+
+    public string SongTitleLabelText
+    {
+        get => SongTitleText.Text;
+        set => SongTitleText.Text = value;
     }
 
     public ChartRow(InteractiveGue visual) : base(visual)
