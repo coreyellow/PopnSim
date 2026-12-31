@@ -1,15 +1,14 @@
 //Code for SongSelectScreen/SongWheel (Container)
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
-[global::Gum.DataTypes.GumElement("SongSelectScreen/SongWheel")]
 partial class SongWheel : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -21,8 +20,8 @@ partial class SongWheel : global::Gum.Forms.Controls.FrameworkElement
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/SongWheel");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/SongWheel") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/SongWheel - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new SongWheel(visual);
             return visual;
@@ -48,7 +47,7 @@ partial class SongWheel : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        SongWheelContainer = this.Visual?.GetGraphicalUiElementByName("SongWheelContainer") as global::Gum.GueDeriving.ContainerRuntime;
+        SongWheelContainer = this.Visual?.GetGraphicalUiElementByName("SongWheelContainer") as global::MonoGameGum.GueDeriving.ContainerRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

@@ -1,15 +1,14 @@
 //Code for Controls/UserControl (Container)
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.Controls;
-[global::Gum.DataTypes.GumElement("Controls/UserControl", FormsType = typeof(global::Gum.Forms.Controls.UserControl))]
 partial class UserControl : global::Gum.Forms.Controls.UserControl
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -21,8 +20,8 @@ partial class UserControl : global::Gum.Forms.Controls.UserControl
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("Controls/UserControl");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("Controls/UserControl") ?? throw new System.InvalidOperationException("Could not find an element named Controls/UserControl - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new UserControl(visual);
             return visual;
@@ -49,7 +48,7 @@ partial class UserControl : global::Gum.Forms.Controls.UserControl
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        Background = this.Visual?.GetGraphicalUiElementByName("Background") as global::Gum.GueDeriving.NineSliceRuntime;
+        Background = this.Visual?.GetGraphicalUiElementByName("Background") as global::MonoGameGum.GueDeriving.NineSliceRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

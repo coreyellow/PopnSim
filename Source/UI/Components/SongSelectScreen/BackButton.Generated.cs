@@ -1,16 +1,15 @@
 //Code for SongSelectScreen/BackButton (Controls/ButtonDeny)
 using Content.Components.Controls;
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
-[global::Gum.DataTypes.GumElement("SongSelectScreen/BackButton")]
 partial class BackButton : ButtonDeny
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -22,8 +21,8 @@ partial class BackButton : ButtonDeny
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/BackButton");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/BackButton") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/BackButton - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new BackButton(visual);
             return visual;

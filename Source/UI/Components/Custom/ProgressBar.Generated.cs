@@ -1,15 +1,14 @@
 //Code for Custom/ProgressBar (Container)
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.Custom;
-[global::Gum.DataTypes.GumElement("Custom/ProgressBar")]
 partial class ProgressBar : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -21,8 +20,8 @@ partial class ProgressBar : global::Gum.Forms.Controls.FrameworkElement
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("Custom/ProgressBar");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("Custom/ProgressBar") ?? throw new System.InvalidOperationException("Could not find an element named Custom/ProgressBar - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new ProgressBar(visual);
             return visual;
@@ -56,9 +55,9 @@ partial class ProgressBar : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        Bar = this.Visual?.GetGraphicalUiElementByName("Bar") as global::Gum.GueDeriving.ContainerRuntime;
-        Border = this.Visual?.GetGraphicalUiElementByName("Border") as global::Gum.GueDeriving.RectangleRuntime;
-        RectangleInstance = this.Visual?.GetGraphicalUiElementByName("RectangleInstance") as global::Gum.GueDeriving.RectangleRuntime;
+        Bar = this.Visual?.GetGraphicalUiElementByName("Bar") as global::MonoGameGum.GueDeriving.ContainerRuntime;
+        Border = this.Visual?.GetGraphicalUiElementByName("Border") as global::MonoGameGum.GueDeriving.RectangleRuntime;
+        RectangleInstance = this.Visual?.GetGraphicalUiElementByName("RectangleInstance") as global::MonoGameGum.GueDeriving.RectangleRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

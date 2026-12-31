@@ -1,16 +1,15 @@
 //Code for SongSelectScreen/SongWheelRow (Custom/WindowFrame)
 using Content.Components.Custom;
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
-[global::Gum.DataTypes.GumElement("SongSelectScreen/SongWheelRow")]
 partial class SongWheelRow : WindowFrame
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -22,8 +21,8 @@ partial class SongWheelRow : WindowFrame
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/SongWheelRow");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/SongWheelRow") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/SongWheelRow - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new SongWheelRow(visual);
             return visual;

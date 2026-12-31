@@ -1,17 +1,15 @@
-//Code for LoadingChartsScreen/LoadingFrame (Controls/WindowFrame)
-using Content.Components.Controls;
+//Code for LoadingChartsScreen/LoadingFrame (Custom/WindowFrame)
 using Content.Components.Custom;
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.LoadingChartsScreen;
-[global::Gum.DataTypes.GumElement("LoadingChartsScreen/LoadingFrame")]
 partial class LoadingFrame : WindowFrame
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -23,8 +21,8 @@ partial class LoadingFrame : WindowFrame
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("LoadingChartsScreen/LoadingFrame");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("LoadingChartsScreen/LoadingFrame") ?? throw new System.InvalidOperationException("Could not find an element named LoadingChartsScreen/LoadingFrame - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new LoadingFrame(visual);
             return visual;
@@ -54,11 +52,11 @@ partial class LoadingFrame : WindowFrame
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        LoadingText = this.Visual?.GetGraphicalUiElementByName("LoadingText") as global::Gum.GueDeriving.TextRuntime;
-        BadChartsText = this.Visual?.GetGraphicalUiElementByName("BadChartsText") as global::Gum.GueDeriving.TextRuntime;
-        ProgressText = this.Visual?.GetGraphicalUiElementByName("ProgressText") as global::Gum.GueDeriving.TextRuntime;
-        FileText = this.Visual?.GetGraphicalUiElementByName("FileText") as global::Gum.GueDeriving.TextRuntime;
-        ProgressBar = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ProgressBar>(this.Visual,"ProgressBar");
+        LoadingText = this.Visual?.GetGraphicalUiElementByName("LoadingText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        BadChartsText = this.Visual?.GetGraphicalUiElementByName("BadChartsText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        ProgressText = this.Visual?.GetGraphicalUiElementByName("ProgressText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        FileText = this.Visual?.GetGraphicalUiElementByName("FileText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        ProgressBar = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<ProgressBar>(this.Visual,"ProgressBar");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

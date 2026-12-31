@@ -1,15 +1,14 @@
 //Code for SongSelectScreen/DifficultyBox (Container)
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
-[global::Gum.DataTypes.GumElement("SongSelectScreen/DifficultyBox")]
 partial class DifficultyBox : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -21,8 +20,8 @@ partial class DifficultyBox : global::Gum.Forms.Controls.FrameworkElement
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/DifficultyBox");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/DifficultyBox") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/DifficultyBox - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new DifficultyBox(visual);
             return visual;
@@ -102,13 +101,13 @@ partial class DifficultyBox : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        Background = this.Visual?.GetGraphicalUiElementByName("Background") as global::Gum.GueDeriving.RectangleRuntime;
-        DifficultyNameContainer = this.Visual?.GetGraphicalUiElementByName("DifficultyNameContainer") as global::Gum.GueDeriving.ContainerRuntime;
-        LevelContainer = this.Visual?.GetGraphicalUiElementByName("LevelContainer") as global::Gum.GueDeriving.ContainerRuntime;
-        LevelRectangle = this.Visual?.GetGraphicalUiElementByName("LevelRectangle") as global::Gum.GueDeriving.RectangleRuntime;
-        LevelLabel = this.Visual?.GetGraphicalUiElementByName("LevelLabel") as global::Gum.GueDeriving.TextRuntime;
-        DiffRectangle = this.Visual?.GetGraphicalUiElementByName("DiffRectangle") as global::Gum.GueDeriving.RectangleRuntime;
-        DiffLabel = this.Visual?.GetGraphicalUiElementByName("DiffLabel") as global::Gum.GueDeriving.TextRuntime;
+        Background = this.Visual?.GetGraphicalUiElementByName("Background") as global::MonoGameGum.GueDeriving.RectangleRuntime;
+        DifficultyNameContainer = this.Visual?.GetGraphicalUiElementByName("DifficultyNameContainer") as global::MonoGameGum.GueDeriving.ContainerRuntime;
+        LevelContainer = this.Visual?.GetGraphicalUiElementByName("LevelContainer") as global::MonoGameGum.GueDeriving.ContainerRuntime;
+        LevelRectangle = this.Visual?.GetGraphicalUiElementByName("LevelRectangle") as global::MonoGameGum.GueDeriving.RectangleRuntime;
+        LevelLabel = this.Visual?.GetGraphicalUiElementByName("LevelLabel") as global::MonoGameGum.GueDeriving.TextRuntime;
+        DiffRectangle = this.Visual?.GetGraphicalUiElementByName("DiffRectangle") as global::MonoGameGum.GueDeriving.RectangleRuntime;
+        DiffLabel = this.Visual?.GetGraphicalUiElementByName("DiffLabel") as global::MonoGameGum.GueDeriving.TextRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

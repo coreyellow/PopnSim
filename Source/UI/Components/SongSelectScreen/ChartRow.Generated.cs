@@ -1,17 +1,16 @@
 //Code for SongSelectScreen/ChartRow (SongSelectScreen/SongWheelRow)
 using Content.Components.SongSelectScreen;
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.StateAnimation.Runtime;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
-[global::Gum.DataTypes.GumElement("SongSelectScreen/ChartRow")]
 partial class ChartRow : SongWheelRow
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -23,8 +22,8 @@ partial class ChartRow : SongWheelRow
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/ChartRow");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/ChartRow") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/ChartRow - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new ChartRow(visual);
             return visual;
@@ -112,9 +111,9 @@ partial class ChartRow : SongWheelRow
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
-        ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
-        TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::Gum.GueDeriving.ContainerRuntime;
+        SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        TextContainer = this.Visual?.GetGraphicalUiElementByName("TextContainer") as global::MonoGameGum.GueDeriving.ContainerRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code
