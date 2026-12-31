@@ -16,8 +16,8 @@
   "AutoSizeFontOutputs": false,
   "FontGenerator": 1,
   "Version": 7,
-  "DefaultCanvasWidth": 800,
-  "DefaultCanvasHeight": 600,
+  "DefaultCanvasWidth": 1280,
+  "DefaultCanvasHeight": 720,
   "CustomCanvasSizes": [
     {
       "Width": null,
