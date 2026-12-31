@@ -15,7 +15,13 @@
           "Name": "BaseText.Height",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 16
+          "ValueAsFloat": 24
+        },
+        {
+          "Name": "BaseText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
         },
         {
           "Name": "BaseText.IsBold",
@@ -24,22 +30,69 @@
           "ValueAsBool": true
         },
         {
+          "Name": "BaseText.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
           "Name": "BaseText.Text",
           "Type": "string",
           "SetsValue": true,
-          "ValueAsString": "FPS:"
+          "ValueAsString": "FPS"
+        },
+        {
+          "Name": "BaseText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
         },
         {
           "Name": "BaseText.Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 49
+          "ValueAsFloat": 43
+        },
+        {
+          "Name": "BaseText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -5
+        },
+        {
+          "Name": "BaseText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "BaseText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 4
+        },
+        {
+          "Name": "BaseText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "BaseText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "BaseText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 5
         },
         {
           "Name": "ChildrenLayout",
           "Type": "ChildrenLayout",
           "SetsValue": true,
-          "ValueAsInt": 2
+          "ValueAsInt": 0
         },
         {
           "Name": "FpsText.FontSize",
@@ -54,6 +107,12 @@
           "ValueAsFloat": 23
         },
         {
+          "Name": "FpsText.HorizontalAlignment",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
           "Name": "FpsText.IsBold",
           "Type": "bool",
           "SetsValue": true,
@@ -66,16 +125,153 @@
           "ValueAsString": "0"
         },
         {
+          "Name": "FpsText.VerticalAlignment",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
           "Name": "FpsText.Width",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 98
+          "ValueAsFloat": 45
+        },
+        {
+          "Name": "FpsText.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsText.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 5
+        },
+        {
+          "Name": "FpsText.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsText.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "FpsText.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "FpsText.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "FpsText.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 5
+        },
+        {
+          "Name": "Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 24
         },
         {
           "Name": "IsBold",
           "Type": "bool",
           "SetsValue": true,
           "ValueAsBool": true
+        },
+        {
+          "Name": "RectangleInstance.Blend",
+          "Type": "Blend",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.FillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 80
+        },
+        {
+          "Name": "RectangleInstance.FillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 70
+        },
+        {
+          "Name": "RectangleInstance.FillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 70
+        },
+        {
+          "Name": "RectangleInstance.Height",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "RectangleInstance.HeightUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "RectangleInstance.IsFilled",
+          "Type": "bool",
+          "SetsValue": true,
+          "ValueAsBool": true
+        },
+        {
+          "Name": "RectangleInstance.Parent",
+          "Type": "string",
+          "SetsValue": true
+        },
+        {
+          "Name": "RectangleInstance.StrokeAlpha",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.StrokeBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.StrokeGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.StrokeRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 0
+        },
+        {
+          "Name": "RectangleInstance.WidthUnits",
+          "Type": "DimensionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 2
         },
         {
           "Name": "State",
@@ -90,53 +286,71 @@
           "ValueAsString": "FPS: 0"
         },
         {
+          "Name": "Width",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 100
+        },
+        {
           "Name": "X",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 10
+          "ValueAsFloat": -10
         },
         {
           "Name": "XOrigin",
           "Type": "HorizontalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 2
         },
         {
           "Name": "XUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 4
         },
         {
           "Name": "Y",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 10
+          "ValueAsFloat": -10
         },
         {
           "Name": "YOrigin",
           "Type": "VerticalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 2
         },
         {
           "Name": "YUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 1
+          "ValueAsInt": 5
         }
       ],
-      "VariableLists": []
+      "VariableLists": [
+        {
+          "Name": "RectangleInstance.VariableReferences",
+          "Type": "string",
+          "StringValues": [
+            "FillColor = Components/Styles.DarkGray.FillColor"
+          ]
+        }
+      ]
     }
   ],
   "Categories": [],
   "Instances": [
     {
-      "Name": "BaseText",
-      "BaseType": "Text"
+      "Name": "RectangleInstance",
+      "BaseType": "Rectangle"
     },
     {
       "Name": "FpsText",
+      "BaseType": "Text"
+    },
+    {
+      "Name": "BaseText",
       "BaseType": "Text"
     }
   ],

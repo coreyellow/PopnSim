@@ -80,37 +80,37 @@
           "Name": "FpsCounter.X",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 10
+          "ValueAsFloat": -10
         },
         {
           "Name": "FpsCounter.XOrigin",
           "Type": "HorizontalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 2
         },
         {
           "Name": "FpsCounter.XUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 4
         },
         {
           "Name": "FpsCounter.Y",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 10
+          "ValueAsFloat": -10
         },
         {
           "Name": "FpsCounter.YOrigin",
           "Type": "VerticalAlignment",
           "SetsValue": true,
-          "ValueAsInt": 0
+          "ValueAsInt": 2
         },
         {
           "Name": "FpsCounter.YUnits",
           "Type": "PositionUnitType",
           "SetsValue": true,
-          "ValueAsInt": 1
+          "ValueAsInt": 5
         },
         {
           "Name": "MenuButtons.ChildrenLayout",
