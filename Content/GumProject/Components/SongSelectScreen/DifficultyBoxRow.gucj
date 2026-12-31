@@ -12,6 +12,78 @@
           "ValueAsInt": 2
         },
         {
+          "Name": "CustomBox.BackgroundFillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 80
+        },
+        {
+          "Name": "CustomBox.BackgroundFillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 70
+        },
+        {
+          "Name": "CustomBox.BackgroundFillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 70
+        },
+        {
+          "Name": "CustomBox.DiffLabelText",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Custom"
+        },
+        {
+          "Name": "EasyBox.BackgroundFillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 246
+        },
+        {
+          "Name": "EasyBox.BackgroundFillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 182
+        },
+        {
+          "Name": "EasyBox.BackgroundFillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 41
+        },
+        {
+          "Name": "EasyBox.DiffLabelText",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Easy"
+        },
+        {
+          "Name": "ExtraBox.BackgroundFillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 80
+        },
+        {
+          "Name": "ExtraBox.BackgroundFillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 83
+        },
+        {
+          "Name": "ExtraBox.BackgroundFillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 239
+        },
+        {
+          "Name": "ExtraBox.DiffLabelText",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Extra"
+        },
+        {
           "Name": "Height",
           "Type": "float",
           "SetsValue": true,
@@ -22,6 +94,54 @@
           "Type": "DimensionUnitType",
           "SetsValue": true,
           "ValueAsInt": 4
+        },
+        {
+          "Name": "HyperBox.BackgroundFillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 40
+        },
+        {
+          "Name": "HyperBox.BackgroundFillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 202
+        },
+        {
+          "Name": "HyperBox.BackgroundFillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 255
+        },
+        {
+          "Name": "HyperBox.DiffLabelText",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Hyper"
+        },
+        {
+          "Name": "NormalBox.BackgroundFillBlue",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 106
+        },
+        {
+          "Name": "NormalBox.BackgroundFillGreen",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 187
+        },
+        {
+          "Name": "NormalBox.BackgroundFillRed",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 102
+        },
+        {
+          "Name": "NormalBox.DiffLabelText",
+          "Type": "string",
+          "SetsValue": true,
+          "ValueAsString": "Normal"
         },
         {
           "Name": "StackSpacing",
@@ -50,9 +170,49 @@
       ],
       "VariableLists": [
         {
-          "Name": "DifficultyBoxInstance.VariableReferences",
+          "Name": "EasyBox.VariableReferences",
           "Type": "string",
-          "StringValues": []
+          "StringValues": [
+            "BackgroundFillBlue = Components/Styles.EasyDiff.FillBlue",
+            "BackgroundFillRed = Components/Styles.EasyDiff.FillRed",
+            "BackgroundFillGreen = Components/Styles.EasyDiff.FillGreen"
+          ]
+        },
+        {
+          "Name": "NormalBox.VariableReferences",
+          "Type": "string",
+          "StringValues": [
+            "BackgroundFillBlue = Components/Styles.NormalDiff.FillBlue",
+            "BackgroundFillRed = Components/Styles.NormalDiff.FillRed",
+            "BackgroundFillGreen = Components/Styles.NormalDiff.FillGreen"
+          ]
+        },
+        {
+          "Name": "HyperBox.VariableReferences",
+          "Type": "string",
+          "StringValues": [
+            "BackgroundFillBlue = Components/Styles.HyperDiff.FillBlue",
+            "BackgroundFillRed = Components/Styles.HyperDiff.FillRed",
+            "BackgroundFillGreen = Components/Styles.HyperDiff.FillGreen"
+          ]
+        },
+        {
+          "Name": "ExtraBox.VariableReferences",
+          "Type": "string",
+          "StringValues": [
+            "BackgroundFillBlue = Components/Styles.ExtraDiff.FillBlue",
+            "BackgroundFillRed = Components/Styles.ExtraDiff.FillRed",
+            "BackgroundFillGreen = Components/Styles.ExtraDiff.FillGreen"
+          ]
+        },
+        {
+          "Name": "CustomBox.VariableReferences",
+          "Type": "string",
+          "StringValues": [
+            "BackgroundFillBlue = Components/Styles.DarkGray.FillBlue",
+            "BackgroundFillRed = Components/Styles.DarkGray.FillRed",
+            "BackgroundFillGreen = Components/Styles.DarkGray.FillGreen"
+          ]
         }
       ]
     }
@@ -60,23 +220,23 @@
   "Categories": [],
   "Instances": [
     {
-      "Name": "DifficultyBoxInstance",
+      "Name": "EasyBox",
       "BaseType": "SongSelectScreen/DifficultyBox"
     },
     {
-      "Name": "DifficultyBoxInstance1",
+      "Name": "NormalBox",
       "BaseType": "SongSelectScreen/DifficultyBox"
     },
     {
-      "Name": "DifficultyBoxInstance2",
+      "Name": "HyperBox",
       "BaseType": "SongSelectScreen/DifficultyBox"
     },
     {
-      "Name": "DifficultyBoxInstance3",
+      "Name": "ExtraBox",
       "BaseType": "SongSelectScreen/DifficultyBox"
     },
     {
-      "Name": "DifficultyBoxInstance4",
+      "Name": "CustomBox",
       "BaseType": "SongSelectScreen/DifficultyBox"
     }
   ],

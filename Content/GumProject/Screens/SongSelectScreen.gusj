@@ -82,6 +82,42 @@
           "ValueAsInt": 1
         },
         {
+          "Name": "DifficultyBoxRow.X",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": 10
+        },
+        {
+          "Name": "DifficultyBoxRow.XOrigin",
+          "Type": "HorizontalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DifficultyBoxRow.XUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 0
+        },
+        {
+          "Name": "DifficultyBoxRow.Y",
+          "Type": "float",
+          "SetsValue": true,
+          "ValueAsFloat": -50
+        },
+        {
+          "Name": "DifficultyBoxRow.YOrigin",
+          "Type": "VerticalAlignment",
+          "SetsValue": true,
+          "ValueAsInt": 2
+        },
+        {
+          "Name": "DifficultyBoxRow.YUnits",
+          "Type": "PositionUnitType",
+          "SetsValue": true,
+          "ValueAsInt": 5
+        },
+        {
           "Name": "FpsCounter.Text",
           "Type": "string",
           "SetsValue": true,
@@ -144,6 +180,10 @@
     {
       "Name": "FpsCounter",
       "BaseType": "FpsCounter"
+    },
+    {
+      "Name": "DifficultyBoxRow",
+      "BaseType": "SongSelectScreen/DifficultyBoxRow"
     }
   ],
   "Events": [],
