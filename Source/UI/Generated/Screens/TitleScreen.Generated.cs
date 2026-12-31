@@ -2,17 +2,16 @@
 using Content.Components;
 using Content.Components.Controls;
 using Content.Components.TitleScreen;
-using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
-using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
+using MonoGameGum;
+using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Screens;
-[global::Gum.DataTypes.GumElement("TitleScreen")]
 partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -24,8 +23,8 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::Gum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetRequiredElementSave("TitleScreen");
+            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetElementSave("TitleScreen") ?? throw new System.InvalidOperationException("Could not find an element named TitleScreen - did you forget to load a Gum project?");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new TitleScreen(visual);
             visual.Width = 0;
@@ -61,13 +60,13 @@ partial class TitleScreen : global::Gum.Forms.Controls.FrameworkElement
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        MenuButtons = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<Panel>(this.Visual,"MenuButtons");
-        PlayButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"PlayButton");
-        OptionsButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"OptionsButton");
-        ExitButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<ButtonStandard>(this.Visual,"ExitButton");
-        TitleText = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<TitleText>(this.Visual,"TitleText");
-        OptionsWindow = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<OptionsWindow>(this.Visual,"OptionsWindow");
-        FpsCounter = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<FpsCounter>(this.Visual,"FpsCounter");
+        MenuButtons = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<Panel>(this.Visual,"MenuButtons");
+        PlayButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<ButtonStandard>(this.Visual,"PlayButton");
+        OptionsButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<ButtonStandard>(this.Visual,"OptionsButton");
+        ExitButton = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<ButtonStandard>(this.Visual,"ExitButton");
+        TitleText = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<TitleText>(this.Visual,"TitleText");
+        OptionsWindow = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<OptionsWindow>(this.Visual,"OptionsWindow");
+        FpsCounter = global::Gum.Forms.GraphicalUiElementFormsExtensions.TryGetFrameworkElementByName<FpsCounter>(this.Visual,"FpsCounter");
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code

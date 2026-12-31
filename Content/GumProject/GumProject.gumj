@@ -365,6 +365,11 @@
       "LinkType": 0
     },
     {
+      "Name": "SongSelectScreen/DifficultyBoxRow",
+      "ElementType": 1,
+      "LinkType": 0
+    },
+    {
       "Name": "SongSelectScreen/PackContainer",
       "ElementType": 1,
       "LinkType": 0

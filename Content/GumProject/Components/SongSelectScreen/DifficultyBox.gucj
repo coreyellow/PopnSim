@@ -8,17 +8,23 @@
         {
           "Name": "Background.FillBlue",
           "Type": "int",
-          "ExposedAsName": "BackgroundFillBlue"
+          "ExposedAsName": "BackgroundFillBlue",
+          "SetsValue": true,
+          "ValueAsInt": 255
         },
         {
           "Name": "Background.FillGreen",
           "Type": "int",
-          "ExposedAsName": "BackgroundFillGreen"
+          "ExposedAsName": "BackgroundFillGreen",
+          "SetsValue": true,
+          "ValueAsInt": 255
         },
         {
           "Name": "Background.FillRed",
           "Type": "int",
-          "ExposedAsName": "BackgroundFillRed"
+          "ExposedAsName": "BackgroundFillRed",
+          "SetsValue": true,
+          "ValueAsInt": 255
         },
         {
           "Name": "Background.Height",
@@ -151,21 +157,21 @@
           "Type": "int",
           "ExposedAsName": "DiffRectangleFillBlue",
           "SetsValue": true,
-          "ValueAsInt": 130
+          "ValueAsInt": 255
         },
         {
           "Name": "DiffRectangle.FillGreen",
           "Type": "int",
           "ExposedAsName": "DiffRectangleFillGreen",
           "SetsValue": true,
-          "ValueAsInt": 130
+          "ValueAsInt": 255
         },
         {
           "Name": "DiffRectangle.FillRed",
           "Type": "int",
           "ExposedAsName": "DiffRectangleFillRed",
           "SetsValue": true,
-          "ValueAsInt": 130
+          "ValueAsInt": 255
         },
         {
           "Name": "DiffRectangle.Height",
@@ -316,7 +322,7 @@
           "Type": "string",
           "ExposedAsName": "LevelLabelText",
           "SetsValue": true,
-          "ValueAsString": "#"
+          "ValueAsString": "-"
         },
         {
           "Name": "LevelLabel.VerticalAlignment",
