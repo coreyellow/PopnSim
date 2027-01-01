@@ -62,11 +62,6 @@ partial class PackContainer
     private void SetExpanded(bool expand)
     {
         IsExpanded = expand;
-        if (!expand)
-        {
-            ChartRows[SelectedIndex].ResetSelection();
-            SelectedIndex = 0;
-        }
 
         foreach (var chartRow in ChartRows)
         {
@@ -83,6 +78,11 @@ partial class PackContainer
         if (expand)
         {
             ChartRows[SelectedIndex].SelectRow();
+        }
+        else
+        {
+            ChartRows[SelectedIndex].ResetSelection();
+            SelectedIndex = 0;
         }
     }
 
