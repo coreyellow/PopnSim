@@ -74,7 +74,7 @@
           "Name": "BaseText.Y",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": -2
         },
         {
           "Name": "BaseText.YOrigin",
@@ -164,7 +164,7 @@
           "Name": "FpsText.Y",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 0
+          "ValueAsFloat": -2
         },
         {
           "Name": "FpsText.YOrigin",
@@ -182,7 +182,7 @@
           "Name": "Height",
           "Type": "float",
           "SetsValue": true,
-          "ValueAsFloat": 24
+          "ValueAsFloat": 25
         },
         {
           "Name": "IsBold",
@@ -195,6 +195,12 @@
           "Type": "Blend",
           "SetsValue": true,
           "ValueAsInt": 0
+        },
+        {
+          "Name": "RectangleInstance.FillAlpha",
+          "Type": "int",
+          "SetsValue": true,
+          "ValueAsInt": 123
         },
         {
           "Name": "RectangleInstance.FillBlue",
