@@ -24,8 +24,9 @@ partial class PackContainer
 
     /// <summary>
     /// The index of the chart row that is currently selected.
+    /// -1 indicates that no chart row is selected.
     /// </summary>
-    public int SelectedIndex { get; private set; } = 0;
+    public int SelectedIndex { get; private set; } = -1;
 
     partial void CustomInitialize()
     {
@@ -75,14 +76,10 @@ partial class PackContainer
             }
         }
 
-        if (expand)
-        {
-            ChartRows[SelectedIndex].SelectRow();
-        }
-        else
+        if (!expand && SelectedIndex != -1)
         {
             ChartRows[SelectedIndex].ResetSelection();
-            SelectedIndex = 0;
+            SelectedIndex = -1;
         }
     }
 
@@ -91,7 +88,11 @@ partial class PackContainer
         if (index < 0 || index >= ChartRows.Length) { return; }
         if (index == SelectedIndex) { return; }
 
-        ChartRows[SelectedIndex].DeselectRow();
+        if (SelectedIndex != -1)
+        {
+            ChartRows[SelectedIndex].DeselectRow();
+        }
+
         ChartRows[index].SelectRow();
         SelectedIndex = index;
 
