@@ -3,6 +3,7 @@
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="README.md" />
+    <File Path="Resources/settings.ini" />
   </Folder>
   <Project Path="Content/Content.csproj" />
   <Project Path="Platforms/DesktopGL/Pop_nSim.DesktopGL.csproj" />
