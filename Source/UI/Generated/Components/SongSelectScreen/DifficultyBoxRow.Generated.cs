@@ -41,6 +41,36 @@ partial class DifficultyBoxRow : global::Gum.Forms.Controls.FrameworkElement
     public DifficultyBox ExtraBox { get; protected set; }
     public DifficultyBox CustomBox { get; protected set; }
 
+    public string CustomBoxLevelLabelText
+    {
+        get => CustomBox.LevelLabelText;
+        set => CustomBox.LevelLabelText = value;
+    }
+
+    public string EasyBoxLevelLabelText
+    {
+        get => EasyBox.LevelLabelText;
+        set => EasyBox.LevelLabelText = value;
+    }
+
+    public string ExtraBoxLevelLabelText
+    {
+        get => ExtraBox.LevelLabelText;
+        set => ExtraBox.LevelLabelText = value;
+    }
+
+    public string HyperBoxLevelLabelText
+    {
+        get => HyperBox.LevelLabelText;
+        set => HyperBox.LevelLabelText = value;
+    }
+
+    public string NormalBoxLevelLabelText
+    {
+        get => NormalBox.LevelLabelText;
+        set => NormalBox.LevelLabelText = value;
+    }
+
     public DifficultyBoxRow(InteractiveGue visual) : base(visual)
     {
     }

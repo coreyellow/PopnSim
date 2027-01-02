@@ -26,10 +26,15 @@ partial class SongSelectScreen
         if (SongWheel.IsInitialized)
         {
             ChartInfo.InitializeFrom(SongWheel);
+            DifficultyBoxRow.InitializeFrom(SongWheel);
         }
         else
         {
-            SongWheel.Initialized += (_, _) => ChartInfo.InitializeFrom(SongWheel);
+            SongWheel.Initialized += (_, _) =>
+            {
+                ChartInfo.InitializeFrom(SongWheel);
+                DifficultyBoxRow.InitializeFrom(SongWheel);
+            };
         }
     }
 

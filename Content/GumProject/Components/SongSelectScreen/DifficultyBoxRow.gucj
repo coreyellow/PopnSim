@@ -36,6 +36,13 @@
           "ValueAsString": "Custom"
         },
         {
+          "Name": "CustomBox.LevelLabelText",
+          "Type": "string",
+          "ExposedAsName": "CustomBoxLevelLabelText",
+          "SetsValue": true,
+          "ValueAsString": "-"
+        },
+        {
           "Name": "EasyBox.BackgroundFillBlue",
           "Type": "int",
           "SetsValue": true,
@@ -60,6 +67,11 @@
           "ValueAsString": "Easy"
         },
         {
+          "Name": "EasyBox.LevelLabelText",
+          "Type": "string",
+          "ExposedAsName": "EasyBoxLevelLabelText"
+        },
+        {
           "Name": "ExtraBox.BackgroundFillBlue",
           "Type": "int",
           "SetsValue": true,
@@ -82,6 +94,11 @@
           "Type": "string",
           "SetsValue": true,
           "ValueAsString": "Extra"
+        },
+        {
+          "Name": "ExtraBox.LevelLabelText",
+          "Type": "string",
+          "ExposedAsName": "ExtraBoxLevelLabelText"
         },
         {
           "Name": "Height",
@@ -120,6 +137,11 @@
           "ValueAsString": "Hyper"
         },
         {
+          "Name": "HyperBox.LevelLabelText",
+          "Type": "string",
+          "ExposedAsName": "HyperBoxLevelLabelText"
+        },
+        {
           "Name": "NormalBox.BackgroundFillBlue",
           "Type": "int",
           "SetsValue": true,
@@ -142,6 +164,11 @@
           "Type": "string",
           "SetsValue": true,
           "ValueAsString": "Normal"
+        },
+        {
+          "Name": "NormalBox.LevelLabelText",
+          "Type": "string",
+          "ExposedAsName": "NormalBoxLevelLabelText"
         },
         {
           "Name": "StackSpacing",

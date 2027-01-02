@@ -1,4 +1,6 @@
-﻿namespace PopnSim.Charting;
+﻿using System.Collections.Generic;
+
+namespace PopnSim.Charting;
 
 public class Chartset
 {
@@ -18,5 +20,17 @@ public class Chartset
         return $"Chartset: {Metadata.Artist} - {Metadata.Title}, " +
             $"Genre: {Metadata.Genre}, " +
             $"InitialBpm: {Metadata.InitialBpm}, Charts: {Charts.Length}";
+    }
+
+    public Dictionary<Difficulty, uint> GetDifficultyLevels()
+    {
+        Dictionary<Difficulty, uint> difficultyDict = new();
+
+        foreach (var chart in Charts)
+        {
+            difficultyDict[chart.Metadata.Difficulty] = chart.Metadata.Level ?? 0;
+        }
+
+        return difficultyDict;
     }
 }
