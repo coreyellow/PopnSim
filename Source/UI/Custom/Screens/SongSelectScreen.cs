@@ -22,6 +22,15 @@ partial class SongSelectScreen
             ?? throw new InvalidOperationException("IChartService not found in service provider.");
 
         BackButton.Click += HandleBackClicked;
+
+        if (SongWheel.IsInitialized)
+        {
+            ChartInfo.InitializeFrom(SongWheel);
+        }
+        else
+        {
+            SongWheel.Initialized += (_, _) => ChartInfo.InitializeFrom(SongWheel);
+        }
     }
 
     public void Update(GameTime gameTime)

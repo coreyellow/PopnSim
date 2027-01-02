@@ -11,7 +11,7 @@ partial class ChartRow
 
     partial void CustomInitialize()
     {
-        Visual.ClickBubbling += HandleClick;
+        Visual.ClickBubbling += HandleSelect;
     }
 
     public ChartRow(Chartset chartset) : this()

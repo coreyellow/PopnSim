@@ -45,7 +45,7 @@ partial class PackContainer
         {
             var chartRow = new ChartRow(chartsets[i]);
             var chartRowIndex = i;
-            chartRow.Clicked += (_, _) => SelectChartRow(chartRowIndex);
+            chartRow.Selected += (_, _) => SelectChartRow(chartRowIndex);
             ChartRows[i] = chartRow;
         }
     }

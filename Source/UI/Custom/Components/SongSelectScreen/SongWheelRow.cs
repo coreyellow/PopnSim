@@ -42,12 +42,12 @@ partial class SongWheelRow
     /// </summary>
     private float _accumulatedTime = 0f;
 
-    public event EventHandler Clicked;
+    public event EventHandler? Selected;
     public bool IsSelected { get; private set; }
 
-    protected void HandleClick(object sender, EventArgs e)
+    protected void HandleSelect(object sender, EventArgs e)
     {
-        Clicked?.Invoke(this, EventArgs.Empty);
+        Selected?.Invoke(this, EventArgs.Empty);
     }
 
     public void SelectRow()

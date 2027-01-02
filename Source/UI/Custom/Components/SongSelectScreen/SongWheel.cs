@@ -13,15 +13,20 @@ partial class SongWheel
 {
     private ILogger<SongWheel> _logger = null!;
     private IChartService _chartService = null!;
-    private readonly List<PackContainer> _containers = new();
 
     /// <summary>
     /// The index of the container that is currently selected.
     /// -1 indicates that no container is selected.
     /// </summary>
     private int _selectedIndex = -1;
-
+    public List<PackContainer> Containers { get; } = [];
     public event EventHandler? SelectionChanged;
+
+    /// <summary>
+    /// Invoked after CustomInitialize has completed.
+    /// </summary>
+    public event EventHandler? Initialized;
+    public bool IsInitialized { get; private set; } = false;
 
     partial void CustomInitialize()
     {
@@ -34,6 +39,9 @@ partial class SongWheel
         SongWheelContainer.Y = Game1.GraphicsDevice.Viewport.Height / 2f;
 
         AddPackContainers();
+
+        IsInitialized = true;
+        Initialized?.Invoke(this, EventArgs.Empty);
     }
 
     private void AddPackContainers()
@@ -42,19 +50,19 @@ partial class SongWheel
         foreach (var chartpack in chartpacks)
         {
             var container = new PackContainer(chartpack);
-            _containers.Add(container);
+            Containers.Add(container);
 
-            container.PackRow.Clicked += (_, _) => SelectContainer(_containers.IndexOf(container));
+            container.PackRow.Selected += (_, _) => SelectContainer(Containers.IndexOf(container));
             container.SelectionChanged += (_, e) => CenterChartRow(e.RowIndex);
             SongWheelContainer.AddChild(container);
         }
 
-        _logger.LogDebug("Added {Count} pack containers to the SongWheelContainer.", _containers.Count);
+        _logger.LogDebug("Added {Count} pack containers to the SongWheelContainer.", Containers.Count);
     }
 
     private void SelectContainer(int index)
     {
-        if (index < 0 || index >= _containers.Count)
+        if (index < 0 || index >= Containers.Count)
         {
             _logger.LogWarning("Attempted to select row at index {Index}, which is out of bounds.", index);
             return;
@@ -66,21 +74,21 @@ partial class SongWheel
         {
             if (_selectedIndex.Equals(index))
             {
-                _containers[_selectedIndex].PackRow.DeselectRow();
-                _containers[_selectedIndex].Collapse();
+                Containers[_selectedIndex].PackRow.DeselectRow();
+                Containers[_selectedIndex].Collapse();
                 _selectedIndex = -1;
             }
             else
             {
                 if (_selectedIndex != -1)
                 {
-                    _containers[_selectedIndex].PackRow.DeselectRow();
-                    _containers[_selectedIndex].Collapse();
+                    Containers[_selectedIndex].PackRow.DeselectRow();
+                    Containers[_selectedIndex].Collapse();
                 }
 
                 _selectedIndex = index;
-                _containers[_selectedIndex].PackRow.SelectRow();
-                _containers[_selectedIndex].Expand();
+                Containers[_selectedIndex].PackRow.SelectRow();
+                Containers[_selectedIndex].Expand();
             }
         }
         finally
@@ -95,7 +103,7 @@ partial class SongWheel
 
     private void CenterPackRow(int index)
     {
-        if (index < 0 || index >= _containers.Count)
+        if (index < 0 || index >= Containers.Count)
         {
             _logger.LogError("Attempted to center row at index {Index}, which is out of bounds.", index);
             return;
@@ -108,7 +116,7 @@ partial class SongWheel
             return;
         }
 
-        var centeredRow = _containers[index].PackRow;
+        var centeredRow = Containers[index].PackRow;
         var parentCenterY = parent.AbsoluteTop + parent.AbsoluteHeight / 2f;
         var rowCenterY = centeredRow.Visual.AbsoluteTop + centeredRow.Visual.AbsoluteHeight / 2f;
 
@@ -119,7 +127,7 @@ partial class SongWheel
 
     private void CenterChartRow(int chartRowIndex)
     {
-        var container = _containers[_selectedIndex];
+        var container = Containers[_selectedIndex];
         if (chartRowIndex < 0 || chartRowIndex >= container.ChartRows.Length)
         {
             _logger.LogError("Attempted to center chart row at index {ChartRowIndex}, which is out of bounds for container {Container}.", chartRowIndex, container.Chartpack.Title);
@@ -144,7 +152,7 @@ partial class SongWheel
 
     private void UpdateVisibilities()
     {
-        if (_selectedIndex < 0 || _selectedIndex >= _containers.Count)
+        if (_selectedIndex < 0 || _selectedIndex >= Containers.Count)
         {
             return;
         }
@@ -155,7 +163,7 @@ partial class SongWheel
         GraphicalUiElement.IsAllLayoutSuspended = true;
         try
         {
-            foreach (var chartRow in _containers[_selectedIndex].ChartRows)
+            foreach (var chartRow in Containers[_selectedIndex].ChartRows)
             {
                 var isVisible = IntersectsViewport(
                     chartRow.Visual.AbsoluteTop,
@@ -188,15 +196,15 @@ partial class SongWheel
     /// <param name="gameTime"></param>
     public void UpdateAnimations(GameTime gameTime)
     {
-        foreach (var container in _containers)
+        foreach (var container in Containers)
         {
             container.UpdatePackRowAnimation(gameTime);
         }
 
         // Early exit so that only the selected container's chart rows' animations are updated.
-        if (_selectedIndex < 0 || _selectedIndex >= _containers.Count)
+        if (_selectedIndex < 0 || _selectedIndex >= Containers.Count)
             return;
 
-        _containers[_selectedIndex].UpdateChartRowsAnimations(gameTime);
+        Containers[_selectedIndex].UpdateChartRowsAnimations(gameTime);
     }
 }

@@ -11,7 +11,7 @@ partial class PackRow
 
     partial void CustomInitialize()
     {
-        Visual.Click += HandleClick;
+        Visual.Click += HandleSelect;
     }
 
     public PackRow(Chartpack chartpack) : this()

@@ -45,6 +45,7 @@
         {
           "Name": "ArtistText.Text",
           "Type": "string",
+          "ExposedAsName": "ArtistLabelText",
           "SetsValue": true,
           "ValueAsString": "\u003CArtist\u003E"
         },
@@ -148,6 +149,7 @@
         {
           "Name": "BpmText.Text",
           "Type": "string",
+          "ExposedAsName": "BpmLabelText",
           "SetsValue": true,
           "ValueAsString": "BPM: \u003CBPM\u003E"
         },
@@ -251,6 +253,7 @@
         {
           "Name": "ChartDataText.Text",
           "Type": "string",
+          "ExposedAsName": "ChartDataLabelText",
           "SetsValue": true,
           "ValueAsString": "Difficulty: \u003CLevel\u003E [\u003CDifficulty\u003E], Total Notes: \u003CNoteCount\u003E, Length: \u003CLength\u003E"
         },
@@ -360,6 +363,7 @@
         {
           "Name": "GenreText.Text",
           "Type": "string",
+          "ExposedAsName": "GenreLabelText",
           "SetsValue": true,
           "ValueAsString": "Genre: \u003CGenre\u003E"
         },
@@ -463,6 +467,7 @@
         {
           "Name": "PackText.Text",
           "Type": "string",
+          "ExposedAsName": "PackLabelText",
           "SetsValue": true,
           "ValueAsString": "From: \u003CPackTitle\u003E"
         },
@@ -566,6 +571,7 @@
         {
           "Name": "SongTitleText.Text",
           "Type": "string",
+          "ExposedAsName": "SongTitleLabelText",
           "SetsValue": true,
           "ValueAsString": "\u003CSong Title\u003E"
         },

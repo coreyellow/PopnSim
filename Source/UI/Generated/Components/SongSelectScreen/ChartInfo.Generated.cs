@@ -1,15 +1,16 @@
 //Code for SongSelectScreen/ChartInfo (Custom/WindowFrame)
 using Content.Components.Custom;
+using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
+using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
-using MonoGameGum;
-using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using System.Linq;
 namespace Content.Components.SongSelectScreen;
+[global::Gum.DataTypes.GumElement("SongSelectScreen/ChartInfo")]
 partial class ChartInfo : WindowFrame
 {
     #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
@@ -21,8 +22,8 @@ partial class ChartInfo : WindowFrame
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetElementSave("SongSelectScreen/ChartInfo") ?? throw new System.InvalidOperationException("Could not find an element named SongSelectScreen/ChartInfo - did you forget to load a Gum project?");
+            var visual = new global::Gum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetRequiredElementSave("SongSelectScreen/ChartInfo");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new ChartInfo(visual);
             return visual;
@@ -42,6 +43,42 @@ partial class ChartInfo : WindowFrame
     public TextRuntime BpmText { get; protected set; }
     public TextRuntime ChartDataText { get; protected set; }
 
+    public string ArtistLabelText
+    {
+        get => ArtistText.Text;
+        set => ArtistText.Text = value;
+    }
+
+    public string BpmLabelText
+    {
+        get => BpmText.Text;
+        set => BpmText.Text = value;
+    }
+
+    public string ChartDataLabelText
+    {
+        get => ChartDataText.Text;
+        set => ChartDataText.Text = value;
+    }
+
+    public string GenreLabelText
+    {
+        get => GenreText.Text;
+        set => GenreText.Text = value;
+    }
+
+    public string PackLabelText
+    {
+        get => PackText.Text;
+        set => PackText.Text = value;
+    }
+
+    public string SongTitleLabelText
+    {
+        get => SongTitleText.Text;
+        set => SongTitleText.Text = value;
+    }
+
     public ChartInfo(InteractiveGue visual) : base(visual)
     {
     }
@@ -54,13 +91,13 @@ partial class ChartInfo : WindowFrame
     protected override void ReactToVisualChanged()
     {
         base.ReactToVisualChanged();
-        TextStack = this.Visual?.GetGraphicalUiElementByName("TextStack") as global::MonoGameGum.GueDeriving.ContainerRuntime;
-        SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::MonoGameGum.GueDeriving.TextRuntime;
-        ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::MonoGameGum.GueDeriving.TextRuntime;
-        GenreText = this.Visual?.GetGraphicalUiElementByName("GenreText") as global::MonoGameGum.GueDeriving.TextRuntime;
-        PackText = this.Visual?.GetGraphicalUiElementByName("PackText") as global::MonoGameGum.GueDeriving.TextRuntime;
-        BpmText = this.Visual?.GetGraphicalUiElementByName("BpmText") as global::MonoGameGum.GueDeriving.TextRuntime;
-        ChartDataText = this.Visual?.GetGraphicalUiElementByName("ChartDataText") as global::MonoGameGum.GueDeriving.TextRuntime;
+        TextStack = this.Visual?.GetGraphicalUiElementByName("TextStack") as global::Gum.GueDeriving.ContainerRuntime;
+        SongTitleText = this.Visual?.GetGraphicalUiElementByName("SongTitleText") as global::Gum.GueDeriving.TextRuntime;
+        ArtistText = this.Visual?.GetGraphicalUiElementByName("ArtistText") as global::Gum.GueDeriving.TextRuntime;
+        GenreText = this.Visual?.GetGraphicalUiElementByName("GenreText") as global::Gum.GueDeriving.TextRuntime;
+        PackText = this.Visual?.GetGraphicalUiElementByName("PackText") as global::Gum.GueDeriving.TextRuntime;
+        BpmText = this.Visual?.GetGraphicalUiElementByName("BpmText") as global::Gum.GueDeriving.TextRuntime;
+        ChartDataText = this.Visual?.GetGraphicalUiElementByName("ChartDataText") as global::Gum.GueDeriving.TextRuntime;
         CustomInitialize();
     }
     //Not assigning variables because Object Instantiation Type is set to By Name rather than Fully In Code
