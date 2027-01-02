@@ -89,11 +89,7 @@ partial class SongWheel
         }
 
         SongWheelContainer.UpdateLayout();
-        if (_selectedIndex != -1)
-        {
-            CenterChartRow(chartRowIndex: 0);
-        }
-
+        CenterPackRow(_selectedIndex);
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
 
