@@ -97,7 +97,7 @@ partial class SongWheel
         }
 
         SongWheelContainer.UpdateLayout();
-        CenterPackRow(_selectedIndex);
+        CenterPackRow(index);
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
 
